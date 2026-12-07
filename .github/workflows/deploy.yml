@@ -5,6 +5,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # Progress saves commit data/user-data.json; they don't need a new deploy
+    # (the site reads the newest file from the repo).
+    paths-ignore:
+      - 'data/**'
   workflow_dispatch:
 
 permissions:
@@ -39,6 +43,8 @@ jobs:
         env:
           GITHUB_PAGES: 'true'
           PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_GH_REPO: ${{ github.repository }}
+          NEXT_PUBLIC_GH_BRANCH: ${{ github.ref_name }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

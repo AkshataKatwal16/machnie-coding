@@ -13,7 +13,8 @@
     "predev": "node scripts/copy-vendor.mjs",
     "prebuild": "node scripts/copy-vendor.mjs",
     "postinstall": "node scripts/copy-vendor.mjs",
-    "check:rn": "node scripts/check-rn.mjs"
+    "check:rn": "node scripts/check-rn.mjs",
+    "progress:sync": "node scripts/progress-sync.mjs"
   },
   "dependencies": {
     "@babel/standalone": "^7.26.2",
