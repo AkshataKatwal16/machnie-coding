@@ -1,0 +1,35 @@
+{
+  "id": 18,
+  "title": "Valid Palindrome (Two Pointers)",
+  "category": "two-pointers",
+  "level": "easy",
+  "concepts": ["String", "Two pointers"],
+  "functionName": "isPalindrome",
+  "params": ["s"],
+  "description": "Given a string `s`, return `true` if it reads the same forwards and backwards after ignoring every non-alphanumeric character and ignoring letter case, otherwise return `false`. An empty string (or one with no alphanumeric characters) counts as a palindrome. Solve it with two pointers, without building a cleaned copy of the string.",
+  "examples": [
+    { "args": ["A man, a plan, a canal: Panama"], "expected": true, "explanation": "Cleaned, it becomes \"amanaplanacanalpanama\", which is a palindrome." },
+    { "args": ["race a car"], "expected": false, "explanation": "\"raceacar\" is not a palindrome." },
+    { "args": [" "], "expected": true, "explanation": "No alphanumeric characters remain, so it is trivially a palindrome." }
+  ],
+  "tests": [
+    { "args": [""], "expected": true },
+    { "args": ["a"], "expected": true },
+    { "args": ["0P"], "expected": false },
+    { "args": ["No 'x' in Nixon"], "expected": true },
+    { "args": ["ab_a"], "expected": true },
+    { "args": [".,!?"], "expected": true },
+    { "args": ["12321"], "expected": true },
+    { "args": ["1a2"], "expected": false },
+    { "args": ["Was it a car or a cat I saw?"], "expected": true },
+    { "args": ["ZaXb9aXXZc,00.1 a1Z09X0!c0.1a99Z,9X,!0c19.1 b!bXZ,Y.X,ZZaY ,Q, YaZZ,X.Y,ZXb!b 1.91c0!,X9,Z99a1.0c!0X90Z1a 1.00,cZXXa9bXaZ"], "expected": true }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= s.length <= 2 * 10^5", "s consists of printable ASCII characters"],
+  "hints": [
+    "Use one pointer at each end and skip characters that are not letters or digits.",
+    "Compare characters after converting both to lower case."
+  ],
+  "approach": "Place `left` at the start and `right` at the end. Advance `left` and retreat `right` past any non-alphanumeric characters, then compare the two characters case-insensitively; a mismatch means it is not a palindrome. Move both pointers inward and repeat until they meet.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

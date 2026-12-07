@@ -1,0 +1,6 @@
+.clock { margin: 20px auto; max-width: 380px; text-align: center; padding: 28px; border-radius: 20px; background: linear-gradient(135deg, #111827, #312e81); color: #fff; box-shadow: 0 12px 30px rgba(49,46,129,.35); }
+.time { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 48px; font-weight: 700; letter-spacing: 2px; }
+.period { font-size: 18px; margin-left: 8px; color: #a5b4fc; }
+.date { color: #c7d2fe; margin: 8px 0 16px; }
+.clock button { background: rgba(255,255,255,.15); }
+.secondary { background: #e5e7eb; color: #111827; }

@@ -1,0 +1,25 @@
+{
+  "id": 9,
+  "title": "Create a Star Rating Component",
+  "level": "basic",
+  "concepts": ["TouchableOpacity", "Reusable components", "Controlled props", "Accessibility"],
+  "description": "Build a reusable, controlled StarRating component and use it a few times on a review screen: an interactive rating, a 10-star variant, and a read-only average.",
+  "requirements": [
+    "StarRating accepts value, onChange, max (default 5), size and readOnly props",
+    "Render max stars with ★ (filled) and ☆ (empty) text characters using TouchableOpacity",
+    "Tapping star n sets the rating to n; tapping the currently selected star clears it to 0",
+    "Show a label like \"3 / 5\" plus a word (Terrible … Excellent) or \"Not rated\" when 0",
+    "readOnly stars are not touchable and expose accessibilityRole=\"image\" with a label like \"Rated 4 out of 5\"",
+    "The component is controlled: it owns no rating state – the parent passes value and onChange"
+  ],
+  "edgeCases": [
+    "Tapping the same star twice clears the rating instead of doing nothing",
+    "A value outside 0..max is clamped when rendering",
+    "Each star needs an accessibilityLabel (\"Rate 3 of 5\") because the glyph alone is meaningless to a screen reader"
+  ],
+  "hints": [
+    "Array.from({ length: max }, (_, i) => i + 1) gives you the star numbers",
+    "onChange(star === value ? 0 : star)",
+    "When readOnly, render a plain View/Text instead of TouchableOpacity, or pass disabled"
+  ]
+}

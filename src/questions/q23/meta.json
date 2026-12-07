@@ -1,0 +1,25 @@
+{
+  "id": 23,
+  "title": "Add to Cart / Remove from Cart",
+  "level": "intermediate",
+  "concepts": ["CRUD", "calculations"],
+  "description": "Build a product grid where each product card toggles between 'Add to cart' and a quantity stepper, plus a cart summary with subtotal, discount, tax and grand total.",
+  "requirements": [
+    "Show product cards (name, price, stock); a card shows 'Add to cart' when the product is not in the cart",
+    "Once added, the card shows − qty + controls instead of the Add button",
+    "Quantity can't exceed the available stock (disable + when the limit is reached)",
+    "A summary shows: subtotal, 10% discount when the subtotal is over $100, 18% tax on the discounted amount, and the grand total",
+    "A Remove button on each cart line removes the item completely",
+    "All money values are shown with 2 decimals"
+  ],
+  "edgeCases": [
+    "Reducing the quantity to 0 removes the item",
+    "Stock limits: you can't add more than the stock",
+    "Discount threshold exactly at $100 (strictly greater than 100 gets the discount)"
+  ],
+  "hints": [
+    "Store the cart as an object map { [productId]: qty } for O(1) lookups",
+    "Compute subtotal -> discount -> taxable -> tax -> total step by step",
+    "Round only when displaying, not while calculating"
+  ]
+}

@@ -1,0 +1,10 @@
+.nav { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #111827; border-radius: 10px; flex-wrap: wrap; }
+.nav a { color: #d1d5db; text-decoration: none; font-weight: 500; }
+.nav a.active { color: #fff; border-bottom: 2px solid #818cf8; }
+.spacer { flex: 1; }
+.user { color: #fff; }
+.path { color: #9ca3af; font-size: 12px; }
+main { padding: 8px 4px; }
+.login { display: flex; flex-direction: column; gap: 10px; max-width: 300px; }
+.note { background: #fef3c7; padding: 8px 10px; border-radius: 6px; font-size: 14px; }
+.error { color: #dc2626; }

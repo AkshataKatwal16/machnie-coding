@@ -1,0 +1,25 @@
+{
+  "id": 12,
+  "title": "Implement Pull to Refresh",
+  "level": "intermediate",
+  "concepts": ["RefreshControl", "FlatList", "Fetch"],
+  "description": "Show a list of quotes from https://dummyjson.com/quotes?limit=10&skip=N (use a random skip so each refresh brings new quotes). Pulling the list down refreshes it with a RefreshControl and shows when the data was last updated. In the preview, pull down with the mouse or scroll up with the mouse wheel while the list is at the top.",
+  "requirements": [
+    "Load quotes on mount with a full-screen ActivityIndicator",
+    "Pulling down the list triggers a refresh via RefreshControl; the refresh spinner is a separate 'refreshing' state, not the initial loading state",
+    "Each refresh fetches a different page (random skip between 0 and ~1400)",
+    "Show a 'Last updated hh:mm:ss' line that updates after each successful load",
+    "If the initial load fails show an error with a Retry button",
+    "If a refresh fails, keep the old quotes on screen and show a small error banner"
+  ],
+  "edgeCases": [
+    "A refresh failure must not wipe the list that is already shown",
+    "Pulling again while a refresh is in flight – ignore it",
+    "Unmounting mid-request – abort the request and don't set state"
+  ],
+  "hints": [
+    "<FlatList refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />} /> (or FlatList's refreshing/onRefresh props)",
+    "Write one load(mode) function that both the initial load and the refresh call; only the flag it toggles differs",
+    "In the preview: drag the list down with the mouse, or scroll up with the wheel at the top"
+  ]
+}

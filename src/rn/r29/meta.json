@@ -1,0 +1,27 @@
+{
+  "id": 29,
+  "title": "Create a Swipe-to-Delete List",
+  "level": "advanced",
+  "concepts": ["Gestures", "PanResponder", "Animated", "Undo"],
+  "description": "Build an inbox list where each row can be swiped left to reveal a Delete button, or swiped all the way to delete it, with an Undo snackbar. In the real world you would reach for react-native-gesture-handler's Swipeable; it isn't available here, so build it with PanResponder + Animated.",
+  "requirements": [
+    "Swiping a row left follows the finger and reveals a red Delete action behind it",
+    "Releasing past half the action width (or a quick fling) leaves the row open; otherwise it springs back",
+    "A full swipe (past ~60% of the width) deletes the row; pressing Delete does the same",
+    "Deleting animates: the row slides out, then its height collapses to 0 before it is removed from the data",
+    "Only one row can be open at a time; tapping another row or starting to scroll closes the open one",
+    "An Undo snackbar appears for 4 seconds after a delete; Undo puts the item back at its original position",
+    "The list still scrolls vertically: the row only claims the gesture for mostly-horizontal moves"
+  ],
+  "edgeCases": [
+    "Swiping right on a closed row – don't move past 0",
+    "Deleting another item while the snackbar is showing – the new delete replaces it and restarts the 4 s timer",
+    "Undo after more items were removed – clamp the insert index to the list length",
+    "Unmounting with the snackbar timer pending – clear it"
+  ],
+  "hints": [
+    "onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 8 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5",
+    "Keep openId in the parent and pass isOpen to each row; a row closes itself in an effect when it is no longer the open one",
+    "Animate height with useNativeDriver: false, then call onDelete in the animation's completion callback"
+  ]
+}

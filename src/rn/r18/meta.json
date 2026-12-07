@@ -1,0 +1,26 @@
+{
+  "id": 18,
+  "title": "Create a Multi-step Form",
+  "level": "intermediate",
+  "concepts": ["State management", "TextInput", "validation", "useReducer"],
+  "description": "Build a 3-step sign-up wizard: Personal details → Address → Review. Each step validates its own fields before the user can continue, data is kept when going back, and the final Submit sends a simulated request and shows a success screen.",
+  "requirements": [
+    "Step 1 (Personal): full name, email and phone; Step 2 (Address): street, city and a 5–6 digit ZIP/PIN code; Step 3: a read-only review of everything with 'Edit' links per section",
+    "Show a progress indicator (step dots or bar plus 'Step 2 of 3')",
+    "Next validates only the current step and shows an error under each invalid field; Back never validates",
+    "All entered data is kept when moving back and forth between steps",
+    "Submit shows a loading state, simulates a request with setTimeout (~1.5 s), then shows a success screen with a 'Start over' button",
+    "Next/Submit are disabled while submitting"
+  ],
+  "edgeCases": [
+    "Whitespace-only input counts as empty – trim before validating",
+    "Errors should clear for a field as soon as the user edits it",
+    "Double-tapping Submit must not send twice",
+    "Unmounting during the simulated request – clear the timeout"
+  ],
+  "hints": [
+    "Keep one form object in state for all steps and a separate step index",
+    "Write validators per step: validate[step](form) returns an errors object; the step is valid when it is empty",
+    "Edit links on the review step simply call setStep(n)"
+  ]
+}

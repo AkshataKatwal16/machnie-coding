@@ -1,0 +1,25 @@
+{
+  "id": 32,
+  "title": "Form Validation",
+  "level": "intermediate",
+  "concepts": ["Controlled inputs"],
+  "description": "Build a registration form with controlled inputs and client-side validation. Errors appear after a field is touched (blurred) or on submit, and the form can't be submitted while invalid.",
+  "requirements": [
+    "Fields: name, email, phone (10 digits), password (min 8), confirm password, accept-terms checkbox",
+    "All inputs are controlled (value + onChange from one state object)",
+    "Show a field's error only after it has been touched (onBlur) or after a submit attempt",
+    "Invalid fields get a red border and an error message below them",
+    "On submit with errors, focus the first invalid field",
+    "On a successful submit, show a success message and reset the form"
+  ],
+  "edgeCases": [
+    "Whitespace-only names are invalid",
+    "Confirm password must re-validate when the password changes",
+    "Checkbox inputs use `checked`, not `value`"
+  ],
+  "hints": [
+    "One values object + one touched object; compute errors with a validate(values) function on every render",
+    "A generic handleChange can read e.target.name / type / checked",
+    "Give inputs refs (or use form.elements[name]) to focus the first invalid one"
+  ]
+}

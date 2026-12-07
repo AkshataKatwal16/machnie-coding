@@ -1,0 +1,25 @@
+{
+  "id": 6,
+  "title": "Create Tabs (Home, Profile, Settings)",
+  "level": "basic",
+  "concepts": ["Conditional rendering", "useState", "Pressable", "Component state lifetime"],
+  "description": "Build a bottom tab bar by hand (no navigation library) with Home, Profile and Settings tabs. Each screen has some local state, and switching tabs must not lose it.",
+  "requirements": [
+    "A bottom tab bar with three tabs, each with an emoji icon and a label",
+    "The active tab is clearly highlighted (colour + indicator) and exposes accessibilityState={{ selected: true }}",
+    "Tapping a tab shows its screen above the bar; the header title follows the active tab",
+    "Home has a counter, Profile has an editable bio, Settings has a few Switch toggles",
+    "State inside each screen survives switching away and back (e.g. a toggled Switch stays on)",
+    "Tabs are defined in one config array, so adding a tab is a one-line change"
+  ],
+  "edgeCases": [
+    "Tapping the already-active tab does nothing (or could scroll to top) – it must not reset the screen",
+    "Unmounting inactive screens loses their state – either lift state up or keep screens mounted and hide them",
+    "Don't mount screens the user has never opened (lazy mounting)"
+  ],
+  "hints": [
+    "{active === 'home' && <Home />} unmounts Home when you leave – its useState is gone",
+    "Keeping screens mounted and toggling style={{ display: active ? 'flex' : 'none' }} preserves state, like react-navigation does",
+    "Track which tabs were visited in a Set/object so you only mount a screen on first visit"
+  ]
+}

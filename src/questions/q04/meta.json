@@ -1,0 +1,23 @@
+{
+  "id": 4,
+  "title": "Show/Hide Text (Read More / Read Less)",
+  "level": "basic",
+  "concepts": ["State"],
+  "description": "Build a reusable ReadMore component that truncates long text to a character limit and lets the user expand / collapse it.",
+  "requirements": [
+    "Create a <ReadMore text limit /> component",
+    "If text is longer than limit, show the first `limit` characters followed by …",
+    "A 'Read more' button expands to the full text",
+    "When expanded, the button says 'Read less' and collapses it again",
+    "Render several ReadMore instances, each with independent state"
+  ],
+  "edgeCases": [
+    "Text shorter than the limit – show it fully with no button",
+    "Avoid cutting in the middle of a word (trim back to the last space)",
+    "Empty text should render nothing"
+  ],
+  "hints": [
+    "Keep `expanded` state inside ReadMore so each instance is independent",
+    "text.slice(0, limit) and lastIndexOf(' ') help with word boundaries"
+  ]
+}

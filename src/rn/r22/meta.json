@@ -1,0 +1,27 @@
+{
+  "id": 22,
+  "title": "Create an E-commerce App with Redux and a Cart",
+  "level": "advanced",
+  "concepts": ["Redux Toolkit", "API", "Cart", "createAsyncThunk", "createSelector"],
+  "description": "Build a small shop: a product list loaded from an API, a product detail screen and a cart. All state lives in a Redux Toolkit store; screens switch with simple state-based navigation.",
+  "requirements": [
+    "Create the store with configureStore and two slices: products (loaded with createAsyncThunk from https://dummyjson.com/products?limit=20&select=title,price,thumbnail,rating) and cart",
+    "Show loading, error (with Retry) and success states for the product list",
+    "Products screen: grid/list of products with image, title, price, rating and an Add to cart button; a cart badge in the header shows the item count",
+    "Product detail screen: bigger image, details, quantity already in cart, Add to cart",
+    "Cart screen: line items with − / + quantity controls and Remove, subtotal, item count and an empty state",
+    "Totals (item count, subtotal) come from memoized selectors built with createSelector",
+    "Wrap the app in react-redux's Provider and use useSelector / useDispatch in the screens"
+  ],
+  "edgeCases": [
+    "Adding the same product twice increments its quantity instead of creating a duplicate line",
+    "Decreasing quantity to 0 removes the line",
+    "Network failure – show the error and a Retry that dispatches the thunk again",
+    "Floating point prices – format the subtotal with toFixed(2)"
+  ],
+  "hints": [
+    "Store the cart as { items: { [id]: { product, qty } } } – lookups and updates by id are O(1)",
+    "createAsyncThunk gives you pending / fulfilled / rejected cases for extraReducers",
+    "createSelector([selectCartItems], items => ...) only recomputes when the items object changes"
+  ]
+}

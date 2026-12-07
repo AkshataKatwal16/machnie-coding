@@ -1,0 +1,26 @@
+{
+  "id": 17,
+  "title": "Create Image Picker Functionality",
+  "level": "intermediate",
+  "concepts": ["Image Picker", "permissions", "async/await", "Image"],
+  "description": "Using expo-image-picker, let the user pick a profile avatar (single image) and up to 5 gallery photos (multiple selection). Ask for media-library permission first, handle a denied permission and a cancelled picker gracefully, and show the selected photos in a grid with a remove button on each.",
+  "requirements": [
+    "Request permission with ImagePicker.requestMediaLibraryPermissionsAsync() before opening the picker; if denied, show an explanation instead of crashing",
+    "Avatar: pick one image (allowsEditing, aspect 1:1) and show it in a circle with a placeholder before one is chosen",
+    "Gallery: launchImageLibraryAsync with allowsMultipleSelection and selectionLimit set to the remaining slots (max 5 total)",
+    "Show the gallery as a 3-column grid of thumbnails, each with a ✕ remove button",
+    "Show a 'n / 5' counter and disable the Add button when the limit is reached",
+    "If the user cancels the picker (result.canceled), leave the existing selection unchanged"
+  ],
+  "edgeCases": [
+    "Permission denied – show a message and keep the app usable",
+    "Picker returns more images than the remaining slots – slice to the limit",
+    "Picking the same image twice – skip duplicates by uri",
+    "Double-tapping the button while the picker is open – guard with a 'picking' flag"
+  ],
+  "hints": [
+    "import * as ImagePicker from 'expo-image-picker'; const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync()",
+    "The result looks like { canceled, assets: [{ uri, width, height, fileName }] }",
+    "Use the uri as a stable key for each thumbnail"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": 99,
+  "title": "Maximum Gap",
+  "category": "stack",
+  "level": "hard",
+  "concepts": ["Bucket sort", "Pigeonhole principle"],
+  "functionName": "maximumGap",
+  "params": ["nums"],
+  "description": "Given an integer array `nums`, return the maximum difference between two successive elements in its sorted form. If the array contains fewer than two elements, return `0`. Your algorithm must run in linear time, so you cannot simply sort the array.",
+  "examples": [
+    { "args": [[3, 6, 9, 1]], "expected": 3, "explanation": "Sorted: [1, 3, 6, 9]. The gaps are 2, 3, 3, so the answer is 3." },
+    { "args": [[10]], "expected": 0, "explanation": "Fewer than two elements: 0." }
+  ],
+  "tests": [
+    { "args": [[]], "expected": 0 },
+    { "args": [[1, 1, 1, 1]], "expected": 0 },
+    { "args": [[1, 10]], "expected": 9 },
+    { "args": [[-10, 5, -3]], "expected": 8 },
+    { "args": [[1, 1000000000]], "expected": 999999999 },
+    { "args": [[2, 99, 4, 1, 100, 3]], "expected": 95 },
+    { "args": [[5, 5, 1, 1, 9]], "expected": 4 },
+    { "args": [[1, 3, 100]], "expected": 97 },
+    { "args": [[274435, 258239, 605653, 332487, 364237, 645183, 16392, 339179, 870577, 269198, 715565, 533970, 323091, 115060, 611091, 658178, 870000, 816506, 943856, 435970, 942467, 261760, 753349, 346403, 634792, 4732, 316932, 552680, 628545, 247500, 515870, 379260, 738768, 409702, 331235, 977454, 410374, 550478, 922833, 70105, 742867, 158566, 994249, 916013, 871506, 76196, 397159, 884699, 783039, 572389, 178023, 282147, 894136, 831297, 520281, 318159, 970636, 371217, 285186, 355919, 215745, 159881, 104400, 834419, 605304, 441666, 227461, 504364, 798245, 542344, 577264, 868171, 200375, 166992, 716678, 964698, 9607, 956699, 679418, 889327, 320754, 319673, 868296, 690017, 618018, 802408, 473985, 529968, 233310, 516488, 117413, 257502, 598506, 386708, 668919, 773801, 369771, 236089, 447285, 839122]], "expected": 53713 }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9"],
+  "hints": [
+    "With n numbers between min and max, the largest gap is at least ceil((max - min) / (n - 1)).",
+    "Split [min, max] into buckets no wider than that bound. Then the maximum gap can never be between two numbers in the same bucket.",
+    "Only each bucket's min and max matter: the answer is the largest (bucket min − previous non-empty bucket max)."
+  ],
+  "approach": "Find min and max; if they are equal (or n < 2) the answer is 0. By the pigeonhole principle, the n - 1 gaps sum to max - min, so the largest gap is at least (max - min) / (n - 1). Use buckets of width size = max(1, floor((max - min) / (n - 1))): any two numbers in the same bucket differ by less than size, which is no more than that lower bound, so the maximum gap must cross between buckets. Record only the min and max of each bucket, then walk the non-empty buckets in order and take the largest difference between a bucket's min and the previous non-empty bucket's max.",
+  "complexity": { "time": "O(n)", "space": "O(n)" }
+}

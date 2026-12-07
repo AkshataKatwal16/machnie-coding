@@ -1,0 +1,27 @@
+{
+  "id": 28,
+  "title": "Build a Multi-select Dropdown",
+  "level": "advanced",
+  "concepts": ["Selection logic", "Modal", "Set", "Draft state"],
+  "description": "Build a reusable MultiSelect component: the field shows the chosen values as removable chips, and tapping it opens a Modal with search, checkboxes, Select all / Clear and a maximum number of selections. Changes are only applied when the user taps Done.",
+  "requirements": [
+    "<MultiSelect label options value onChange max /> – value is an array of option values, the component is controlled",
+    "The field shows selected values as chips with a × that removes them; after 3 chips show a \"+N more\" chip; empty → placeholder",
+    "The Modal has a search box, a FlatList of rows with checkboxes and a \"n / max selected\" counter",
+    "Select all selects every item matching the current search (up to the limit); Clear empties the selection",
+    "Selecting more than max is blocked with a visible message",
+    "Done applies the draft selection; Cancel or tapping the backdrop discards it",
+    "Use a Set for the draft selection (O(1) has / add / delete)"
+  ],
+  "edgeCases": [
+    "Select all with a search filter only affects the visible items",
+    "Select all when it would exceed max – fill up to max and tell the user",
+    "onChange output keeps the original option order, not the order of tapping",
+    "Reopening after Cancel shows the last applied selection, not the discarded draft"
+  ],
+  "hints": [
+    "Copy value into a draft Set when the modal opens; never mutate a Set in state – create new Set(prev)",
+    "If every filtered item is already selected, the Select all button can switch to Deselect all",
+    "Build the output with options.filter(o => draft.has(o.value)).map(o => o.value)"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": 10,
+  "title": "Create Tabs Component",
+  "level": "basic",
+  "concepts": ["Conditional rendering"],
+  "description": "Build a reusable Tabs component that takes an array of { label, content } and shows only the active tab's content.",
+  "requirements": [
+    "Accept a `tabs` prop: [{ id, label, content }]",
+    "Render a row of tab buttons; the first tab is active by default",
+    "Clicking a tab shows its content and hides the others",
+    "The active tab button is visually highlighted",
+    "Support a `defaultIndex` prop to choose the initially active tab"
+  ],
+  "edgeCases": [
+    "Empty tabs array → render nothing (or a message)",
+    "defaultIndex out of range → fall back to 0",
+    "Keyboard: ArrowLeft / ArrowRight move between tabs (bonus)"
+  ],
+  "hints": [
+    "Store only the active index in state",
+    "Use role=\"tablist\", role=\"tab\", aria-selected and role=\"tabpanel\" for accessibility"
+  ]
+}

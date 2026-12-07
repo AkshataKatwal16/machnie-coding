@@ -1,0 +1,22 @@
+{
+  "id": 5,
+  "title": "Create a Like / Dislike Button",
+  "level": "basic",
+  "concepts": ["State management"],
+  "description": "Build YouTube-style Like and Dislike buttons with counts. A user can like OR dislike (not both), and clicking the active button again removes the vote.",
+  "requirements": [
+    "Show a Like button and a Dislike button, each with a count (start at e.g. 100 and 25)",
+    "Clicking Like adds 1 to likes and highlights the Like button",
+    "Clicking Like again removes the like (count −1, un-highlight)",
+    "Clicking Dislike while liked switches the vote: likes −1, dislikes +1",
+    "The same rules apply symmetrically for Dislike"
+  ],
+  "edgeCases": [
+    "Counts must never go negative or drift after many clicks",
+    "Derive counts from a single `vote` state ('like' | 'dislike' | null) to avoid inconsistent state"
+  ],
+  "hints": [
+    "Store the base counts plus the user's vote; derive the displayed counts",
+    "likes = base.likes + (vote === 'like' ? 1 : 0)"
+  ]
+}

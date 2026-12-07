@@ -1,0 +1,34 @@
+{
+  "id": 32,
+  "title": "Maximum Number of Vowels in a Substring of Given Length",
+  "category": "sliding-window",
+  "level": "medium",
+  "concepts": ["String", "Sliding window (fixed size)"],
+  "functionName": "maxVowels",
+  "params": ["s", "k"],
+  "description": "Given a lowercase string `s` and an integer `k` (`1 <= k <= s.length`), return the maximum number of vowels (`a`, `e`, `i`, `o`, `u`) in any substring of `s` of length exactly `k`.",
+  "examples": [
+    { "args": ["abciiidef", 3], "expected": 3, "explanation": "\"iii\" contains 3 vowels." },
+    { "args": ["aeiou", 2], "expected": 2, "explanation": "Every substring of length 2 is all vowels." },
+    { "args": ["leetcode", 3], "expected": 2, "explanation": "\"lee\", \"eet\" and \"ode\" each contain 2 vowels." }
+  ],
+  "tests": [
+    { "args": ["a", 1], "expected": 1 },
+    { "args": ["b", 1], "expected": 0 },
+    { "args": ["rhythms", 4], "expected": 0 },
+    { "args": ["tryhard", 4], "expected": 1 },
+    { "args": ["novowelsxyz", 11], "expected": 3 },
+    { "args": ["aaaaa", 5], "expected": 5 },
+    { "args": ["zzzzzzzzzu", 2], "expected": 1 },
+    { "args": ["weallloveyou", 7], "expected": 4 },
+    { "args": ["sbesqxtavzktsyrdhhwlezqmimvrqrrcgdvztyjliayubsepzymdlhbtfgduvcqbwjlzudsmmvechyiadpsicaxvnaljbwankjeksvqyfrtoynyhzvycgmjjnshdvizqdsshyohyjaruodcisblxdwqasyorjbymjcgrooxwbztajbmspenibemxgqhsvmooiecnfjbm", 15], "expected": 6 }
+  ],
+  "compare": "exact",
+  "constraints": ["1 <= k <= s.length <= 10^5", "s consists of lowercase English letters"],
+  "hints": [
+    "Count vowels in the first k characters.",
+    "When the window slides, only two characters change: the one entering and the one leaving."
+  ],
+  "approach": "Count the vowels in the first window of length `k`. Then slide one character at a time: increment the count if the entering character is a vowel and decrement it if the leaving character `s[i - k]` is a vowel, tracking the maximum. You can stop early if the count ever equals `k`.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

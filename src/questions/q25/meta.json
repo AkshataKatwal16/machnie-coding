@@ -1,0 +1,25 @@
+{
+  "id": 25,
+  "title": "Image Gallery with Preview",
+  "level": "intermediate",
+  "concepts": ["Modal", "state"],
+  "description": "Show a grid of thumbnails. Clicking a thumbnail opens a full-size preview in a modal (lightbox) with previous/next navigation.",
+  "requirements": [
+    "Render a responsive grid of image thumbnails",
+    "Clicking a thumbnail opens a modal showing the large image and its caption",
+    "Prev / Next buttons navigate between images (wrapping around at the ends)",
+    "Show an 'n / total' counter in the modal",
+    "Close the modal with a ✕ button, by clicking the backdrop, or with Escape",
+    "Left / Right arrow keys navigate while the modal is open"
+  ],
+  "edgeCases": [
+    "Clicking inside the image must NOT close the modal (stopPropagation)",
+    "Remove keyboard listeners when the modal closes / the component unmounts",
+    "Show a loading placeholder while the large image loads"
+  ],
+  "hints": [
+    "Store only the index of the open image (null when closed)",
+    "Use (i + 1) % length and (i - 1 + length) % length to wrap around",
+    "Add the keydown listener in a useEffect that depends on the open state"
+  ]
+}

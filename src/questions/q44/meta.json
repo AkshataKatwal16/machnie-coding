@@ -1,0 +1,26 @@
+{
+  "id": 44,
+  "title": "Create a Toast Notification System",
+  "level": "advanced",
+  "concepts": ["Context", "timers"],
+  "description": "Build a toast system that any component can trigger via a useToast() hook: toast.success('Saved!'). Toasts stack in a corner, auto-dismiss after a duration, can be closed manually, and pause their timer on hover.",
+  "requirements": [
+    "ToastProvider renders a toast container and exposes a useToast() hook",
+    "API: toast.success / error / info / warning (message, { duration })",
+    "Each toast auto-dismisses after its duration (default 3s)",
+    "Manual close button on each toast",
+    "Hovering a toast pauses its countdown; leaving resumes it",
+    "A visual progress bar shows remaining time",
+    "Limit visible toasts (e.g. max 5) – oldest removed first"
+  ],
+  "edgeCases": [
+    "Timers are cleared when a toast is closed manually or the provider unmounts",
+    "Many toasts fired quickly should each get their own timer",
+    "duration: Infinity (or 0) means sticky – no auto-dismiss"
+  ],
+  "hints": [
+    "Store toasts in an array in the provider; each toast gets a unique id",
+    "Put the timer inside each <Toast /> component with useEffect – it then cleans up itself",
+    "To pause, track remaining time in a ref and restart the timeout on mouse leave"
+  ]
+}

@@ -1,0 +1,12 @@
+.shop { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+section { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; }
+section h2 { margin-top: 0; font-size: 18px; }
+.row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f3f4f6; }
+.row > span:first-child { flex: 1; }
+.price { font-variant-numeric: tabular-nums; min-width: 70px; text-align: right; }
+.qty { display: flex; align-items: center; gap: 6px; }
+.qty button { width: 28px; height: 28px; padding: 0; }
+.total { display: flex; justify-content: space-between; padding: 12px 0; font-size: 18px; }
+.muted { color: #6b7280; }
+.ghost { background: transparent; color: #374151; border: 1px solid #d1d5db; }
+.link { background: none; border: none; color: #ef4444; cursor: pointer; padding: 4px; }

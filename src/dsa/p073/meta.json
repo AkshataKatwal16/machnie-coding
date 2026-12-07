@@ -1,0 +1,39 @@
+{
+  "id": 73,
+  "title": "Find Minimum in Rotated Sorted Array",
+  "category": "binary-search",
+  "level": "medium",
+  "concepts": ["Array", "Binary search", "Rotated array"],
+  "functionName": "findMin",
+  "params": ["nums"],
+  "description": "An ascending array of **distinct** integers has been rotated between 1 and n times, e.g. `[0,1,2,4,5,6,7]` might become `[4,5,6,7,0,1,2]` (or stay unchanged after n rotations). Given the non-empty rotated array `nums`, return its minimum element in O(log n) time.",
+  "examples": [
+    { "args": [[3, 4, 5, 1, 2]], "expected": 1, "explanation": "The original array [1,2,3,4,5] was rotated 3 times." },
+    { "args": [[11, 13, 15, 17]], "expected": 11, "explanation": "Rotated n times = not rotated at all; the minimum is the first element." }
+  ],
+  "tests": [
+    { "args": [[7]], "expected": 7 },
+    { "args": [[2, 1]], "expected": 1 },
+    { "args": [[1, 2]], "expected": 1 },
+    { "args": [[4, 5, 6, 7, 0, 1, 2]], "expected": 0 },
+    { "args": [[2, 3, 4, 5, 6, 7, 1]], "expected": 1 },
+    { "args": [[-1, -5, -4, -3, -2]], "expected": -5 },
+    { "args": [[30, 40, 50, 10, 20]], "expected": 10 },
+    { "args": [[215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320, 325, 330, 335, 340, 345, 350, 355, 360, 365, 370, 375, 380, 385, 390, 395, 400, 405, 410, 415, 420, 425, 430, 435, 440, 445, -300, -295, -290, -285, -280, -275, -270, -265, -260, -255, -250, -245, -240, -235, -230, -225, -220, -215, -210, -205, -200, -195, -190, -185, -180, -175, -170, -165, -160, -155, -150, -145, -140, -135, -130, -125, -120, -115, -110, -105, -100, -95, -90, -85, -80, -75, -70, -65, -60, -55, -50, -45, -40, -35, -30, -25, -20, -15, -10, -5, 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 205, 210]], "expected": -300 },
+    { "args": [[-295, -290, -285, -280, -275, -270, -265, -260, -255, -250, -245, -240, -235, -230, -225, -220, -215, -210, -205, -200, -195, -190, -185, -180, -175, -170, -165, -160, -155, -150, -145, -140, -135, -130, -125, -120, -115, -110, -105, -100, -95, -90, -85, -80, -75, -70, -65, -60, -55, -50, -45, -40, -35, -30, -25, -20, -15, -10, -5, 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320, 325, 330, 335, 340, 345, 350, 355, 360, 365, 370, 375, 380, 385, 390, 395, 400, 405, 410, 415, 420, 425, 430, 435, 440, 445, -300]], "expected": -300 }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "1 <= nums.length <= 5000",
+    "-5000 <= nums[i] <= 5000",
+    "All values of nums are distinct",
+    "nums is an ascending array rotated 1 to n times"
+  ],
+  "hints": [
+    "Compare the middle element with the last element of the current range.",
+    "If nums[mid] > nums[hi], the drop (and the minimum) must be to the right of mid.",
+    "Otherwise mid itself could be the minimum – keep it in the range (hi = mid)."
+  ],
+  "approach": "Binary search with `lo < hi`. If `nums[mid] > nums[hi]`, the rotation point lies strictly to the right of `mid`, so set `lo = mid + 1`. Otherwise the range `[mid..hi]` is sorted and the minimum is at `mid` or to its left, so set `hi = mid`. When the range shrinks to a single index, that element is the minimum.",
+  "complexity": { "time": "O(log n)", "space": "O(1)" }
+}

@@ -1,0 +1,26 @@
+{
+  "id": 20,
+  "title": "Implement Offline Data Storage",
+  "level": "intermediate",
+  "concepts": ["AsyncStorage", "NetInfo", "useEffect", "offline-first"],
+  "description": "Build an offline-first todo list. Todos are persisted with @react-native-async-storage/async-storage so they survive a reload, the header shows whether the device is online (useNetInfo from @react-native-community/netinfo), and every change made is queued as 'pending sync' and synced (simulated) as soon as the device is online.",
+  "requirements": [
+    "Load saved todos from AsyncStorage on mount and show a loading indicator until they are ready",
+    "Add, toggle and delete todos; every change is saved back to AsyncStorage as a JSON string",
+    "Show an Online / Offline badge driven by useNetInfo()",
+    "Each change adds an entry to an outbox; show a 'n changes pending sync' counter",
+    "When online and the outbox is not empty, simulate a sync with setTimeout (~1.2 s) and then empty the synced entries",
+    "A 'Clear storage' button (with an Alert confirmation) removes the saved data and resets the list"
+  ],
+  "edgeCases": [
+    "Don't save before the initial load finishes – the empty initial state would overwrite the stored data",
+    "Corrupted or old-format JSON in storage – catch the JSON.parse error and start fresh instead of crashing",
+    "Changes made while a sync is running must stay pending (only the snapshot that was sent is removed)",
+    "Going offline mid-sync – cancel the sync timer; the entries stay pending"
+  ],
+  "hints": [
+    "Keep a 'loaded' flag; the save effect returns early until it is true",
+    "Store { todos, outbox } under one key so they are always consistent",
+    "To test offline mode in the preview, use your browser DevTools → Network → Offline"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": 14,
+  "title": "Find the Longest Consecutive Sequence",
+  "category": "arrays",
+  "level": "medium",
+  "concepts": ["Array", "Sorting", "Linear scan", "Hash set"],
+  "functionName": "longestConsecutive",
+  "params": ["nums"],
+  "description": "Given an unsorted integer array `nums`, return the length of the longest run of consecutive integers (like 4, 5, 6, 7) that can be formed from its values. The values do not need to be adjacent in the array, and duplicate values count only once. Return 0 for an empty array.",
+  "examples": [
+    { "args": [[100, 4, 200, 1, 3, 2]], "expected": 4, "explanation": "The longest run is 1, 2, 3, 4." },
+    { "args": [[0, 3, 7, 2, 5, 8, 4, 6, 0, 1]], "expected": 9, "explanation": "All of 0..8 are present (the second 0 is ignored)." },
+    { "args": [[1, 2, 0, 1]], "expected": 3, "explanation": "Duplicates do not extend a run: 0, 1, 2 has length 3." }
+  ],
+  "tests": [
+    { "args": [[]], "expected": 0 },
+    { "args": [[5]], "expected": 1 },
+    { "args": [[10, 30, 20]], "expected": 1 },
+    { "args": [[-3, -2, -1, 5]], "expected": 3 },
+    { "args": [[7, 7, 7, 7]], "expected": 1 },
+    { "args": [[9, 1, 4, 7, 3, -1, 0, 5, 8, -1, 6]], "expected": 7 },
+    { "args": [[1, 3, 5, 2, 4]], "expected": 5 },
+    { "args": [[20, 44, -27, 22, 27, -58, -79, 68, 83, 53, -53, -5, 37, 9, -77, 6, -15, 89, 26, 30, -93, -56, -89, -4, -18, 76, 47, -26, 46, -45, 78, 56, 28, 77, 78, 85, 94, 29, 28, 44, 53, -83, 79, -12, 24, -27, 19, 21, 49, 6, 8, 55, 69, -52, 31, -95, -54, 9, -98, -29, 23, 59, -41, -32, 28, -73, -57, -85, -22, -84, -36, 5, 59, 25, 88, 94, 32, 39, -2, 85, -100, 70]], "expected": 14 }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9"],
+  "hints": [
+    "After sorting, consecutive values sit next to each other.",
+    "Scan the sorted array: extend the current run when the next value is exactly 1 more, skip exact duplicates, and reset otherwise.",
+    "Can you avoid sorting entirely with a Set and only start counting at the beginning of a run?"
+  ],
+  "approach": "Sort a copy of the array, then scan it once while tracking the current run length. If the next value equals the previous one it is a duplicate – skip it; if it is exactly one more, extend the run; otherwise start a new run of length 1. Keep the best length seen, giving O(n log n) time. An O(n) alternative puts every value in a HashSet and, for each value x where x - 1 is NOT in the set (the start of a run), counts upward while x + 1, x + 2, … are present – each value is visited a constant number of times (see the hashing version of this problem).",
+  "complexity": { "time": "O(n log n)", "space": "O(n) for the sorted copy (O(1) if sorting in place is allowed)" },
+  "related": [41]
+}

@@ -1,0 +1,34 @@
+{
+  "id": 41,
+  "title": "Longest Consecutive Sequence (O(n))",
+  "category": "hashing",
+  "level": "medium",
+  "concepts": ["Hash set", "Sequence start detection"],
+  "functionName": "longestConsecutive",
+  "params": ["nums"],
+  "description": "Given an unsorted array of integers `nums`, return the length of the longest run of consecutive integers (like 4, 5, 6, 7) that can be formed from its values. Duplicates count once. This is the O(n) version: solve it with a HashSet instead of sorting. An empty array returns 0.",
+  "examples": [
+    { "args": [[100, 4, 200, 1, 3, 2]], "expected": 4, "explanation": "The values 1, 2, 3, 4 form the longest run." },
+    { "args": [[0, 3, 7, 2, 5, 8, 4, 6, 0, 1]], "expected": 9, "explanation": "0 through 8 are all present." }
+  ],
+  "tests": [
+    { "args": [[]], "expected": 0 },
+    { "args": [[42]], "expected": 1 },
+    { "args": [[1, 2, 0, 1]], "expected": 3 },
+    { "args": [[-3, -1, -2, 5, 6]], "expected": 3 },
+    { "args": [[10, 30, 20]], "expected": 1 },
+    { "args": [[7, 7, 7, 7]], "expected": 1 },
+    { "args": [[9, 1, 4, 7, 3, -1, 0, 5, 8, -1, 6]], "expected": 7 },
+    { "args": [[-181, -136, 142, -2, -70, -199, -160, 193, 122, 35, 191, 117, 89, 134, 194, 59, 68, -147, 118, -58, 67, -2, 163, -14, -187, 69, -153, -139, 198, -39, -22, -179, 170, -25, 52, 193, 115, 111, -48, -112, 90, -178, -190, 138, -35, 145, 61, -95, -140, -166, 36, 27, 64, -169, -89, -96, -164, -128, -158, -87, 138, -158, -6, 167, -179, 82, 72, -36, -195, -146, -121, 79, 128, 62, -114, -7, -108, 110, -194, -92, -75, -47, -31, -29, -170, -183, 160, -168, 9, 175, 122, -125, -175, -110, 169, 113, -59, 185, -80, -164, -57, 59, -4, -19, -11, 59, 14, -188, 25, 152, 103, 148, -55, -8, -143, 17, -74, -11, 123, -6, -39, 129, 186, -5, -45, -28, 129, 23, 167, 186, 185, -151, 38, 85, -83, -13, -147, 137, -90, -173, -143, 132, -133, -198, 101, -81, 160, -115, 184, -49]], "expected": 5 }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9", "Target: O(n) time (no sorting)."],
+  "hints": [
+    "Put every value into a Set so \"is x present?\" is O(1).",
+    "Only start counting from a value x when x - 1 is NOT in the set – that x is the beginning of a run.",
+    "From each start, walk x + 1, x + 2, … while they exist. Each value is visited at most twice overall."
+  ],
+  "approach": "Load all values into a Set. A value x starts a run only if x - 1 is absent; for each such start, count upward while x + 1, x + 2, … are in the set and track the longest length. Because counting only begins at run starts, every value is stepped over at most once inside a run, giving O(n) total – faster than the O(n log n) sort-based version.",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "related": [14]
+}

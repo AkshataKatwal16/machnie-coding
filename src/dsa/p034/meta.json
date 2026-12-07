@@ -1,0 +1,35 @@
+{
+  "id": 34,
+  "title": "Find All Anagrams in a String",
+  "category": "sliding-window",
+  "level": "medium",
+  "concepts": ["String", "Sliding window (fixed size)", "Frequency count"],
+  "functionName": "findAnagrams",
+  "params": ["s", "p"],
+  "description": "Given two lowercase strings `s` and `p`, return the start indices of every substring of `s` that is an anagram of `p` (same letters with the same counts, length `p.length`). Return the indices in increasing order, or `[]` if there are none.",
+  "examples": [
+    { "args": ["cbaebabacd", "abc"], "expected": [0, 6], "explanation": "\"cba\" starts at 0 and \"bac\" starts at 6." },
+    { "args": ["abab", "ab"], "expected": [0, 1, 2], "explanation": "\"ab\", \"ba\" and \"ab\" start at 0, 1 and 2." }
+  ],
+  "tests": [
+    { "args": ["", "a"], "expected": [] },
+    { "args": ["a", "a"], "expected": [0] },
+    { "args": ["a", "ab"], "expected": [] },
+    { "args": ["aaaa", "a"], "expected": [0, 1, 2, 3] },
+    { "args": ["aaaa", "aa"], "expected": [0, 1, 2] },
+    { "args": ["abcd", "e"], "expected": [] },
+    { "args": ["baa", "aa"], "expected": [1] },
+    { "args": ["acdcaeccde", "c"], "expected": [1, 3, 6, 7] },
+    { "args": ["xyzzyxzyx", "xyz"], "expected": [0, 3, 4, 5, 6] },
+    { "args": ["abbbaabaacccaacabcbcccbaccaabcbbbabcccacbcabbbbccaaccbbbaaaaccbccbbbabccbaabccacccabacacbbccccbaacabbacbbacbbbaacbbbbaccabbaabaccacababccbaaabbcabcbaaabccacbbacaccaacaaacbbbbabbbccacccaabcbccbbcbbcbcb", "abc"], "expected": [14, 15, 21, 22, 27, 33, 38, 40, 41, 68, 71, 74, 81, 83, 86, 93, 97, 100, 101, 104, 105, 111, 116, 119, 125, 130, 133, 136, 142, 143, 144, 146, 150, 154, 157, 168, 185] }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= s.length <= 3 * 10^4", "1 <= p.length <= 3 * 10^4", "s and p consist of lowercase English letters"],
+  "hints": [
+    "This is \"Permutation in String\", but collect every match instead of stopping at the first.",
+    "Keep 26-letter counts for p and for the current window of s."
+  ],
+  "approach": "Count the letters of `p`. Slide a window of length `p.length` over `s`, adding the entering letter and removing the leaving one, and maintain how many letters currently have matching counts. Whenever all 26 letters match, the window start is an anagram index. Scanning left to right yields the indices in increasing order.",
+  "complexity": { "time": "O(n)", "space": "O(1) (26 letters)" },
+  "related": [66]
+}

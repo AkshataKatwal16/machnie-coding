@@ -1,0 +1,33 @@
+{
+  "id": 16,
+  "title": "Two Sum in a Sorted Array",
+  "category": "two-pointers",
+  "level": "easy",
+  "concepts": ["Array", "Two pointers", "Sorted input"],
+  "functionName": "twoSumSorted",
+  "params": ["numbers", "target"],
+  "description": "Given an array of integers `numbers` sorted in non-decreasing order and an integer `target`, find the two numbers that add up to `target`. Return their 0-based indices as `[i, j]` with `i < j`. Exactly one valid pair exists and you may not use the same element twice. Use O(1) extra space.",
+  "examples": [
+    { "args": [[2, 7, 11, 15], 9], "expected": [0, 1], "explanation": "2 + 7 = 9, so the answer is indices 0 and 1." },
+    { "args": [[2, 3, 4], 6], "expected": [0, 2], "explanation": "2 + 4 = 6." },
+    { "args": [[-3, -1, 0, 2, 5], -4], "expected": [0, 1], "explanation": "-3 + -1 = -4." }
+  ],
+  "tests": [
+    { "args": [[-1, 0], -1], "expected": [0, 1] },
+    { "args": [[0, 0, 3, 4], 0], "expected": [0, 1] },
+    { "args": [[1, 2, 3, 4, 4, 9, 56, 90], 8], "expected": [3, 4] },
+    { "args": [[5, 25, 75], 100], "expected": [1, 2] },
+    { "args": [[-10, -5, 0, 3, 7, 20], 15], "expected": [1, 5] },
+    { "args": [[1, 3], 4], "expected": [0, 1] },
+    { "args": [[-8, -6, -4, -2], -14], "expected": [0, 1] },
+    { "args": [[0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 182, 184, 186, 188, 190, 192, 194, 196, 1001], 1197], "expected": [98, 99] }
+  ],
+  "compare": "exact",
+  "constraints": ["2 <= numbers.length <= 3 * 10^4", "-1000 <= numbers[i] <= 1000", "numbers is sorted in non-decreasing order", "Exactly one solution exists"],
+  "hints": [
+    "Put one pointer at the start and one at the end.",
+    "If the sum is too small, which pointer should move to make it bigger?"
+  ],
+  "approach": "Start with `left = 0` and `right = n - 1`. If `numbers[left] + numbers[right]` equals the target you are done; if it is too small, move `left` right to increase the sum; if it is too large, move `right` left to decrease it. Because the array is sorted, each move safely discards a value that can never be part of the answer.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

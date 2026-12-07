@@ -1,0 +1,27 @@
+{
+  "id": 45,
+  "title": "Build a Typeahead Search Component",
+  "level": "advanced",
+  "concepts": ["Debouncing", "API"],
+  "description": "Build a production-grade typeahead that searches products from dummyjson.com as the user types. Requests are debounced, results are cached, matching text is highlighted, and the dropdown is fully keyboard accessible.",
+  "requirements": [
+    "Debounce input (~300ms) before calling https://dummyjson.com/products/search?q=",
+    "Show loading, error and 'no results' states in the dropdown",
+    "Highlight the matching part of each suggestion",
+    "Arrow Up/Down moves the active option, Enter selects, Escape closes",
+    "Clicking outside closes the dropdown",
+    "Cache results per query so repeated queries don't hit the network",
+    "Show the selected product below the input"
+  ],
+  "edgeCases": [
+    "Out-of-order responses: a slow old request must never overwrite newer results (abort it)",
+    "Queries shorter than 2 characters don't trigger a search",
+    "Special regex characters in the query must not break highlighting",
+    "Active index resets when results change"
+  ],
+  "hints": [
+    "Combine a debounced value + useEffect with AbortController",
+    "A useRef(new Map()) works well as an in-memory cache",
+    "Use role=\"combobox\", role=\"listbox\", role=\"option\" and aria-activedescendant for a11y"
+  ]
+}

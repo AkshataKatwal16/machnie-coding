@@ -1,0 +1,24 @@
+{
+  "id": 8,
+  "title": "Create a Character Counter",
+  "level": "basic",
+  "concepts": ["Input handling"],
+  "description": "Build a textarea with a live character counter and a maximum length, like a tweet composer.",
+  "requirements": [
+    "A textarea with a max length of 200 characters",
+    "Show 'X / 200' characters used, updating as the user types",
+    "Also show word count",
+    "Counter turns orange when 20 or fewer characters remain and red at the limit",
+    "Prevent typing beyond the limit",
+    "A Clear button empties the textarea"
+  ],
+  "edgeCases": [
+    "Pasting text longer than the limit should be truncated to the limit",
+    "Word count of empty / whitespace-only text is 0",
+    "Multiple spaces or new lines between words count as one separator"
+  ],
+  "hints": [
+    "Slice the value in onChange: e.target.value.slice(0, MAX)",
+    "text.trim().split(/\\s+/).filter(Boolean).length counts words"
+  ]
+}

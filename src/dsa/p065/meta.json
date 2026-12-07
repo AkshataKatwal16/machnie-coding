@@ -1,0 +1,38 @@
+{
+  "id": 65,
+  "title": "Longest Substring with At Most K Distinct Characters",
+  "category": "strings",
+  "level": "medium",
+  "concepts": ["String", "Sliding window", "Hash map"],
+  "functionName": "lengthOfLongestSubstringKDistinct",
+  "params": ["s", "k"],
+  "description": "Given a string `s` and an integer `k`, return the length of the longest substring of `s` that contains at most `k` distinct characters. Return `0` if `s` is empty or `k` is 0.",
+  "examples": [
+    { "args": ["eceba", 2], "expected": 3, "explanation": "'ece' uses only 'e' and 'c'." },
+    { "args": ["aa", 1], "expected": 2, "explanation": "The whole string 'aa' has one distinct character." },
+    { "args": ["abaccc", 2], "expected": 4, "explanation": "'accc' uses only 'a' and 'c'." }
+  ],
+  "tests": [
+    { "args": ["", 2], "expected": 0 },
+    { "args": ["abc", 0], "expected": 0 },
+    { "args": ["a", 1], "expected": 1 },
+    { "args": ["aabbcc", 1], "expected": 2 },
+    { "args": ["aabbcc", 3], "expected": 6 },
+    { "args": ["abc", 5], "expected": 3 },
+    { "args": ["abcadcacacaca", 3], "expected": 11 },
+    { "args": ["ababffzzeee", 2], "expected": 5 },
+    { "args": ["cadccdbddabbbbdacabaddacdbababababdabbbcabdaaabacadddbbbcbbdcbcbdbbcaadbdcabbcddaccbabdccadddaccadcdbadcadbcadcbcdaaccbdacabadcdbcdbdddbbbccbdbdabcddc", 2], "expected": 9 }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= s.length <= 5 * 10^4",
+    "0 <= k <= 50",
+    "s consists of English letters"
+  ],
+  "hints": [
+    "Grow a window to the right; shrink it from the left only when it becomes invalid.",
+    "Keep a Map of character → count inside the window; its size is the number of distinct characters."
+  ],
+  "approach": "Use a sliding window `[left, right]` with a Map counting characters inside it. Extend `right` one step at a time and add `s[right]`. While the Map has more than `k` keys, remove `s[left]` (deleting the key when its count reaches 0) and advance `left`. After each step the window is valid, so update the best length with `right - left + 1`. Each index enters and leaves the window once.",
+  "complexity": { "time": "O(n)", "space": "O(k)" }
+}

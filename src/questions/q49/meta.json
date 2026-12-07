@@ -1,0 +1,27 @@
+{
+  "id": 49,
+  "title": "Build a Chat UI",
+  "level": "advanced",
+  "concepts": ["API", "real-time updates"],
+  "description": "Build a chat window with a contact list and a conversation view. Sending a message shows it instantly (optimistic update), then a simulated server confirms it and the other person replies after a 'typing…' indicator. The view auto-scrolls to the newest message.",
+  "requirements": [
+    "Sidebar of conversations with last-message preview and unread count",
+    "Message list with sent/received bubbles and timestamps",
+    "Send with Enter (Shift+Enter = newline); empty messages are ignored",
+    "Optimistic update: message appears immediately with status 'sending', then 'sent' ✓",
+    "Simulated real-time reply: 'typing…' indicator, then a bot message arrives",
+    "Auto-scroll to the bottom on new messages",
+    "Switching conversation keeps each chat's history"
+  ],
+  "edgeCases": [
+    "A reply for a conversation that isn't open increments its unread badge instead",
+    "Simulate occasional send failures with a 'retry' option",
+    "Timers are cleared when the component unmounts",
+    "Long messages wrap without breaking the layout"
+  ],
+  "hints": [
+    "Store messages as an object keyed by conversation id",
+    "A ref on a dummy div at the end of the list + scrollIntoView() handles auto-scroll",
+    "Use a function to update state inside setTimeout (setX(prev => …)) to avoid stale closures"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": 13,
+  "title": "Implement Pagination / Infinite Scroll",
+  "level": "intermediate",
+  "concepts": ["onEndReached", "FlatList", "useRef", "Fetch"],
+  "description": "Build an infinite product list using https://dummyjson.com/products?limit=10&skip=N&select=title,price,thumbnail. Load the first page on mount and fetch the next page as the user scrolls near the bottom, until every product has been loaded.",
+  "requirements": [
+    "Load the first 10 products on mount with a full-screen spinner",
+    "Use FlatList's onEndReached with an onEndReachedThreshold (e.g. 0.5) to load the next page",
+    "Append new items to the existing list; show a footer spinner while a page is loading",
+    "Stop requesting when skip >= total and show an 'All N products loaded' footer",
+    "If a page fails, show an inline error in the footer with a 'Try again' button that retries the same page",
+    "Each row shows the thumbnail, title and price"
+  ],
+  "edgeCases": [
+    "onEndReached can fire several times in a row – guard with a ref so the same page is never requested twice",
+    "Duplicate items if a page is appended twice – de-duplicate by id or rely on the guard",
+    "The first page might not fill the screen – onEndReached still fires, and the guard keeps it safe",
+    "Unmounting during a request – abort it"
+  ],
+  "hints": [
+    "State updates are async; a useRef(false) loading flag is checked synchronously and blocks duplicate calls",
+    "Keep skip and total next to the items; hasMore = items.length < total",
+    "ListFooterComponent can render the spinner, the error or the 'end' message"
+  ]
+}

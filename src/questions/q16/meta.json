@@ -1,0 +1,25 @@
+{
+  "id": 16,
+  "title": "Todo App with Edit and Delete",
+  "level": "intermediate",
+  "concepts": ["CRUD"],
+  "description": "Build a todo app that supports the full CRUD cycle: create todos, list them, edit a todo inline, toggle completion and delete it.",
+  "requirements": [
+    "An input + Add button creates a new todo (Enter key also adds)",
+    "Each todo shows its text, a checkbox to toggle completed, and Edit / Delete buttons",
+    "Clicking Edit turns the text into an input pre-filled with the current text, with Save / Cancel",
+    "Enter saves, Escape cancels the edit",
+    "Show a count of remaining (not completed) todos",
+    "Show an empty state when there are no todos"
+  ],
+  "edgeCases": [
+    "Ignore empty or whitespace-only todos (both when adding and when saving an edit)",
+    "Only one todo should be in edit mode at a time",
+    "Trim whitespace from todo text"
+  ],
+  "hints": [
+    "Store todos as an array of { id, text, done } and keep a separate editingId state",
+    "Never mutate state: use map() for updates and filter() for deletes",
+    "Use Date.now() or crypto.randomUUID() for ids"
+  ]
+}

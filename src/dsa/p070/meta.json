@@ -1,0 +1,38 @@
+{
+  "id": 70,
+  "title": "First and Last Occurrence",
+  "category": "binary-search",
+  "level": "medium",
+  "concepts": ["Array", "Binary search", "Lower / upper bound"],
+  "functionName": "searchRange",
+  "params": ["nums", "target"],
+  "description": "Given an array of integers `nums` sorted in non-decreasing order (duplicates allowed) and a `target`, return `[first, last]` – the indices of the first and last occurrence of `target`. If `target` is not present, return `[-1, -1]`. Your algorithm must run in O(log n) time.",
+  "examples": [
+    { "args": [[5, 7, 7, 8, 8, 10], 8], "expected": [3, 4], "explanation": "8 appears at indices 3 and 4." },
+    { "args": [[5, 7, 7, 8, 8, 10], 6], "expected": [-1, -1], "explanation": "6 is not in the array." }
+  ],
+  "tests": [
+    { "args": [[], 0], "expected": [-1, -1] },
+    { "args": [[1], 1], "expected": [0, 0] },
+    { "args": [[1], 0], "expected": [-1, -1] },
+    { "args": [[2, 2, 2, 2, 2], 2], "expected": [0, 4] },
+    { "args": [[1, 2, 2, 3], 3], "expected": [3, 3] },
+    { "args": [[1, 1, 2, 3], 1], "expected": [0, 1] },
+    { "args": [[1, 3, 5], 4], "expected": [-1, -1] },
+    { "args": [[1, 3, 5], 6], "expected": [-1, -1] },
+    { "args": [[0, 0, 0, 0, 2, 4, 4, 4, 6, 6, 6, 6, 8, 8, 10, 10, 10, 12, 12, 12, 14, 14, 14, 14, 16, 18, 18, 18, 18, 20, 22, 22, 22, 24, 24, 24, 24, 26, 26, 26, 28, 28, 30, 30, 30, 30, 32, 32, 34, 36, 36, 38, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 42, 42, 42, 44, 44, 46, 46, 46, 48, 48, 50, 50, 52, 52, 52, 52, 54, 54, 56, 56, 58, 58, 58, 58, 60, 60, 60, 60, 62, 62, 62, 64, 66, 66, 66, 66, 68, 70, 70, 70, 72, 72, 74, 76, 76, 76, 76, 78, 78, 80, 80, 80, 80, 82, 84, 86, 86, 86, 86, 88, 88, 90, 92, 92, 92, 94, 94, 96, 98, 98, 98, 98, 100, 100, 100], 40], "expected": [52, 74] }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= nums.length <= 10^5",
+    "-10^9 <= nums[i], target <= 10^9",
+    "nums is sorted in non-decreasing order"
+  ],
+  "hints": [
+    "A normal binary search finds *an* occurrence – you need the boundaries.",
+    "When you find the target while searching for the first occurrence, record it and keep searching to the left.",
+    "Do a second binary search for the last occurrence that keeps searching to the right."
+  ],
+  "approach": "Run two binary searches. To find the first occurrence, whenever `nums[mid] === target` record `mid` and continue in the left half (`hi = mid - 1`); for the last occurrence, record and continue in the right half (`lo = mid + 1`). Smaller / larger values move the bounds as in ordinary binary search. If the first search never records an index, the target is absent. Two O(log n) searches stay O(log n) even when the whole array is the target.",
+  "complexity": { "time": "O(log n)", "space": "O(1)" }
+}

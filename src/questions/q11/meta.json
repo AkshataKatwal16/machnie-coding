@@ -1,0 +1,24 @@
+{
+  "id": 11,
+  "title": "Create an Accordion",
+  "level": "basic",
+  "concepts": ["State", "props"],
+  "description": "Build an FAQ accordion. Each item has a header that expands/collapses its content. Support both 'only one open at a time' and 'multiple open' modes.",
+  "requirements": [
+    "Accept an `items` prop: [{ id, title, content }]",
+    "Clicking a header toggles its panel open / closed",
+    "Show a +/− or chevron icon indicating state",
+    "By default, opening one item closes the others (single mode)",
+    "An `allowMultiple` prop lets several items be open at once",
+    "Render a checkbox in the demo to switch between the two modes"
+  ],
+  "edgeCases": [
+    "Clicking an open item in single mode closes it (all closed is valid)",
+    "Switching from multiple to single mode with several open should keep at most one open",
+    "Headers must be buttons for keyboard accessibility (aria-expanded)"
+  ],
+  "hints": [
+    "Lift state up: the Accordion owns an array (or Set) of open ids; AccordionItem is presentational",
+    "Single mode: setOpen(isOpen ? [] : [id]); multiple: add/remove id"
+  ]
+}

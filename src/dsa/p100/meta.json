@@ -1,0 +1,40 @@
+{
+  "id": 100,
+  "title": "Median of Two Sorted Arrays (Merge Walk)",
+  "category": "stack",
+  "level": "hard",
+  "concepts": ["Two pointers", "Merge", "Median"],
+  "functionName": "findMedianSortedArrays",
+  "params": ["nums1", "nums2"],
+  "description": "Given two sorted arrays `nums1` and `nums2` (at least one of them non-empty), return the median of all their elements combined. If the total count is even, the median is the average of the two middle values. Solve it here with an O(m + n) two-pointer walk, without building the merged array.",
+  "examples": [
+    { "args": [[1, 3], [2]], "expected": 2, "explanation": "Combined [1, 2, 3]: the median is 2." },
+    { "args": [[1, 2], [3, 4]], "expected": 2.5, "explanation": "Combined [1, 2, 3, 4]: (2 + 3) / 2 = 2.5." }
+  ],
+  "tests": [
+    { "args": [[], [7]], "expected": 7 },
+    { "args": [[4, 8], []], "expected": 6 },
+    { "args": [[5], [5]], "expected": 5 },
+    { "args": [[-5, -3, -1], [-2]], "expected": -2.5 },
+    { "args": [[1, 1, 1], [1, 1, 1]], "expected": 1 },
+    { "args": [[1, 2, 3, 4, 5], [100, 200]], "expected": 4 },
+    { "args": [[0, 0, 10], [-10, 3, 3, 4]], "expected": 3 },
+    { "args": [[2], [1, 3, 4, 5, 6]], "expected": 3.5 },
+    { "args": [[-499, -484, -477, -470, -452, -434, -425, -420, -397, -376, -358, -331, -284, -281, -258, -245, -233, -225, -210, -200, -187, -180, -177, -174, -151, -131, -130, -128, -121, -107, -82, -76, -62, -54, -53, -27, -25, -25, 34, 54, 91, 113, 127, 134, 202, 229, 230, 252, 294, 322, 325, 332, 340, 365, 401, 417, 427, 436, 436, 445], [-284, -269, -256, -231, -220, -217, -212, -204, -173, -67, -49, -42, -7, 27, 29, 33, 33, 43, 54, 113, 197, 200, 205, 268, 270, 280, 280, 288, 318, 387, 411, 420, 480, 494, 505, 539, 593, 701, 727, 774, 796]], "expected": -7 }
+  ],
+  "compare": "approx",
+  "constraints": [
+    "0 <= m, n <= 1000",
+    "1 <= m + n <= 2000",
+    "-10^6 <= nums1[i], nums2[i] <= 10^6",
+    "Both arrays are sorted ascending"
+  ],
+  "hints": [
+    "You never need the whole merged array – only the element at index floor(total / 2) (and the one before it when total is even).",
+    "Walk two pointers like the merge step of merge sort, always taking the smaller head, and remember the previous and current values.",
+    "Careful when one array runs out: keep taking from the other."
+  ],
+  "approach": "Simulate the merge step of merge sort with two pointers, but stop as soon as you reach index floor(total / 2) of the would-be merged array, remembering the previous value as well. If total is odd the median is the current value; if even it is the average of the previous and current values. This is O(m + n) time and O(1) space. The optimal O(log(min(m, n))) solution binary-searches a partition of the smaller array so that everything in the left halves is <= everything in the right halves (see #76).",
+  "complexity": { "time": "O(m + n)", "space": "O(1)" },
+  "related": [76]
+}

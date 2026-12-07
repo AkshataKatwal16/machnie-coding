@@ -1,0 +1,34 @@
+{
+  "id": 86,
+  "title": "Set Matrix Zeroes",
+  "category": "matrix",
+  "level": "medium",
+  "concepts": ["Matrix", "In-place", "Markers"],
+  "functionName": "setZeroes",
+  "params": ["matrix"],
+  "description": "Given an `m x n` integer matrix, if an element is 0, set its entire row and column to 0. Do it **in place** using O(1) extra space. You may return nothing; the mutated input is checked.",
+  "examples": [
+    { "args": [[[1, 1, 1], [1, 0, 1], [1, 1, 1]]], "expected": [[1, 0, 1], [0, 0, 0], [1, 0, 1]], "explanation": "The 0 at (1, 1) zeroes row 1 and column 1." },
+    { "args": [[[0, 1, 2, 0], [3, 4, 5, 2], [1, 3, 1, 5]]], "expected": [[0, 0, 0, 0], [0, 4, 5, 0], [0, 3, 1, 0]], "explanation": "Zeros in the first row clear columns 0 and 3 and the whole first row." }
+  ],
+  "tests": [
+    { "args": [[[5]]], "expected": [[5]] },
+    { "args": [[[0]]], "expected": [[0]] },
+    { "args": [[[1, 2], [3, 4]]], "expected": [[1, 2], [3, 4]] },
+    { "args": [[[1, 0, 3]]], "expected": [[0, 0, 0]] },
+    { "args": [[[1], [0], [3]]], "expected": [[0], [0], [0]] },
+    { "args": [[[-1, 2, 3], [4, 0, -6], [7, 8, 0]]], "expected": [[-1, 0, 0], [0, 0, 0], [0, 0, 0]] },
+    { "args": [[[1, 2, 3, 4], [5, 6, 7, 8], [0, 10, 11, 12], [13, 14, 15, 0]]], "expected": [[0, 2, 3, 0], [0, 6, 7, 0], [0, 0, 0, 0], [0, 0, 0, 0]] },
+    { "args": [[[9, 3, 22, 26, 0, 28, 13, 13, 8, 16], [25, 19, 19, 23, 20, 18, 27, 19, 2, 28], [29, 29, 2, 13, 4, 8, 16, 0, 4, 7], [27, 11, 7, 16, 5, 30, 9, 26, 8, 5], [7, 18, 22, 21, 1, 3, 8, 8, 28, 30], [21, 4, 8, 21, 7, 30, 13, 1, 10, 30], [0, 27, 4, 25, 12, 27, 24, 16, 23, 25], [25, 6, 19, 16, 9, 19, 29, 26, 18, 4], [13, 9, 7, 16, 17, 17, 18, 29, 11, 22]]], "expected": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 19, 19, 23, 0, 18, 27, 0, 2, 28], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 11, 7, 16, 0, 30, 9, 0, 8, 5], [0, 18, 22, 21, 0, 3, 8, 0, 28, 30], [0, 4, 8, 21, 0, 30, 13, 0, 10, 30], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 6, 19, 16, 0, 19, 29, 0, 18, 4], [0, 9, 7, 16, 0, 17, 18, 0, 11, 22]] }
+  ],
+  "compare": "exact",
+  "inPlace": true,
+  "constraints": ["1 <= m, n <= 200", "-2^31 <= matrix[i][j] <= 2^31 - 1"],
+  "hints": [
+    "An easy O(m + n) solution remembers which rows and columns contain a zero. Can you store those flags inside the matrix?",
+    "Use the first row and first column as marker arrays: matrix[i][0] = 0 means \"zero row i\", matrix[0][j] = 0 means \"zero column j\".",
+    "The first row and column are themselves markers, so record with two booleans whether they originally contained a zero, and clear them last."
+  ],
+  "approach": "Reuse the first row and first column as flag storage. First record in two booleans whether row 0 and column 0 themselves contain a zero. Then for every other cell that is 0, set matrix[i][0] and matrix[0][j] to 0. Next zero every inner cell whose row or column marker is 0, and finally zero row 0 and/or column 0 according to the two booleans. Order matters: the markers must be consumed before they are overwritten.",
+  "complexity": { "time": "O(m · n)", "space": "O(1)" }
+}

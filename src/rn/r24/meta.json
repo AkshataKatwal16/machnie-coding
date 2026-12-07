@@ -1,0 +1,27 @@
+{
+  "id": 24,
+  "title": "Create a Draggable Bottom Sheet",
+  "level": "advanced",
+  "concepts": ["Gestures", "Animations", "PanResponder", "Animated"],
+  "description": "Build a reusable BottomSheet component (no libraries – just Animated and PanResponder) that slides up over the screen, snaps to 25% / 50% / 90% of the screen height, can be dragged between snap points and closes when dragged down or when the backdrop is tapped.",
+  "requirements": [
+    "<BottomSheet visible onClose snapPoints={[0.25, 0.5, 0.9]} initialIndex={1}> renders any children",
+    "Snap heights are fractions of the container height measured with onLayout (fall back to useWindowDimensions)",
+    "Opening slides the sheet up with a spring; closing slides it down before it unmounts",
+    "Drag the handle to move the sheet; on release it snaps to the nearest point, taking the fling velocity into account",
+    "Dragging down past the lowest snap point (or a fast downward fling) closes the sheet",
+    "A dim backdrop fades with the sheet position and closes the sheet when tapped",
+    "Use Animated with useNativeDriver: false (react-native-reanimated / gesture-handler are not available)"
+  ],
+  "edgeCases": [
+    "Grabbing the sheet while it is still animating – stop the animation and continue from where it is",
+    "Dragging above the highest snap point – resist instead of moving freely",
+    "The parent sets visible={false} itself – the sheet must still animate out",
+    "Container height changes (rotation / resize) – recompute the snap positions"
+  ],
+  "hints": [
+    "Work in translateY: 0 means fully open at the highest snap; sheetHeight means hidden",
+    "Project where the sheet would land: y + vy * 200, then pick the closest snap (including 'closed')",
+    "PanResponder is created once – read the latest sizes / callbacks from a ref"
+  ]
+}

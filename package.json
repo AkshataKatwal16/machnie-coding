@@ -1,0 +1,34 @@
+{
+  "name": "react-machine-coding-platform",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/next.mjs dev -p 5173",
+    "build": "node scripts/next.mjs build",
+    "start": "node scripts/next.mjs start -p 5173",
+    "check": "node scripts/check-questions.mjs && node scripts/check-rn.mjs && node scripts/check-dsa.mjs",
+    "check:react": "node scripts/check-questions.mjs",
+    "check:dsa": "node scripts/check-dsa.mjs",
+    "predev": "node scripts/copy-vendor.mjs",
+    "prebuild": "node scripts/copy-vendor.mjs",
+    "postinstall": "node scripts/copy-vendor.mjs",
+    "check:rn": "node scripts/check-rn.mjs"
+  },
+  "dependencies": {
+    "@babel/standalone": "^7.26.2",
+    "@codemirror/lang-css": "^6.3.0",
+    "@codemirror/lang-javascript": "^6.2.2",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "@reduxjs/toolkit": "^2.16.0",
+    "@uiw/react-codemirror": "^4.23.6",
+    "esbuild": "^0.28.2",
+    "next": "^14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-native-web": "^0.21.4",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^6.28.0"
+  }
+}

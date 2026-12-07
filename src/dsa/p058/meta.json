@@ -1,0 +1,36 @@
+{
+  "id": 58,
+  "title": "First Non-Repeating Character",
+  "category": "strings",
+  "level": "easy",
+  "concepts": ["String", "Hash map", "Frequency count"],
+  "functionName": "firstUniqChar",
+  "params": ["s"],
+  "description": "Given a string `s` of lowercase English letters, find the first character that appears exactly once and return its index. If every character repeats (or the string is empty), return `-1`.",
+  "examples": [
+    { "args": ["leetcode"], "expected": 0, "explanation": "'l' appears only once and it is the very first character." },
+    { "args": ["loveleetcode"], "expected": 2, "explanation": "'l' and 'o' repeat; 'v' at index 2 is the first unique character." },
+    { "args": ["aabb"], "expected": -1, "explanation": "Every character appears twice." }
+  ],
+  "tests": [
+    { "args": [""], "expected": -1 },
+    { "args": ["z"], "expected": 0 },
+    { "args": ["aabbc"], "expected": 4 },
+    { "args": ["abcabd"], "expected": 2 },
+    { "args": ["dddccdbba"], "expected": 8 },
+    { "args": ["zz"], "expected": -1 },
+    { "args": ["xyzzyx"], "expected": -1 },
+    { "args": ["woqgulivcgcaikfedlcuptifuunqqpjmmpkgcpsmbudphmmbhtlvpesapskmkukqivfagwoqlskeulqrtmmbclecevqovuplucmskgpetaurmgbapgkpinvwabvorbuqqhirfdwpvqdrbedvpcepvlxyabcdefghijklmnopqrstuvw"], "expected": 150 }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= s.length <= 10^5",
+    "s consists of lowercase English letters"
+  ],
+  "hints": [
+    "One pass is not enough to know if a character repeats later – use two passes.",
+    "First count every character, then scan again and return the first index whose count is 1."
+  ],
+  "approach": "Make a first pass to count how often each letter occurs (an array of 26 counters). Then make a second pass over the string in order and return the first index whose letter has a count of exactly 1. If the second pass finishes without finding one, return -1.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

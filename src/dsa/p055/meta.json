@@ -1,0 +1,38 @@
+{
+  "id": 55,
+  "title": "Check Palindrome String",
+  "category": "strings",
+  "level": "easy",
+  "concepts": ["String", "Two pointers"],
+  "functionName": "isPalindrome",
+  "params": ["s"],
+  "description": "Given a string `s`, return `true` if it reads exactly the same forwards and backwards, otherwise `false`. Compare characters exactly: the check is case-sensitive and spaces / punctuation count as characters. An empty string is a palindrome.",
+  "examples": [
+    { "args": ["racecar"], "expected": true, "explanation": "r-a-c-e-c-a-r is the same in both directions." },
+    { "args": ["Abba"], "expected": false, "explanation": "'A' and 'a' are different characters – the check is case-sensitive." },
+    { "args": ["abca"], "expected": false, "explanation": "The second character 'b' does not match the second-to-last 'c'." }
+  ],
+  "tests": [
+    { "args": [""], "expected": true },
+    { "args": ["a"], "expected": true },
+    { "args": ["aa"], "expected": true },
+    { "args": ["ab"], "expected": false },
+    { "args": ["abba"], "expected": true },
+    { "args": ["a b a"], "expected": true },
+    { "args": ["ab a"], "expected": false },
+    { "args": ["!@#@!"], "expected": true },
+    { "args": ["ycaxcaxxabxbxzyyyczzcxzzazcybcabaxyaxzxxxybxzbcycayzyzyxaybbxaxbzzzcyxqxyczzzbxaxbbyaxyzyzyacycbzxbyxxxzxayxabacbyczazzxczzcyyyzxbxbaxxacxacy"], "expected": true },
+    { "args": ["ycaxcaxxabxbxzyyyczzcxzzazcybcabaxyaxzxxxybxzbcycayzyzyxaybbxaxbzzzcyxqpxyczzzbxaxbbyaxyzyzyacycbzxbyxxxzxayxabacbyczazzxczzcyyyzxbxbaxxacxacy"], "expected": false }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= s.length <= 10^5",
+    "s consists of printable ASCII characters"
+  ],
+  "hints": [
+    "You do not need to build the reversed string – compare characters from both ends.",
+    "Stop as soon as one pair does not match."
+  ],
+  "approach": "Place one pointer at the start and one at the end. While they have not crossed, compare the two characters: any mismatch means the string is not a palindrome, otherwise move both pointers inwards. If the loop finishes, every mirrored pair matched. This uses no extra memory, unlike building a reversed copy.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

@@ -1,0 +1,35 @@
+{
+  "id": 30,
+  "title": "Longest Repeating Character Replacement",
+  "category": "sliding-window",
+  "level": "medium",
+  "concepts": ["String", "Sliding window (variable size)", "Frequency count"],
+  "functionName": "characterReplacement",
+  "params": ["s", "k"],
+  "description": "Given a string `s` of uppercase English letters and an integer `k`, you may change at most `k` characters of `s` to any other uppercase letter. Return the length of the longest substring that can be made of one repeated letter after these changes.",
+  "examples": [
+    { "args": ["ABAB", 2], "expected": 4, "explanation": "Replace both A's with B (or both B's with A) to get \"BBBB\"." },
+    { "args": ["AABABBA", 1], "expected": 4, "explanation": "Replace the middle A to get \"AABBBBA\"; \"BBBB\" has length 4." }
+  ],
+  "tests": [
+    { "args": ["A", 0], "expected": 1 },
+    { "args": ["A", 1], "expected": 1 },
+    { "args": ["AAAA", 0], "expected": 4 },
+    { "args": ["ABCD", 0], "expected": 1 },
+    { "args": ["ABCD", 2], "expected": 3 },
+    { "args": ["AAAB", 0], "expected": 3 },
+    { "args": ["ABBB", 2], "expected": 4 },
+    { "args": ["ABAA", 0], "expected": 2 },
+    { "args": ["BAAAB", 2], "expected": 5 },
+    { "args": ["BCDDCCBBCAACDCCCCBBDDDDBDCDBAADADCCACDBDABDCBDBBABABBBCDDDACDBBACCCBDDDDCCCBCBCBCCCBBDBDDDCBAAABBCBACCBABDBCCBDBDADBCACBBAADBCDBDBBCADBAAABDABDBAADBDDBDACBBBCAAAAADDBBADBACADBADBACDACBCBDBCABDDAAAAABD", 3], "expected": 11 }
+  ],
+  "compare": "exact",
+  "constraints": ["1 <= s.length <= 10^5", "s consists of uppercase English letters", "0 <= k <= s.length"],
+  "hints": [
+    "A window is valid if (window length - count of its most frequent letter) <= k.",
+    "Track letter counts in the window and the highest count seen so far.",
+    "When the window becomes invalid, shift it right by one instead of shrinking it."
+  ],
+  "approach": "Expand the window with a right pointer while counting letters and tracking `maxCount`, the highest single-letter count seen. If `windowLength - maxCount > k`, the window needs too many replacements, so move `left` forward by one (decrementing its count). `maxCount` never needs to decrease: the answer only grows when a window with a larger `maxCount` appears, so the window size ends at the best length.",
+  "complexity": { "time": "O(n)", "space": "O(1) (26 letters)" }
+}

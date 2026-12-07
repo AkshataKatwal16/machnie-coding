@@ -1,0 +1,24 @@
+{
+  "id": 14,
+  "title": "Create a Simple Form",
+  "level": "basic",
+  "concepts": ["Controlled components"],
+  "description": "Build a registration form using controlled components for several input types, and show the submitted data below the form.",
+  "requirements": [
+    "Fields: name (text), email (email), gender (radio), country (select), bio (textarea), accept terms (checkbox)",
+    "Every field is controlled – its value comes from React state",
+    "Use a single state object and ONE generic change handler using the input's name",
+    "On submit, prevent page reload and display the submitted data (JSON) below",
+    "Submit is disabled until name, email and terms are filled",
+    "A Reset button clears the form"
+  ],
+  "edgeCases": [
+    "Checkbox uses `checked`, not `value` – handle type === 'checkbox' in the handler",
+    "Trim values before submitting",
+    "Radio buttons share the same name and compare value to state"
+  ],
+  "hints": [
+    "const { name, value, type, checked } = e.target; setForm(f => ({ ...f, [name]: type === 'checkbox' ? checked : value }))",
+    "Keep an INITIAL_STATE constant to reset to"
+  ]
+}

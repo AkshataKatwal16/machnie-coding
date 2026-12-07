@@ -1,0 +1,38 @@
+{
+  "id": 83,
+  "title": "Insert Interval",
+  "category": "sorting",
+  "level": "medium",
+  "concepts": ["Intervals", "Greedy", "Linear scan"],
+  "functionName": "insertInterval",
+  "params": ["intervals", "newInterval"],
+  "description": "You are given `intervals`, a list of non-overlapping intervals sorted by start, and a `newInterval = [start, end]`. Insert `newInterval` so the list stays sorted and non-overlapping, merging wherever necessary (touching intervals such as `[1, 2]` and `[2, 3]` merge), and return the resulting list.",
+  "examples": [
+    { "args": [[[1, 3], [6, 9]], [2, 5]], "expected": [[1, 5], [6, 9]], "explanation": "[2, 5] overlaps [1, 3], giving [1, 5]; [6, 9] is untouched." },
+    { "args": [[[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8]], "expected": [[1, 2], [3, 10], [12, 16]], "explanation": "[4, 8] overlaps [3, 5], [6, 7] and [8, 10], which all merge into [3, 10]." }
+  ],
+  "tests": [
+    { "args": [[], [5, 7]], "expected": [[5, 7]] },
+    { "args": [[[1, 5]], [2, 3]], "expected": [[1, 5]] },
+    { "args": [[[1, 5]], [6, 8]], "expected": [[1, 5], [6, 8]] },
+    { "args": [[[3, 5]], [0, 1]], "expected": [[0, 1], [3, 5]] },
+    { "args": [[[1, 2], [5, 6]], [2, 5]], "expected": [[1, 6]] },
+    { "args": [[[-10, -5], [0, 3], [7, 9]], [-4, -1]], "expected": [[-10, -5], [-4, -1], [0, 3], [7, 9]] },
+    { "args": [[[1, 2], [3, 4], [5, 6]], [0, 10]], "expected": [[0, 10]] },
+    { "args": [[[1, 3], [4, 6], [10, 12]], [12, 15]], "expected": [[1, 3], [4, 6], [10, 15]] },
+    { "args": [[[0, 2], [5, 7], [10, 12], [15, 17], [20, 22], [25, 27], [30, 32], [35, 37], [40, 42], [45, 47], [50, 52], [55, 57], [60, 62], [65, 67], [70, 72], [75, 77], [80, 82], [85, 87], [90, 92], [95, 97], [100, 102], [105, 107], [110, 112], [115, 117], [120, 122], [125, 127], [130, 132], [135, 137], [140, 142], [145, 147], [150, 152], [155, 157], [160, 162], [165, 167], [170, 172], [175, 177], [180, 182], [185, 187], [190, 192], [195, 197]], [33, 71]], "expected": [[0, 2], [5, 7], [10, 12], [15, 17], [20, 22], [25, 27], [30, 32], [33, 72], [75, 77], [80, 82], [85, 87], [90, 92], [95, 97], [100, 102], [105, 107], [110, 112], [115, 117], [120, 122], [125, 127], [130, 132], [135, 137], [140, 142], [145, 147], [150, 152], [155, 157], [160, 162], [165, 167], [170, 172], [175, 177], [180, 182], [185, 187], [190, 192], [195, 197]] }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= intervals.length <= 10^4",
+    "intervals is sorted by start and non-overlapping",
+    "newInterval.length == 2, start <= end"
+  ],
+  "hints": [
+    "There are three phases: intervals entirely before newInterval, intervals that overlap it, and intervals entirely after it.",
+    "An interval ends before newInterval if its end < newInterval start.",
+    "While intervals overlap, grow newInterval to [min of starts, max of ends]."
+  ],
+  "approach": "Because the input is already sorted, one pass is enough. First copy every interval that ends before the new one starts. Then, while the next interval starts at or before the new interval's end, absorb it by taking the min start and max end. Push the merged interval, then copy the remaining intervals unchanged.",
+  "complexity": { "time": "O(n)", "space": "O(n) for the output" }
+}

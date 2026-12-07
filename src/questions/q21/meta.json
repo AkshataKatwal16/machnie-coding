@@ -1,0 +1,24 @@
+{
+  "id": 21,
+  "title": "Fetch API and Display Users",
+  "level": "intermediate",
+  "concepts": ["fetch", "useEffect"],
+  "description": "Fetch users from a REST API when the component mounts and display them as cards. Handle the loading, error and empty states properly.",
+  "requirements": [
+    "Fetch users from https://jsonplaceholder.typicode.com/users on mount",
+    "Show a loading indicator while the request is pending",
+    "Show an error message with a Retry button if the request fails",
+    "Render each user as a card with name, email, company and city",
+    "Show an empty state if the API returns no users"
+  ],
+  "edgeCases": [
+    "fetch does not reject on HTTP errors: check res.ok yourself",
+    "The component unmounts before the response arrives (abort / ignore)",
+    "Retrying after a failure should clear the old error"
+  ],
+  "hints": [
+    "Model state as { status: 'loading' | 'error' | 'success', data, error }",
+    "A reloadKey state in the effect's dependency array makes retry easy",
+    "Use an AbortController in the effect cleanup"
+  ]
+}

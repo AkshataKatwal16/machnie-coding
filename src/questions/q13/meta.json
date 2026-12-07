@@ -1,0 +1,23 @@
+{
+  "id": 13,
+  "title": "Create a Digital Clock",
+  "level": "basic",
+  "concepts": ["useEffect", "setInterval"],
+  "description": "Build a digital clock that shows the current time and date and updates every second.",
+  "requirements": [
+    "Display the current time as HH:MM:SS, updating every second",
+    "Display the current date (e.g. Tuesday, 25 November 2026)",
+    "A toggle switches between 12-hour (with AM/PM) and 24-hour format",
+    "Pad single digits with a leading zero (09:05:03)",
+    "Clear the interval when the component unmounts"
+  ],
+  "edgeCases": [
+    "Forgetting the cleanup creates multiple intervals (especially in StrictMode)",
+    "12-hour format: 0 → 12 AM, 12 → 12 PM, 13 → 1 PM",
+    "Add a Show/Hide clock button to prove the interval is cleaned up"
+  ],
+  "hints": [
+    "Store a Date in state and setInterval(() => setNow(new Date()), 1000) inside useEffect with []",
+    "String(n).padStart(2, '0')"
+  ]
+}

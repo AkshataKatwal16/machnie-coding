@@ -1,0 +1,31 @@
+{
+  "id": 47,
+  "title": "Range Sum Query",
+  "category": "prefix-kadane",
+  "level": "easy",
+  "concepts": ["Prefix sum", "Precomputation"],
+  "functionName": "rangeSum",
+  "params": ["nums", "queries"],
+  "description": "Given an integer array `nums` and a list of `queries` where each query is `[left, right]` (inclusive, `0 <= left <= right < nums.length`), return an array with the sum of `nums[left..right]` for each query, in order. Build a prefix-sum array once so each query is answered in O(1).",
+  "examples": [
+    { "args": [[-2, 0, 3, -5, 2, -1], [[0, 2], [2, 5], [0, 5]]], "expected": [1, -1, -3], "explanation": "-2 + 0 + 3 = 1, 3 - 5 + 2 - 1 = -1, and the whole array sums to -3." },
+    { "args": [[1, 2, 3, 4], [[1, 1], [0, 3]]], "expected": [2, 10] }
+  ],
+  "tests": [
+    { "args": [[5], [[0, 0]]], "expected": [5] },
+    { "args": [[1, 2, 3], []], "expected": [] },
+    { "args": [[0, 0, 0, 0], [[0, 3], [1, 2]]], "expected": [0, 0] },
+    { "args": [[-1, -2, -3, -4], [[0, 0], [1, 3], [0, 3]]], "expected": [-1, -9, -10] },
+    { "args": [[4, -4, 4, -4, 4], [[0, 1], [0, 4], [2, 2], [3, 4]]], "expected": [0, 4, 4, 0] },
+    { "args": [[7, 7, 7, 7, 7, 7], [[0, 5], [2, 3], [5, 5], [0, 0]]], "expected": [42, 14, 7, 7] },
+    { "args": [[2, -55, -100, 87, -34, -95, 70, 28, 65, 83, -13, -77, 9, 81, 18, 42, -17, -64, 72, -9, 26, 34, -51, -79, -82, -52, 67, -24, 73, -94, 86, -13, -21, -100, 4, -84, -26, -87, -72, 18, 93, 47, -43, 34, -84, 9, 72, -43, 58, 37, -86, -5, -55, -53, -56, -28, 24, 88, -43, 94, 89, 80, -13, -42, 49, -11, 8, 76, 2, 57, -27, -65, -76, -13, 44, -41, 45, 77, -90, 20, -7, 62, 74, 11, -84, -19, -60, -11, 30, 93, 16, -26, -39, -4, -20, 92, 59, -19, -13, -65, -11, -68, 73, 86, -85, 13, 80, 84, -43, 82, 62, 35, -35, -81, -45, 93, -54, -84, 5, -72, -37, 81, 5, 64, -29, -95, 5, -50, 92, 90, 49, 8, -83, -89, -87, -84, -76, -16, 54, -75, 34, -96, 23, 84, 61, 25, -99, -51, -17, 90], [[104, 113], [43, 48], [6, 80], [43, 89], [27, 138], [39, 74], [69, 102], [15, 21], [79, 85], [11, 97], [120, 136], [47, 94], [0, 77], [35, 132], [1, 94], [39, 145], [64, 91], [9, 138], [37, 108], [98, 122]]], "expected": [112, 46, 33, 221, -204, 236, -5, 84, 57, -45, -236, 117, -85, 183, -141, 210, 134, -216, 287, 6] }
+  ],
+  "compare": "exact",
+  "constraints": ["1 <= nums.length <= 10^4", "-10^5 <= nums[i] <= 10^5", "0 <= queries.length <= 10^4", "0 <= left <= right < nums.length"],
+  "hints": [
+    "Summing each range with a loop costs O(n) per query. Can you precompute something?",
+    "Let prefix[i] = sum of the first i elements (prefix[0] = 0). Then sum(left..right) = prefix[right + 1] - prefix[left]."
+  ],
+  "approach": "Build prefix of length n + 1 with prefix[0] = 0 and prefix[i + 1] = prefix[i] + nums[i]. The sum of nums[left..right] is everything up to right minus everything before left: prefix[right + 1] - prefix[left]. The extra leading 0 removes the special case for left = 0. Building is O(n) once, then each query is O(1).",
+  "complexity": { "time": "O(n + q)", "space": "O(n)" }
+}

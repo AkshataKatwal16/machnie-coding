@@ -1,0 +1,35 @@
+{
+  "id": 33,
+  "title": "Permutation in String",
+  "category": "sliding-window",
+  "level": "medium",
+  "concepts": ["String", "Sliding window (fixed size)", "Frequency count"],
+  "functionName": "checkInclusion",
+  "params": ["s1", "s2"],
+  "description": "Given two lowercase strings `s1` and `s2`, return `true` if `s2` contains a permutation of `s1` as a contiguous substring, otherwise return `false`. In other words, check whether some window of `s2` of length `s1.length` uses exactly the same letters as `s1`.",
+  "examples": [
+    { "args": ["ab", "eidbaooo"], "expected": true, "explanation": "\"ba\" (a permutation of \"ab\") appears at index 3." },
+    { "args": ["ab", "eidboaoo"], "expected": false, "explanation": "No window of length 2 has exactly one a and one b." }
+  ],
+  "tests": [
+    { "args": ["a", "a"], "expected": true },
+    { "args": ["a", "b"], "expected": false },
+    { "args": ["abc", "ab"], "expected": false },
+    { "args": ["adc", "dcda"], "expected": true },
+    { "args": ["hello", "ooolleoooleh"], "expected": false },
+    { "args": ["aab", "baa"], "expected": true },
+    { "args": ["aab", "abab"], "expected": true },
+    { "args": ["abc", "cccbbbaaa"], "expected": false },
+    { "args": ["xyz", "aaaaazyx"], "expected": true },
+    { "args": ["abcab", "abbbaabaacccaacabcbcccbaccaabcbbbabcccacbcabbbbccaaccbbbaaaaccbccbbbabccbaabccacccabacacbbccccbaacabbacbbacbbbaacbbbbaccabbaabaccacababccbaaabbcabcbaaabccacbbacaccaacaaacbbbbabbbccacccaabcbccbbcbbcbcb"], "expected": true }
+  ],
+  "compare": "exact",
+  "constraints": ["1 <= s1.length, s2.length <= 10^4", "s1 and s2 consist of lowercase English letters"],
+  "hints": [
+    "Two strings are permutations of each other if their letter counts match.",
+    "Slide a window of length s1.length over s2 and update its letter counts in O(1).",
+    "Track how many of the 26 letters currently have matching counts."
+  ],
+  "approach": "Build 26-letter counts for `s1` and for the first window of `s2`, and count how many letters have equal counts (`matches`). Slide the window: adding the entering letter and removing the leaving letter each change one count, so `matches` can be updated in O(1) by checking whether that letter became equal or stopped being equal. If `matches` ever reaches 26, a permutation is present.",
+  "complexity": { "time": "O(n)", "space": "O(1) (26 letters)" }
+}

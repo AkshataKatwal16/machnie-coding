@@ -1,0 +1,37 @@
+{
+  "id": 63,
+  "title": "Longest Palindromic Substring",
+  "category": "strings",
+  "level": "medium",
+  "concepts": ["String", "Expand around center", "Palindrome"],
+  "functionName": "longestPalindrome",
+  "params": ["s"],
+  "description": "Given a non-empty string `s`, return its longest substring that is a palindrome. If several palindromic substrings share the maximum length, return the leftmost one (the one with the smallest start index).",
+  "examples": [
+    { "args": ["babad"], "expected": "bab", "explanation": "'bab' and 'aba' both have length 3; 'bab' starts first." },
+    { "args": ["cbbd"], "expected": "bb", "explanation": "The longest palindrome has even length, centred between the two b’s." }
+  ],
+  "tests": [
+    { "args": ["a"], "expected": "a" },
+    { "args": ["ac"], "expected": "a" },
+    { "args": ["racecar"], "expected": "racecar" },
+    { "args": ["aaaa"], "expected": "aaaa" },
+    { "args": ["forgeeksskeegfor"], "expected": "geeksskeeg" },
+    { "args": ["abacdfgdcaba"], "expected": "aba" },
+    { "args": ["xabbay"], "expected": "abba" },
+    { "args": ["abcde"], "expected": "a" },
+    { "args": ["abbaaaabbbabbbabbbabaabbaaaaababbaabbbbbaababbabbaaabaabaaaababaaabbaaaaaaabababbbaabbaaabbabbbbaaaaaaaabbbabaabbabbabbbaaababbaaabbbaaaabaabbabaabbab"], "expected": "bbbaaaaaaaabbb" }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "1 <= s.length <= 1000",
+    "s consists of English letters and digits"
+  ],
+  "hints": [
+    "Every palindrome mirrors around its center – and there are only 2n - 1 possible centers.",
+    "Remember even-length palindromes: their center lies between two characters.",
+    "To get the leftmost on ties, only replace your best answer when you find a strictly longer one."
+  ],
+  "approach": "Every palindrome is symmetric around a center, which is either a character (odd length) or the gap between two characters (even length). For each of the 2n - 1 centers, expand two pointers outward while the characters match, and record the length reached. Keep the best start and length, updating only on a strictly longer palindrome – since centers are visited left to right, ties keep the leftmost answer. This is O(n²) time with O(1) extra space.",
+  "complexity": { "time": "O(n²)", "space": "O(1)" }
+}

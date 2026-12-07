@@ -1,0 +1,7 @@
+.tabs { max-width: 480px; background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.06); overflow: hidden; margin-bottom: 16px; }
+.tablist { display: flex; border-bottom: 1px solid #e5e7eb; }
+.tablist button { flex: 1; background: transparent; color: #6b7280; border-radius: 0; border-bottom: 3px solid transparent; padding: 12px; }
+.tablist button:hover { background: #f9fafb; }
+.tablist button.active { color: #4f46e5; border-bottom-color: #4f46e5; font-weight: 600; }
+.panel { padding: 20px; }
+h3 { font-size: 14px; color: #6b7280; }

@@ -1,0 +1,34 @@
+{
+  "id": 94,
+  "title": "Largest Rectangle in Histogram",
+  "category": "stack",
+  "level": "hard",
+  "concepts": ["Stack", "Monotonic stack", "Histogram"],
+  "functionName": "largestRectangleArea",
+  "params": ["heights"],
+  "description": "Given an array `heights` of non-negative integers representing the bar heights of a histogram where every bar has width 1, return the area of the largest rectangle that fits entirely inside the histogram. Return `0` for an empty histogram.",
+  "examples": [
+    { "args": [[2, 1, 5, 6, 2, 3]], "expected": 10, "explanation": "Bars 5 and 6 form a rectangle of height 5 and width 2: area 10." },
+    { "args": [[2, 4]], "expected": 4, "explanation": "Either the single bar of height 4, or height 2 across both bars: area 4." }
+  ],
+  "tests": [
+    { "args": [[]], "expected": 0 },
+    { "args": [[7]], "expected": 7 },
+    { "args": [[0, 0, 0]], "expected": 0 },
+    { "args": [[3, 3, 3, 3]], "expected": 12 },
+    { "args": [[1, 2, 3, 4, 5]], "expected": 9 },
+    { "args": [[5, 4, 3, 2, 1]], "expected": 9 },
+    { "args": [[6, 2, 5, 4, 5, 1, 6]], "expected": 12 },
+    { "args": [[2, 1, 2]], "expected": 3 },
+    { "args": [[13, 41, 9, 7, 1, 46, 43, 38, 16, 50, 22, 5, 22, 18, 23, 16, 5, 37, 22, 0, 24, 22, 20, 50, 2, 40, 16, 36, 29, 8, 29, 30, 47, 19, 17, 18, 6, 22, 21, 17, 4, 36, 10, 6, 43, 4, 21, 8, 14, 40, 11, 50, 32, 47, 28, 13, 7, 27, 38, 6, 50, 18, 5, 2, 50, 7, 30, 18, 47, 9, 10, 14, 22, 42, 19, 6, 34, 34, 32, 38]], "expected": 152 }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= heights.length <= 10^5", "0 <= heights[i] <= 10^4"],
+  "hints": [
+    "For each bar, the widest rectangle using that bar as the shortest one extends until a strictly shorter bar on each side.",
+    "Keep a stack of indices with increasing heights. When a shorter bar arrives, the bars it pops have just found their right boundary.",
+    "After popping index top, its left boundary is the new stack top (or -1 if empty). Process a sentinel height 0 at the end to flush the stack."
+  ],
+  "approach": "Every maximal rectangle is limited by its shortest bar, so compute for each bar how far it can extend left and right. Maintain a stack of indices with increasing heights. When bar i is shorter than the bar on top, pop it: i is its first shorter bar on the right, and the new stack top is its first shorter bar on the left, so its rectangle has width i - left - 1. Appending a virtual bar of height 0 at the end pops everything that remains. Each bar is pushed and popped once.",
+  "complexity": { "time": "O(n)", "space": "O(n)" }
+}

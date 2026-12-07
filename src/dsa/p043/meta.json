@@ -1,0 +1,33 @@
+{
+  "id": 43,
+  "title": "Top K Frequent Elements",
+  "category": "hashing",
+  "level": "medium",
+  "concepts": ["Hash map", "Bucket sort", "Counting"],
+  "functionName": "topKFrequent",
+  "params": ["nums", "k"],
+  "description": "Given an integer array `nums` and an integer `k`, return the `k` values that occur most often. The answer is guaranteed to be unique (no ties at the k-th place) and may be returned in any order.",
+  "examples": [
+    { "args": [[1, 1, 1, 2, 2, 3], 2], "expected": [1, 2], "explanation": "1 appears 3 times and 2 appears twice." },
+    { "args": [[1], 1], "expected": [1] },
+    { "args": [[4, 4, -1, -1, -1, 5], 1], "expected": [-1], "explanation": "-1 is the most frequent value (3 times)." }
+  ],
+  "tests": [
+    { "args": [[5, 5, 6], 1], "expected": [5] },
+    { "args": [[0, 0, 0, 1, 1, 2], 3], "expected": [0, 1, 2] },
+    { "args": [[7, 8, 9], 3], "expected": [7, 8, 9] },
+    { "args": [[-5, -5, -5, -5, 2, 2, 2, 3, 3, 4], 2], "expected": [-5, 2] },
+    { "args": [[1, 2, 2, 3, 3, 3, 4, 4, 4, 4], 2], "expected": [4, 3] },
+    { "args": [[10, 10, 20, 30, 30, 30], 2], "expected": [30, 10] },
+    { "args": [[-7, 42, 0, 3, 0, -7, 8, -2, -7, 3, 3, 8, -2, 3, 8, 3, -7, -7, 3, 42, -7, 42, 0, 2, 3, 99, 42, -7, 0, 3, 0, -2, -7, -2, 3, -7, 42, 0, 42, 99, 3, 15, 1, 1, 15, 15, 15, 42, 0, 3, 8, 15, 99, 42, -7, 3, 8, 42], 3], "expected": [3, -7, 42] },
+    { "args": [[-7, 42, 0, 3, 0, -7, 8, -2, -7, 3, 3, 8, -2, 3, 8, 3, -7, -7, 3, 42, -7, 42, 0, 2, 3, 99, 42, -7, 0, 3, 0, -2, -7, -2, 3, -7, 42, 0, 42, 99, 3, 15, 1, 1, 15, 15, 15, 42, 0, 3, 8, 15, 99, 42, -7, 3, 8, 42], 4], "expected": [3, -7, 42, 0] }
+  ],
+  "compare": "unordered",
+  "constraints": ["1 <= nums.length <= 10^5", "-10^4 <= nums[i] <= 10^4", "1 <= k <= number of distinct values", "The answer is unique."],
+  "hints": [
+    "First count how often each value occurs with a Map.",
+    "Frequencies are between 1 and n. Put each value into bucket[frequency], then read buckets from high to low."
+  ],
+  "approach": "Count occurrences with a Map. Create n + 1 buckets where bucket[f] holds the values that occur exactly f times. Walk the buckets from the highest frequency down, collecting values until you have k of them. This bucket sort avoids the O(n log n) sort of all distinct values.",
+  "complexity": { "time": "O(n)", "space": "O(n)" }
+}

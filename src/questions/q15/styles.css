@@ -1,0 +1,10 @@
+.wrap { max-width: 520px; margin: 0 auto; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f3f4f6; }
+.row > span:first-child { width: 140px; font-weight: 500; }
+.stars { display: inline-flex; gap: 2px; }
+.star { background: none; padding: 0 2px; font-size: 28px; line-height: 1; color: #d1d5db; cursor: pointer; transition: transform .1s, color .1s; }
+.star.filled { color: #f59e0b; }
+.star:hover:not(:disabled) { transform: scale(1.15); }
+.stars.readonly .star { cursor: default; font-size: 20px; }
+.star:disabled { opacity: 1; }
+.label { color: #6b7280; font-size: 14px; }

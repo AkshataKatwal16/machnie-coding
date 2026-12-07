@@ -1,0 +1,27 @@
+{
+  "id": 21,
+  "title": "Build a WhatsApp-style Chat Screen",
+  "level": "advanced",
+  "concepts": ["FlatList", "Real-time updates", "KeyboardAvoidingView", "React.memo"],
+  "description": "Build a one-to-one chat screen like WhatsApp. There is no real server, so simulate a socket with a tiny event emitter and timers: your messages go through sent → delivered → read, the contact shows a typing indicator and replies, and new messages arrive on their own.",
+  "requirements": [
+    "Messages render in an inverted FlatList so the newest message sits at the bottom and the list starts there",
+    "Own messages are right-aligned green bubbles, incoming ones left-aligned white bubbles, each with a time",
+    "Own messages show a status: sending (🕓) → sent ✓ → delivered ✓✓ → read ✓✓ in blue, driven by events from the fake socket",
+    "Show a \"typing…\" indicator in the header while the contact is typing, then receive their reply",
+    "Insert date separators (Today / Yesterday / date) between messages from different days",
+    "The input bar stays above the keyboard (KeyboardAvoidingView); the Send button is disabled for blank text",
+    "Subscribe to socket events in an effect and unsubscribe / clear all timers on unmount"
+  ],
+  "edgeCases": [
+    "Whitespace-only message – trim and do not send",
+    "A status event for an old message must update only that message and never move a status backwards (read → delivered)",
+    "Events arriving after the screen unmounts must not call setState",
+    "Many messages – rows are memoized so a status change re-renders one bubble, not the whole list"
+  ],
+  "hints": [
+    "With inverted={true} keep the array newest-first and prepend new messages: [msg, ...prev]",
+    "An emitter is just a map of event → Set of callbacks; on() can return its own unsubscribe function",
+    "Build the list rows (messages + separators) in a useMemo so the separators are derived, not stored"
+  ]
+}

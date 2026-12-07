@@ -1,0 +1,25 @@
+{
+  "id": 2,
+  "title": "Create a Todo List",
+  "level": "basic",
+  "concepts": ["CRUD", "useState"],
+  "description": "Build a todo list where users can add tasks, mark them complete, delete them and filter by status.",
+  "requirements": [
+    "An input and Add button create a new todo (Enter key also adds)",
+    "Each todo shows its text and a checkbox to toggle completed",
+    "Completed todos are visually struck through",
+    "Each todo has a Delete button",
+    "Filter buttons: All / Active / Completed",
+    "Show a count of remaining (active) todos"
+  ],
+  "edgeCases": [
+    "Ignore empty or whitespace-only input",
+    "Show an empty state message when there are no todos for the current filter",
+    "Use stable unique ids (not array index) as keys"
+  ],
+  "hints": [
+    "Store todos as [{ id, text, done }]",
+    "Never mutate state – use map / filter to produce new arrays",
+    "Wrap input + button in a <form> to get Enter-to-submit for free"
+  ]
+}

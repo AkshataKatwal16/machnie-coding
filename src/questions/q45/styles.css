@@ -1,0 +1,15 @@
+.app { max-width: 460px; }
+.typeahead { position: relative; }
+.typeahead input { width: 100%; padding: 10px 36px 10px 12px; font-size: 15px; }
+.spinner { position: absolute; right: 12px; top: 12px; width: 16px; height: 16px; border: 2px solid #c7d2fe; border-top-color: #4f46e5; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.dropdown { position: absolute; top: calc(100% + 4px); left: 0; right: 0; list-style: none; margin: 0; padding: 4px; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.1); max-height: 320px; overflow-y: auto; z-index: 10; }
+.dropdown li { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 6px; cursor: pointer; }
+.dropdown li.active { background: #eef2ff; }
+.dropdown img { width: 36px; height: 36px; object-fit: cover; border-radius: 6px; background: #f3f4f6; }
+.dropdown small { color: #6b7280; }
+.dropdown .info { cursor: default; color: #6b7280; }
+.dropdown .info.error { color: #dc2626; }
+mark { background: #fde68a; padding: 0; border-radius: 2px; }
+.selected { margin-top: 20px; display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; }
+.selected img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }

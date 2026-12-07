@@ -1,0 +1,9 @@
+.wrap { max-width: 400px; }
+.otp { display: flex; gap: 8px; margin: 12px 0; }
+.otp input { width: 46px; height: 54px; text-align: center; font-size: 22px; font-weight: 600; border: 2px solid #d1d5db; border-radius: 10px; padding: 0; }
+.otp input:focus { border-color: #4f46e5; outline: none; box-shadow: 0 0 0 3px #e0e7ff; }
+.otp input:disabled { background: #f3f4f6; }
+.muted { color: #6b7280; font-size: 13px; }
+.ok { color: #059669; font-weight: 600; }
+.bad { color: #dc2626; font-weight: 600; }
+.ghost { background: transparent; color: #374151; border: 1px solid #d1d5db; }

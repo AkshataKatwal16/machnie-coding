@@ -1,0 +1,27 @@
+{
+  "id": 3,
+  "title": "Create a Login and Signup Screen",
+  "level": "basic",
+  "concepts": ["TextInput", "Validation", "useState", "Controlled forms"],
+  "description": "Build a single auth screen that toggles between Login and Signup modes. Validate every field, show field-level errors, and simulate a network request with setTimeout while the submit button shows a loading state.",
+  "requirements": [
+    "A segmented toggle switches between Login and Signup; Signup adds Name and Confirm Password fields",
+    "Email must match a basic email regex; password needs 8+ characters with at least one letter and one number (Signup)",
+    "Confirm Password must match Password in Signup mode",
+    "Errors are shown under each field, only after the field was touched (blurred) or a submit was attempted",
+    "Submit is disabled while the form is invalid or a request is in flight; it shows an ActivityIndicator while loading",
+    "Use the right keyboard props: keyboardType=\"email-address\", autoCapitalize=\"none\", secureTextEntry for passwords",
+    "On success show a welcome message (simulate the request with setTimeout ~1.2s)"
+  ],
+  "edgeCases": [
+    "Switching modes clears errors / touched state so the user isn't shown stale messages",
+    "Email is trimmed before validating; uppercase emails are still valid",
+    "Double-tapping submit must not fire two requests",
+    "The timeout must not set state after the component unmounts"
+  ],
+  "hints": [
+    "Write a pure validate(values, mode) function that returns an errors object – the form is valid when it has no keys",
+    "Keep a touched object { email: true } and only display errors[field] when touched[field] is true",
+    "Store the timeout id in a ref and clear it in an effect cleanup"
+  ]
+}

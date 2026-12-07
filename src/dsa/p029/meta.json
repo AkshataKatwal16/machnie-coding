@@ -1,0 +1,36 @@
+{
+  "id": 29,
+  "title": "Longest Substring Without Repeating Characters",
+  "category": "sliding-window",
+  "level": "medium",
+  "concepts": ["String", "Sliding window (variable size)", "Hash map"],
+  "functionName": "lengthOfLongestSubstring",
+  "params": ["s"],
+  "description": "Given a string `s`, return the length of the longest contiguous substring that contains no repeated characters. Return 0 for an empty string.",
+  "examples": [
+    { "args": ["abcabcbb"], "expected": 3, "explanation": "\"abc\" is the longest substring without repeats." },
+    { "args": ["bbbbb"], "expected": 1, "explanation": "Every substring longer than 1 repeats \"b\"." },
+    { "args": ["pwwkew"], "expected": 3, "explanation": "\"wke\" has length 3. Note \"pwke\" is a subsequence, not a substring." }
+  ],
+  "tests": [
+    { "args": [""], "expected": 0 },
+    { "args": [" "], "expected": 1 },
+    { "args": ["a"], "expected": 1 },
+    { "args": ["au"], "expected": 2 },
+    { "args": ["dvdf"], "expected": 3 },
+    { "args": ["abba"], "expected": 2 },
+    { "args": ["tmmzuxt"], "expected": 5 },
+    { "args": ["a b!c a"], "expected": 5 },
+    { "args": ["abcdefghijklmnopqrstuvwxyz"], "expected": 26 },
+    { "args": ["mmrcdonqcxuiqangwaqzglpbygsrvyeknshtqtmflawxrgveeoxuvkuebbaueoeaasvfxubudaqaqjbyameaywrnklloaemjdfkmemqdwbvzgvhudatyoxvleeywsczjhzztztsiiydoellhrcripkcqkokckhqyedrmzjdvceyekxtbvbcpsjlfzeurwjmasguasrwk"], "expected": 13 }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= s.length <= 5 * 10^4", "s consists of letters, digits, symbols and spaces"],
+  "hints": [
+    "Grow a window to the right while all its characters are distinct.",
+    "Store the last index of each character so you can jump the left edge past a repeat.",
+    "Never move the left edge backwards (try \"abba\")."
+  ],
+  "approach": "Scan with a right pointer and remember the last index where each character was seen. When `s[right]` was last seen at an index inside the current window, jump `left` to one past that index (taking the max so `left` never moves backward). The window `[left, right]` is then repeat-free; track its maximum length.",
+  "complexity": { "time": "O(n)", "space": "O(min(n, alphabet))" }
+}

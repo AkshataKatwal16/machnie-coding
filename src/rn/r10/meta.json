@@ -1,0 +1,26 @@
+{
+  "id": 10,
+  "title": "Create a Stopwatch with Laps",
+  "level": "basic",
+  "concepts": ["useEffect", "setInterval", "useRef", "FlatList"],
+  "description": "Build a stopwatch that can start, pause, resume, reset and record laps. Time must stay accurate even if the interval fires late, so compute elapsed time from Date.now() timestamps instead of counting ticks.",
+  "requirements": [
+    "Display elapsed time as mm:ss.cs (centiseconds) in a large monospaced-looking font",
+    "Start / Pause / Resume button plus Lap / Reset button that change label based on state (like the iOS stopwatch)",
+    "Elapsed time is derived from timestamps: accumulated time + (Date.now() − startedAt) while running",
+    "Lap records the split since the previous lap; laps are listed newest first with their number, lap time and total",
+    "With 2+ laps, highlight the fastest lap in green and the slowest in red",
+    "The interval is only active while running and is cleared on pause and on unmount"
+  ],
+  "edgeCases": [
+    "Pausing and resuming must not lose or double count time",
+    "Lap is disabled while idle; Reset (shown while paused) clears time and laps",
+    "Counting ticks (setElapsed(e => e + 10)) drifts when the JS thread is busy or the tab is backgrounded – avoid it",
+    "Times over 60 minutes should still format sensibly (minutes keep counting)"
+  ],
+  "hints": [
+    "Keep startedAt and accumulated in refs (or state); the interval only needs to trigger a re-render with setNow(Date.now())",
+    "useEffect(() => { if (!running) return; const id = setInterval(...); return () => clearInterval(id); }, [running])",
+    "String(n).padStart(2, '0') makes formatting easy"
+  ]
+}

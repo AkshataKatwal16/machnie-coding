@@ -1,0 +1,35 @@
+{
+  "id": 52,
+  "title": "Maximum Product Subarray",
+  "category": "prefix-kadane",
+  "level": "medium",
+  "concepts": ["Kadane's algorithm", "Track min and max", "Dynamic programming"],
+  "functionName": "maxProduct",
+  "params": ["nums"],
+  "description": "Given a non-empty integer array `nums`, return the largest product of any contiguous, non-empty subarray. Values can be negative or zero.",
+  "examples": [
+    { "args": [[2, 3, -2, 4]], "expected": 6, "explanation": "[2, 3] has product 6." },
+    { "args": [[-2, 0, -1]], "expected": 0, "explanation": "The zero splits the array; [-2] and [-1] are negative, so [0] is best." },
+    { "args": [[-2, 3, -4]], "expected": 24, "explanation": "Two negatives cancel: -2 · 3 · -4 = 24." }
+  ],
+  "tests": [
+    { "args": [[5]], "expected": 5 },
+    { "args": [[-5]], "expected": -5 },
+    { "args": [[0, 0]], "expected": 0 },
+    { "args": [[-2, -3]], "expected": 6 },
+    { "args": [[2, -5, -2, -4, 3]], "expected": 24 },
+    { "args": [[-1, -2, -3, 0]], "expected": 6 },
+    { "args": [[0, 2, -1, 3, 0, 4, 5]], "expected": 20 },
+    { "args": [[1, -2, 1, 1, -2, 1]], "expected": 4 },
+    { "args": [[3, 2, -3, -1, -3, 0, 2, 1, -2, 0, -1, -3, -2, 0, 3, -2, 1, -2, 2, 2, 0, 0, 0, -1, -2, -3, 0, -2, -1, -3, 0, -3, 1, 1, -1, -3, -1, 0, -1, -1]], "expected": 48 }
+  ],
+  "compare": "exact",
+  "constraints": ["1 <= nums.length <= 2 * 10^4", "-10 <= nums[i] <= 10", "The answer fits in a 32-bit integer."],
+  "hints": [
+    "Plain Kadane fails: a very negative product can become the largest after one more negative number.",
+    "At each index, keep BOTH the largest and the smallest product of a subarray ending there.",
+    "When nums[i] is negative, the roles of max and min swap."
+  ],
+  "approach": "Track two values for subarrays ending at the current index: hi (largest product) and lo (smallest, most negative product). For each x, the new hi and lo are the max and min of x, hi · x and lo · x – a negative x turns the smallest product into the largest. A zero resets both to 0, and the next element starts fresh. Record the best hi seen.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

@@ -1,0 +1,25 @@
+{
+  "id": 5,
+  "title": "Create a Searchable List",
+  "level": "basic",
+  "concepts": ["TextInput", "Filter", "useMemo", "FlatList"],
+  "description": "Show a list of countries with a search box on top. As the user types, filter the list case-insensitively, highlight the matching part of each name, and show how many results matched.",
+  "requirements": [
+    "Render ~25 countries (name + flag emoji) in a FlatList",
+    "Typing in the search box filters by name, case-insensitive, ignoring leading/trailing spaces",
+    "Highlight the matched substring inside each result",
+    "Show a result count such as \"3 of 25 countries\"",
+    "A clear (✕) button appears when there is text and empties the search",
+    "Show an empty state like \"No countries match 'xyz'\" when nothing matches"
+  ],
+  "edgeCases": [
+    "Whitespace-only query behaves like an empty query and shows the full list",
+    "Queries containing regex characters like \"(\" or \".\" must not crash – avoid building a RegExp from user input",
+    "Derive the filtered list with useMemo instead of storing it in state, so it can never go out of sync"
+  ],
+  "hints": [
+    "Lowercase both sides once: name.toLowerCase().includes(q)",
+    "indexOf gives you the match position – split the name into before / match / after and render nested <Text>",
+    "Only the query belongs in state; the filtered list is derived data"
+  ]
+}

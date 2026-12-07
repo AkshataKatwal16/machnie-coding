@@ -1,0 +1,26 @@
+{
+  "id": 48,
+  "title": "Create a Dynamic Form Builder",
+  "level": "advanced",
+  "concepts": ["Dynamic components"],
+  "description": "Build a form builder: on the left the user adds fields (text, email, number, select, checkbox, textarea), configures label / required / options, and reorders or removes them. On the right a live preview renders the form from that JSON schema, validates it, and shows the submitted data.",
+  "requirements": [
+    "The form is described by a schema array: [{ id, type, label, required, options? }]",
+    "Builder: add a field of any type, edit its label, toggle required, edit select options, move up/down, delete",
+    "Renderer maps field.type → component via a lookup object (no giant if/else)",
+    "Preview form is controlled; values stored in one object keyed by field id",
+    "Validation on submit: required fields, email format, number type",
+    "On valid submit, show the resulting JSON"
+  ],
+  "edgeCases": [
+    "Removing a field also removes its value and error",
+    "A select with no options shows a helpful placeholder",
+    "Duplicate / empty labels still produce unique keys (use ids, not labels)",
+    "Checkbox 'required' means it must be checked"
+  ],
+  "hints": [
+    "const FIELD_COMPONENTS = { text: TextInput, select: SelectInput, ... }",
+    "Generic updater: updateField(id, patch) => setSchema(s => s.map(f => f.id === id ? { ...f, ...patch } : f))",
+    "Store select options as a comma-separated string in the builder, split when rendering"
+  ]
+}

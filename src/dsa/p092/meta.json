@@ -1,0 +1,33 @@
+{
+  "id": 92,
+  "title": "Next Greater Element",
+  "category": "stack",
+  "level": "medium",
+  "concepts": ["Stack", "Monotonic stack"],
+  "functionName": "nextGreaterElements",
+  "params": ["nums"],
+  "description": "Given an array `nums`, return an array `result` of the same length where `result[i]` is the first element to the right of index `i` that is strictly greater than `nums[i]`, or `-1` if there is no such element. The array is not circular.",
+  "examples": [
+    { "args": [[4, 5, 2, 25]], "expected": [5, 25, 25, -1], "explanation": "4 → 5, 5 → 25, 2 → 25, and nothing is greater than 25." },
+    { "args": [[13, 7, 6, 12]], "expected": [-1, 12, 12, -1], "explanation": "7 and 6 both find 12; nothing to the right of 13 is larger." }
+  ],
+  "tests": [
+    { "args": [[]], "expected": [] },
+    { "args": [[1]], "expected": [-1] },
+    { "args": [[1, 2, 3, 4]], "expected": [2, 3, 4, -1] },
+    { "args": [[4, 3, 2, 1]], "expected": [-1, -1, -1, -1] },
+    { "args": [[2, 2, 2]], "expected": [-1, -1, -1] },
+    { "args": [[-3, -1, -2, 0]], "expected": [-1, 0, 0, -1] },
+    { "args": [[1, 3, 2, 4, 3, 5, 1]], "expected": [3, 4, 4, 5, 5, -1, -1] },
+    { "args": [[-46, 25, 63, -86, 40, -18, 100, 86, -38, 74, 8, 48, -3, -10, -98, -21, 60, 42, 71, -55, -79, -36, -88, 69, 63, 83, -76, -64, 92, 86, -20, -42, 100, -67, 10, 4, -17, 60, 27, -92, 23, 87, -85, -96, 29, -84, 24, 38, 40, -82, 67, -48, 8, -28, 95, -12, -57, -16, -71, 68]], "expected": [25, 63, 100, 40, 100, 100, -1, 92, 74, 83, 48, 60, 60, 60, -21, 60, 71, 71, 83, -36, -36, 69, 69, 83, 83, 92, -64, 92, 100, 100, 100, 100, -1, 10, 60, 60, 60, 87, 87, 23, 87, 95, 29, 29, 38, 24, 38, 40, 67, 67, 95, 8, 95, 95, -1, 68, -16, 68, 68, -1] }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9"],
+  "hints": [
+    "The brute force checks every element to the right – O(n^2). Which elements are still \"waiting\" for their answer?",
+    "Keep a stack of indices whose next greater element has not been found yet; their values are non-increasing from bottom to top.",
+    "When nums[i] arrives, pop every waiting index with a smaller value – nums[i] is their answer."
+  ],
+  "approach": "Fill the result with -1 and scan left to right with a stack of indices still waiting for a greater element. The stack is monotonically non-increasing in value: when nums[i] is larger than the value at the top, nums[i] is the answer for that index, so pop and record, repeating while possible. Then push i. Each index is pushed and popped at most once, so the whole scan is linear. Equal values do not pop each other because the comparison is strict.",
+  "complexity": { "time": "O(n)", "space": "O(n)" }
+}

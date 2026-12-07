@@ -1,0 +1,24 @@
+{
+  "id": 12,
+  "title": "Create a Modal / Popup",
+  "level": "basic",
+  "concepts": ["Conditional rendering"],
+  "description": "Build a reusable Modal component that opens from a button, shows a title, content and actions over a dimmed backdrop, and closes in all the expected ways.",
+  "requirements": [
+    "An 'Open modal' button shows the modal",
+    "The modal has a title, body (children) and Close / Confirm buttons",
+    "A semi-transparent backdrop covers the page behind the modal",
+    "Clicking the backdrop closes the modal; clicking inside the modal does not",
+    "Pressing Escape closes the modal",
+    "Render the modal into document.body with createPortal"
+  ],
+  "edgeCases": [
+    "Clicks inside the dialog must not bubble to the backdrop's close handler",
+    "Prevent page scroll while the modal is open and restore it afterwards",
+    "Remove the keydown listener when the modal closes"
+  ],
+  "hints": [
+    "Compare e.target === e.currentTarget on the backdrop, or stopPropagation on the dialog",
+    "createPortal(jsx, document.body) from 'react-dom'"
+  ]
+}

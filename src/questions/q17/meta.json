@@ -1,0 +1,25 @@
+{
+  "id": 17,
+  "title": "Search and Filter Users",
+  "level": "intermediate",
+  "concepts": ["filter()", "API"],
+  "description": "Fetch a list of users from an API, then let the user search them by name/email and filter them by gender on the client side.",
+  "requirements": [
+    "Fetch users from https://dummyjson.com/users?limit=100 on mount",
+    "Show a loading indicator while fetching and an error message if the request fails",
+    "A search input filters users by name or email (case-insensitive)",
+    "A select filters by gender (All / Male / Female)",
+    "Search and filter work together",
+    "Show the number of matching users and a 'No users found' message when nothing matches"
+  ],
+  "edgeCases": [
+    "Search text with leading/trailing spaces or mixed case",
+    "Component unmounting before the fetch completes (abort the request)",
+    "API returning an error status (check res.ok)"
+  ],
+  "hints": [
+    "Keep the raw users in state; derive the filtered list during render instead of storing it",
+    "useMemo is optional but nice for the derived list",
+    "Use an AbortController in the effect cleanup"
+  ]
+}

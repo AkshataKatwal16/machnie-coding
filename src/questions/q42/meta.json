@@ -1,0 +1,26 @@
+{
+  "id": 42,
+  "title": "Create a Data Table with Search, Sort and Pagination",
+  "level": "advanced",
+  "concepts": ["Optimization"],
+  "description": "Build a reusable data table for 1,000 generated employee rows that supports global search, click-to-sort columns, and pagination with a configurable page size. Derived data must be memoised so typing stays smooth.",
+  "requirements": [
+    "Search across name, email and department (case-insensitive)",
+    "Click a column header to sort asc → desc → none; show an arrow indicator",
+    "Pagination with Prev/Next, page numbers and a page-size select (10/25/50)",
+    "Show 'Showing X–Y of Z' summary",
+    "Derived rows (filter → sort → slice) are computed with useMemo",
+    "Columns are passed as config so the table is reusable"
+  ],
+  "edgeCases": [
+    "Changing search or page size resets to page 1",
+    "No results shows an empty state row",
+    "Sorting numbers and strings correctly (numeric compare vs localeCompare)",
+    "Current page must stay valid when the result count shrinks"
+  ],
+  "hints": [
+    "Pipeline: filtered = useMemo(...) → sorted = useMemo(...) → pageRows = slice",
+    "Never sort the original array in place – copy it first",
+    "useDeferredValue on the search term keeps typing responsive for large lists"
+  ]
+}

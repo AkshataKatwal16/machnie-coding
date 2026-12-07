@@ -1,0 +1,32 @@
+{
+  "id": 6,
+  "title": "Remove Duplicates from Sorted Array",
+  "category": "arrays",
+  "level": "easy",
+  "concepts": ["Array", "Two pointers", "In-place", "Sorted input"],
+  "functionName": "removeDuplicates",
+  "params": ["nums"],
+  "description": "Given an integer array `nums` sorted in non-decreasing order, remove the duplicates **in place** so each unique value appears once, in the same order, at the front of the array. Let `k` be the number of unique values. To keep it testable, return `nums.slice(0, k)` – the first `k` elements after your in-place compaction. Use O(1) extra space for the compaction itself.",
+  "examples": [
+    { "args": [[1, 1, 2]], "expected": [1, 2], "explanation": "k = 2: the array becomes [1, 2, _] and you return its first 2 elements." },
+    { "args": [[0, 0, 1, 1, 1, 2, 2, 3, 3, 4]], "expected": [0, 1, 2, 3, 4], "explanation": "k = 5 unique values are compacted to the front." }
+  ],
+  "tests": [
+    { "args": [[]], "expected": [] },
+    { "args": [[5]], "expected": [5] },
+    { "args": [[2, 2, 2, 2]], "expected": [2] },
+    { "args": [[1, 2, 3]], "expected": [1, 2, 3] },
+    { "args": [[-3, -3, -1, 0, 0, 4]], "expected": [-3, -1, 0, 4] },
+    { "args": [[-1, 0, 0, 0, 0, 3, 3]], "expected": [-1, 0, 3] },
+    { "args": [[-29, -29, -29, -28, -25, -23, -23, -22, -20, -18, -18, -17, -15, -14, -14, -14, -13, -13, -13, -12, -12, -11, -11, -9, -8, -7, -6, -6, -6, -5, -4, -4, -2, -2, 0, 1, 2, 2, 4, 5, 6, 6, 7, 8, 8, 10, 10, 11, 12, 12, 12, 12, 13, 14, 14, 14, 15, 16, 17, 17, 17, 18, 19, 20, 20, 20, 22, 24, 24, 24, 24, 25, 25, 26, 26, 27, 28, 28, 29, 30]], "expected": [-29, -28, -25, -23, -22, -20, -18, -17, -15, -14, -13, -12, -11, -9, -8, -7, -6, -5, -4, -2, 0, 1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 26, 27, 28, 29, 30] }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= nums.length <= 3 * 10^4", "-100 <= nums[i] <= 100", "nums is sorted in non-decreasing order"],
+  "hints": [
+    "Because the array is sorted, duplicates are always next to each other.",
+    "Use a slow pointer for the last unique value written and a fast pointer to scan.",
+    "Only write when the fast pointer finds a value different from the last unique one."
+  ],
+  "approach": "Since equal values are adjacent in a sorted array, use two pointers. `k` counts the unique values written so far (start at 1 when the array is non-empty). Scan with `i` from index 1; whenever `nums[i] !== nums[k - 1]`, copy it to `nums[k]` and increment `k`. The first `k` slots now hold every unique value in order; return `nums.slice(0, k)` so the result can be checked.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

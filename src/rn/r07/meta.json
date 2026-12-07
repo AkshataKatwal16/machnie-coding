@@ -1,0 +1,25 @@
+{
+  "id": 7,
+  "title": "Create a Custom Confirm Modal",
+  "level": "basic",
+  "concepts": ["Modal", "Pressable", "Reusable components", "Props API"],
+  "description": "Build a reusable ConfirmModal component on top of React Native's Modal and use it to confirm deleting an item from a small list. The modal has a dimmed backdrop that closes it when tapped.",
+  "requirements": [
+    "ConfirmModal takes props: visible, title, message, confirmLabel, cancelLabel, destructive, onConfirm, onCancel",
+    "Use <Modal transparent animationType=\"fade\"> with a semi-transparent dark backdrop and a centred card",
+    "Tapping the backdrop or the Cancel button closes the modal; Android back button closes it via onRequestClose",
+    "Tapping inside the card must NOT close the modal",
+    "A destructive confirm button is red; the screen shows a small list and each item's Delete opens the modal for that item",
+    "After confirming, the item is removed and the modal closes"
+  ],
+  "edgeCases": [
+    "The modal must know which item it is about to delete – store the pending item, not just a boolean",
+    "Deleting the last item shows an empty state with a way to restore the list",
+    "onRequestClose is required on Android – without it the back button does nothing"
+  ],
+  "hints": [
+    "Store the pending item in state alongside an open flag – the message needs to know which item it is about",
+    "Make the backdrop a full-screen Pressable and put the card inside it, wrapped in another Pressable (or a View with onStartShouldSetResponder) that swallows taps",
+    "Keep ConfirmModal dumb: it owns no state, the parent decides what confirm/cancel do"
+  ]
+}

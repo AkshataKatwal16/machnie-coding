@@ -1,0 +1,34 @@
+{
+  "id": 11,
+  "title": "Find the Equilibrium Index",
+  "category": "arrays",
+  "level": "medium",
+  "concepts": ["Array", "Prefix sum", "Running total"],
+  "functionName": "equilibriumIndex",
+  "params": ["nums"],
+  "description": "Given an integer array `nums`, return the **leftmost** equilibrium index – an index `i` where the sum of the elements strictly to its left equals the sum of the elements strictly to its right. The sum of an empty side is 0. Return -1 if no such index exists.",
+  "examples": [
+    { "args": [[-7, 1, 5, 2, -4, 3, 0]], "expected": 3, "explanation": "Left of index 3: -7 + 1 + 5 = -1. Right of index 3: -4 + 3 + 0 = -1." },
+    { "args": [[1, 2, 3]], "expected": -1, "explanation": "No index balances the two sides." },
+    { "args": [[2, -2, 5]], "expected": 2, "explanation": "At index 2 the left sum is 2 + (-2) = 0 and the right side is empty (0)." }
+  ],
+  "tests": [
+    { "args": [[]], "expected": -1 },
+    { "args": [[10]], "expected": 0 },
+    { "args": [[0, 0, 0]], "expected": 0 },
+    { "args": [[1, 7, 3, 6, 5, 6]], "expected": 3 },
+    { "args": [[1, -1, 4]], "expected": 2 },
+    { "args": [[-1, -1, -1, 0, 1, 1]], "expected": 0 },
+    { "args": [[3, 3]], "expected": -1 },
+    { "args": [[-20, 14, -20, 4, -19, -6, -7, -18, -15, -7, 20, 3, 16, -3, 15, -17, 11, -2, -2, -8, 12, 17, -8, 4, -13, 5, 0, 2, -19, -7, 13, -8, 14, -11, -13, 3, 12, 14, 5, 14, -14, 13, -16, 7, 12, -15, 3, -3, 16, 5, -12, 15, -9, 17, 7, 15, 10, -20, 16, 20, -165]], "expected": 30 }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= nums.length <= 10^5", "-10^4 <= nums[i] <= 10^4"],
+  "hints": [
+    "Recomputing both sums for every index is O(n²). What can you precompute?",
+    "If you know the total sum and the sum to the left of i, the right sum is total - left - nums[i].",
+    "Scan left to right and return the first index that balances."
+  ],
+  "approach": "Compute the total sum once. Then scan from left to right keeping `leftSum`, the sum of elements before index i. The right sum is `total - leftSum - nums[i]`; if it equals `leftSum`, return i (the first hit is the leftmost). Otherwise add `nums[i]` to `leftSum` and continue. Return -1 if the scan finishes without a match.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

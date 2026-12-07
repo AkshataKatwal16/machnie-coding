@@ -1,0 +1,30 @@
+{
+  "id": 1,
+  "title": "Find the Largest and Smallest Element",
+  "category": "arrays",
+  "level": "easy",
+  "concepts": ["Array", "Linear scan"],
+  "functionName": "findMinMax",
+  "params": ["nums"],
+  "description": "Given a non-empty array of integers `nums`, return an array `[smallest, largest]` containing its minimum and maximum values. Do it in a single pass and without using Math.min / Math.max on the whole array.",
+  "examples": [
+    { "args": [[3, 5, 1, 8, 2]], "expected": [1, 8], "explanation": "The smallest value is 1 and the largest is 8." },
+    { "args": [[-4, -1, -9]], "expected": [-9, -1], "explanation": "Works with negative numbers too." }
+  ],
+  "tests": [
+    { "args": [[7]], "expected": [7, 7] },
+    { "args": [[2, 2, 2, 2]], "expected": [2, 2] },
+    { "args": [[10, -10]], "expected": [-10, 10] },
+    { "args": [[0, 1000000, -1000000, 5]], "expected": [-1000000, 1000000] },
+    { "args": [[5, 4, 3, 2, 1]], "expected": [1, 5] },
+    { "args": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, -3]], "expected": [-3, 20] }
+  ],
+  "compare": "exact",
+  "constraints": ["1 <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9"],
+  "hints": [
+    "Start with min = max = nums[0], not 0 – the array may contain only negatives.",
+    "One loop is enough: update min and max for every element."
+  ],
+  "approach": "Initialise both min and max with the first element, then scan the rest of the array once, updating min when a smaller value appears and max when a larger one appears. Starting from nums[0] (instead of 0 or Infinity) keeps it correct for all-negative or single-element arrays.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

@@ -1,0 +1,34 @@
+{
+  "id": 19,
+  "title": "Reverse Vowels of a String",
+  "category": "two-pointers",
+  "level": "easy",
+  "concepts": ["String", "Two pointers"],
+  "functionName": "reverseVowels",
+  "params": ["s"],
+  "description": "Given a string `s`, reverse only the vowels in it and return the resulting string. The vowels are `a`, `e`, `i`, `o`, `u` in both lower and upper case; every other character stays in its original position.",
+  "examples": [
+    { "args": ["hello"], "expected": "holle", "explanation": "The vowels \"e\" and \"o\" swap places." },
+    { "args": ["IceCreAm"], "expected": "AceCreIm", "explanation": "The vowels I, e, e, A become A, e, e, I." }
+  ],
+  "tests": [
+    { "args": [""], "expected": "" },
+    { "args": ["a"], "expected": "a" },
+    { "args": ["bcd"], "expected": "bcd" },
+    { "args": ["aA"], "expected": "Aa" },
+    { "args": ["Ui"], "expected": "iU" },
+    { "args": ["leetcode"], "expected": "leotcede" },
+    { "args": ["a.b,E!"], "expected": "E.b,a!" },
+    { "args": ["programming"], "expected": "prigrammong" },
+    { "args": ["AEIOUaeiou"], "expected": "uoieaUOIEA" },
+    { "args": ["xzOydacIUUUIUzUbOcUedUdecdbIzUIyxdIIbydaOebbbbxUUdcIzdbydzccOzcxdydIxIUUcbxabIIeUOOdeeOdzzOeycaeezzaeebydzUzxIUydxOOOazx"], "expected": "xzaydOcOOUIUezebaceedadecdbOzOeyxdeObydOUebbbbxIIdcazdbydzccUzcxdydUxIIOcbxIbUUeOaIdIIUdzzIeycUeUzzOUUbydzIzxUUydxUIaOzx" }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= s.length <= 3 * 10^5", "s consists of printable ASCII characters"],
+  "hints": [
+    "Strings are immutable in JavaScript – work on an array of characters.",
+    "Move two pointers inward until each one sits on a vowel, then swap."
+  ],
+  "approach": "Convert the string to a character array and place one pointer at each end. Move `left` forward until it reaches a vowel and `right` backward until it reaches a vowel, then swap them and move both inward. When the pointers cross, join the array back into a string.",
+  "complexity": { "time": "O(n)", "space": "O(n)" }
+}

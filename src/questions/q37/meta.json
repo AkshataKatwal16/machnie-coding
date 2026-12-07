@@ -1,0 +1,24 @@
+{
+  "id": 37,
+  "title": "Build a Custom useDebounce Hook",
+  "level": "advanced",
+  "concepts": ["Custom hooks"],
+  "description": "Build a useDebounce(value, delay) hook that returns the value only after it has stopped changing for `delay` ms. Demonstrate it with a search box that counts how many 'API calls' would be made with and without debouncing.",
+  "requirements": [
+    "useDebounce(value, delay = 500) returns the debounced value",
+    "The timer resets every time value changes",
+    "Pending timers are cleared on unmount",
+    "Demo shows the live value, the debounced value, and a counter of 'searches' triggered by the debounced value",
+    "A slider lets the user change the delay"
+  ],
+  "edgeCases": [
+    "Changing the delay while typing should restart the timer",
+    "Empty input should still debounce (but not trigger a search)",
+    "Typing fast for several seconds should trigger only one search at the end"
+  ],
+  "hints": [
+    "useEffect with setTimeout, and return clearTimeout from the cleanup",
+    "Depend on both value and delay",
+    "Trigger the 'search' in an effect that depends on the debounced value"
+  ]
+}

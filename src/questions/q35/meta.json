@@ -1,0 +1,25 @@
+{
+  "id": 35,
+  "title": "Progress Bar",
+  "level": "intermediate",
+  "concepts": ["State", "CSS"],
+  "description": "Build a reusable, accessible ProgressBar component that animates to a given value, plus a demo that drives it with buttons, a slider and a simulated loading process.",
+  "requirements": [
+    "A <ProgressBar value={n} /> component that renders a filled bar and the percentage text",
+    "The value is clamped between 0 and 100",
+    "The fill animates smoothly (CSS transition) when the value changes",
+    "The color changes with progress (e.g. red < 30, orange < 70, green otherwise)",
+    "Demo: −10 / +10 buttons, a range slider, and a 'Simulate loading' button that fills it to 100% over time",
+    "Accessible: role=\"progressbar\" with aria-valuenow / aria-valuemin / aria-valuemax"
+  ],
+  "edgeCases": [
+    "Values below 0, above 100 or NaN",
+    "Clicking 'Simulate loading' twice must not start two timers",
+    "Clear the timer on unmount"
+  ],
+  "hints": [
+    "Use width: `${value}%` (or transform: scaleX) on an inner div",
+    "Math.min(100, Math.max(0, value)) clamps the value",
+    "Store the simulation interval in a ref"
+  ]
+}

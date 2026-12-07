@@ -1,0 +1,35 @@
+{
+  "id": 91,
+  "title": "Valid Parentheses",
+  "category": "stack",
+  "level": "easy",
+  "concepts": ["Stack", "String", "Matching brackets"],
+  "functionName": "isValid",
+  "params": ["s"],
+  "description": "Given a string `s` containing only the characters `(`, `)`, `{`, `}`, `[` and `]`, return `true` if it is valid. A string is valid when every opening bracket is closed by the same type of bracket, brackets are closed in the correct order, and every closing bracket has a matching opening bracket. The empty string is valid.",
+  "examples": [
+    { "args": ["()[]{}"], "expected": true, "explanation": "Three matched pairs side by side." },
+    { "args": ["([)]"], "expected": false, "explanation": "\"[\" is still open when \")\" arrives, so the order is wrong." },
+    { "args": ["{[()]}"], "expected": true, "explanation": "Properly nested." }
+  ],
+  "tests": [
+    { "args": [""], "expected": true },
+    { "args": ["("], "expected": false },
+    { "args": [")"], "expected": false },
+    { "args": ["(]"], "expected": false },
+    { "args": ["(()"], "expected": false },
+    { "args": ["())"], "expected": false },
+    { "args": ["[{}]({})"], "expected": true },
+    { "args": ["}{"], "expected": false },
+    { "args": ["(((((((((((((((((((((((((((((((((((((((((((((((((([]{}[]{}[]{}[]{}[]{}[]{}[]{}[]{}[]{}[]{}))))))))))))))))))))))))))))))))))))))))))))))))))"], "expected": true }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= s.length <= 10^4", "s consists only of ()[]{}"],
+  "hints": [
+    "The most recently opened bracket must be the first one closed – which data structure gives you \"last in, first out\"?",
+    "Push opening brackets; on a closing bracket the top of the stack must be its matching opener.",
+    "Do not forget the end: anything left on the stack is an unclosed bracket."
+  ],
+  "approach": "Scan the string with a stack. Push every opening bracket. For a closing bracket, pop the top of the stack and check that it is the matching opener; if the stack is empty or the types differ, the string is invalid. At the end the string is valid only if the stack is empty. A small map from closer to opener keeps the check tidy.",
+  "complexity": { "time": "O(n)", "space": "O(n)" }
+}

@@ -1,0 +1,32 @@
+{
+  "id": 40,
+  "title": "Group Anagrams",
+  "category": "hashing",
+  "level": "medium",
+  "concepts": ["Hash map", "Canonical key", "Strings"],
+  "functionName": "groupAnagrams",
+  "params": ["strs"],
+  "description": "Given an array of lowercase strings `strs`, group the words that are anagrams of each other (same letters, same counts, any order). Return an array of groups; the order of the groups and of the words inside each group does not matter.",
+  "examples": [
+    { "args": [["eat", "tea", "tan", "ate", "nat", "bat"]], "expected": [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]], "explanation": "\"eat\", \"tea\" and \"ate\" share the letters a, e, t." },
+    { "args": [[""]], "expected": [[""]], "explanation": "A single empty string forms its own group." },
+    { "args": [["a"]], "expected": [["a"]] }
+  ],
+  "tests": [
+    { "args": [[]], "expected": [] },
+    { "args": [["abc", "bca", "cab", "xyz"]], "expected": [["abc", "bca", "cab"], ["xyz"]] },
+    { "args": [["ab", "ba", "ab"]], "expected": [["ab", "ba", "ab"]] },
+    { "args": [["", "", "a"]], "expected": [["", ""], ["a"]] },
+    { "args": [["aab", "aba", "abb", "bab"]], "expected": [["aab", "aba"], ["abb", "bab"]] },
+    { "args": [["listen", "silent", "enlist", "google", "gogole", "cat", "act", "tac", "dog"]], "expected": [["listen", "silent", "enlist"], ["google", "gogole"], ["cat", "act", "tac"], ["dog"]] },
+    { "args": [["abcd", "dcba", "bcda", "abce", "ecba", "z", "zz", "zzz"]], "expected": [["abcd", "dcba", "bcda"], ["abce", "ecba"], ["z"], ["zz"], ["zzz"]] }
+  ],
+  "compare": "unorderedDeep",
+  "constraints": ["0 <= strs.length <= 10^4", "0 <= strs[i].length <= 100", "strs[i] consists of lowercase English letters."],
+  "hints": [
+    "Two words are anagrams exactly when they have the same \"signature\". What signature is identical for all anagrams?",
+    "Sorting the letters of a word gives a key such as \"aet\" for \"eat\", \"tea\" and \"ate\". Group words in a Map by that key."
+  ],
+  "approach": "Give every word a canonical key that is identical for all of its anagrams – here, its letters sorted alphabetically. Use a Map from key to the list of words with that key, pushing each word into its bucket. The Map values are the groups. (A 26-letter count string also works as the key and avoids the sort.)",
+  "complexity": { "time": "O(n · k log k) for n words of length k", "space": "O(n · k)" }
+}

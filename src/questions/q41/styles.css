@@ -1,0 +1,11 @@
+.explorer { max-width: 420px; font-size: 14px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 8px; border-radius: 6px; }
+.row:hover { background: #f3f4f6; }
+.folder { cursor: pointer; user-select: none; font-weight: 500; }
+.chevron { display: inline-block; width: 12px; color: #6b7280; }
+.actions { display: none; gap: 2px; }
+.row:hover .actions { display: flex; }
+.actions button { border: none; background: none; cursor: pointer; padding: 2px 4px; font-size: 12px; }
+.row input { flex: 1; padding: 3px 6px; }
+.error { color: #dc2626; }
+.empty { color: #9ca3af; font-style: italic; font-size: 12px; padding: 2px 0; }

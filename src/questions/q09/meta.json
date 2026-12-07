@@ -1,0 +1,24 @@
+{
+  "id": 9,
+  "title": "Create a Dropdown",
+  "level": "basic",
+  "concepts": ["Events", "state"],
+  "description": "Build a custom (non-native) dropdown/select component: a button that opens a menu of options, lets the user pick one and closes again.",
+  "requirements": [
+    "A trigger button shows the selected option or a placeholder ('Select a country')",
+    "Clicking the trigger toggles the options menu",
+    "Clicking an option selects it, closes the menu and updates the trigger label",
+    "The selected option is visually marked in the menu",
+    "Clicking outside the dropdown closes it",
+    "Pressing Escape closes it"
+  ],
+  "edgeCases": [
+    "Clicking the trigger while open should close (not close-then-reopen)",
+    "Clean up document event listeners when the component unmounts or closes",
+    "Long option lists should scroll inside the menu"
+  ],
+  "hints": [
+    "Use a ref on the wrapper and check ref.current.contains(event.target) in a document 'mousedown' listener",
+    "Add / remove the listener inside useEffect that depends on `open`"
+  ]
+}

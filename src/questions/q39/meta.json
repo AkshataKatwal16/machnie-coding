@@ -1,0 +1,25 @@
+{
+  "id": 39,
+  "title": "Create an Undo / Redo Functionality",
+  "level": "advanced",
+  "concepts": ["State management"],
+  "description": "Build a small drawing pad (click cells on a grid to paint them in a chosen colour) with full Undo / Redo support, keyboard shortcuts and a visible history count.",
+  "requirements": [
+    "Model state as { past: [], present, future: [] }",
+    "Every change pushes the current present onto past and clears future",
+    "Undo moves present to future and pops from past; Redo does the reverse",
+    "Undo / Redo buttons are disabled when there is nothing to undo / redo",
+    "Ctrl/Cmd+Z = undo, Ctrl/Cmd+Shift+Z or Ctrl+Y = redo",
+    "A Clear action is itself undoable"
+  ],
+  "edgeCases": [
+    "Making a new change after undoing must discard the redo stack",
+    "Clicking a cell that already has the selected colour should not create a history entry",
+    "History should be capped (e.g. 100 entries) to avoid unbounded memory"
+  ],
+  "hints": [
+    "useReducer makes the past/present/future transitions easy to reason about",
+    "Never mutate present – always create a new array",
+    "Attach the keydown listener on window inside useEffect"
+  ]
+}

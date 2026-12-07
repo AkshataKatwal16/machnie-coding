@@ -1,0 +1,23 @@
+{
+  "id": 7,
+  "title": "Render a List of Users",
+  "level": "basic",
+  "concepts": ["map()", "props"],
+  "description": "Render a list of users from an array using a reusable UserCard component that receives each user via props.",
+  "requirements": [
+    "Create a `users` array with id, name, email, role and isActive",
+    "Create a <UserCard user={...} /> component that renders one user",
+    "Render all users with users.map() using a proper key",
+    "Show an Active / Inactive badge based on isActive",
+    "Show the total number of users above the list"
+  ],
+  "edgeCases": [
+    "Empty array → show 'No users found'",
+    "Missing optional fields (e.g. no email) should not break the card",
+    "Use user.id as the key, never the index for dynamic lists"
+  ],
+  "hints": [
+    "Destructure props: function UserCard({ user }) { const { name, email } = user; }",
+    "Generate avatar initials from the name: name.split(' ').map(w => w[0]).join('')"
+  ]
+}

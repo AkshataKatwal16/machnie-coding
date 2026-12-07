@@ -1,0 +1,27 @@
+{
+  "id": 26,
+  "title": "Create a Custom Dropdown (Select) Component",
+  "level": "advanced",
+  "concepts": ["Modal", "FlatList", "Reusable components", "Controlled components"],
+  "description": "Build a reusable, controlled Dropdown component that opens a Modal with a searchable list of options. Use it twice on a form: Country and City, where the City options depend on the selected country.",
+  "requirements": [
+    "<Dropdown label placeholder options value onChange searchable disabled /> – options are { label, value } objects and the component is controlled",
+    "The closed field shows the selected option's label or a grey placeholder, plus a ▾ chevron",
+    "Tapping opens a Modal with a title, an optional search box and a FlatList of options; the selected option is highlighted with a ✓",
+    "Selecting an option calls onChange(value) and closes the modal; tapping the backdrop closes without changing anything",
+    "Search filters case-insensitively and shows \"No results\" when nothing matches",
+    "Disabled dropdowns look faded and don't open",
+    "Changing the country resets the city; the city dropdown is disabled until a country is chosen"
+  ],
+  "edgeCases": [
+    "Re-opening the dropdown starts with an empty search",
+    "The value isn't in the options any more – show the placeholder instead of crashing",
+    "Long option lists scroll inside the modal (limit its height)",
+    "Android back button closes the modal (onRequestClose)"
+  ],
+  "hints": [
+    "Find the selected label with options.find(o => o.value === value)",
+    "Make the backdrop a full-screen Pressable and render the card as a sibling on top of it, so taps on the card don't close the modal",
+    "Reset the dependent field in the country's onChange handler, not in an effect"
+  ]
+}

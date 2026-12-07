@@ -1,0 +1,26 @@
+{
+  "id": 19,
+  "title": "Create a Chat UI",
+  "level": "intermediate",
+  "concepts": ["FlatList", "keyboard handling", "KeyboardAvoidingView", "setTimeout"],
+  "description": "Build a one-to-one chat screen with a bot. Messages appear as bubbles (yours on the right, the bot's on the left) with timestamps, the newest message is always visible at the bottom, and the input bar stays above the keyboard. After you send a message, the bot shows a typing indicator and replies a moment later.",
+  "requirements": [
+    "Render messages in a FlatList that keeps the newest message at the bottom (use inverted, or scrollToEnd)",
+    "Outgoing bubbles are right-aligned and coloured; incoming bubbles are left-aligned and grey; each shows an hh:mm timestamp",
+    "Wrap the screen in a KeyboardAvoidingView so the input bar isn't hidden by the keyboard",
+    "The Send button is disabled when the input is empty or whitespace only; sending trims the text and clears the input",
+    "After each sent message, show a 'Bot is typing…' indicator, then add a bot reply after ~1–1.5 s (setTimeout)",
+    "Show a friendly empty state before the first message"
+  ],
+  "edgeCases": [
+    "Clear all pending timers when the component unmounts",
+    "Sending several messages quickly – every message still gets a reply and the typing indicator stays until the last one",
+    "Very long messages wrap inside a bubble with a max width (~75%)",
+    "Message ids must be unique even when two are created in the same millisecond"
+  ],
+  "hints": [
+    "With inverted={true}, put new messages at the START of the array: setMessages(m => [newMsg, ...m])",
+    "Keep timer ids in a useRef(Set) and clear them all in an unmount effect",
+    "Track pending replies as a counter: typing = pending > 0"
+  ]
+}

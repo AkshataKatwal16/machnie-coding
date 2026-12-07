@@ -1,0 +1,11 @@
+.box { max-width: 340px; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #f9fafb; border-bottom: 1px solid #e5e7eb; font-weight: 600; }
+label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+input[type="checkbox"] { width: 16px; height: 16px; accent-color: #4f46e5; }
+ul { list-style: none; margin: 0; padding: 4px 14px; }
+li { padding: 8px 0; border-bottom: 1px solid #f3f4f6; }
+li:last-child { border-bottom: none; }
+.muted { color: #6b7280; font-size: 13px; font-weight: 400; padding: 0 14px; }
+.footer { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid #e5e7eb; }
+.danger { background: #ef4444; border-color: #ef4444; color: #fff; }
+.ghost { background: transparent; color: #374151; border: 1px solid #d1d5db; }

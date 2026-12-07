@@ -1,0 +1,27 @@
+{
+  "id": 23,
+  "title": "Implement an Authentication Flow with JWT",
+  "level": "advanced",
+  "concepts": ["JWT", "Navigation", "Context API", "AsyncStorage"],
+  "description": "Build a complete login flow against the DummyJSON auth API. Store the tokens, restore the session on launch, call a protected endpoint with a Bearer token and switch between an Auth stack and an App stack with a small state-based navigator (react-navigation is not available).",
+  "requirements": [
+    "Login screen with username / password, inline validation, a loading state and error messages; show the demo credentials emilys / emilyspass",
+    "POST https://dummyjson.com/auth/login with a JSON body; save accessToken and refreshToken in AsyncStorage",
+    "An AuthContext exposes { status, user, token, signIn, signOut, authFetch } through a useAuth hook",
+    "On launch show a splash/loading screen while the stored session is restored (GET https://dummyjson.com/auth/me with Authorization: Bearer <token>)",
+    "Decode the JWT payload (base64url → atob → JSON) to show who the token belongs to and when it expires",
+    "Render the Auth stack (Login, Help) when signed out and the App stack (Home, Profile) when signed in, each with a back button",
+    "Logout clears AsyncStorage and returns to Login; any 401 from a protected call also logs out"
+  ],
+  "edgeCases": [
+    "Wrong credentials – show the API's error message, keep the typed username",
+    "Stored token is expired or rejected (401) on launch – clear it and show Login instead of crashing",
+    "Malformed token – decoding must not throw during render",
+    "Double tapping Sign in – ignore presses while the request is in flight"
+  ],
+  "hints": [
+    "A JWT is header.payload.signature; the payload is base64url, so replace - with + and _ with /, pad with =, then atob",
+    "Keep status as 'restoring' | 'signedOut' | 'signedIn' and pick the stack from it",
+    "Put the 401 handling in one authFetch helper instead of repeating it in every screen"
+  ]
+}

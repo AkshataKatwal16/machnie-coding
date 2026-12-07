@@ -1,0 +1,12 @@
+.todo { max-width: 420px; margin: 24px auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.add { display: flex; gap: 8px; }
+.add input { flex: 1; }
+.filters { display: flex; gap: 6px; margin: 12px 0; }
+.filters button { background: #e5e7eb; color: #111827; }
+.filters button.active { background: #4f46e5; color: #fff; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px solid #f3f4f6; }
+li label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+li.done span { text-decoration: line-through; color: #9ca3af; }
+.delete { background: transparent; color: #ef4444; padding: 4px 8px; }
+.empty, .footer { color: #6b7280; font-size: 14px; }

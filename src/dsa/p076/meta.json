@@ -1,0 +1,40 @@
+{
+  "id": 76,
+  "title": "Median of Two Sorted Arrays",
+  "category": "binary-search",
+  "level": "hard",
+  "concepts": ["Array", "Binary search", "Partition"],
+  "functionName": "findMedianSortedArrays",
+  "params": ["nums1", "nums2"],
+  "description": "Given two sorted arrays `nums1` and `nums2` (at least one of them non-empty), return the median of all their elements combined. For an even total count, the median is the average of the two middle values. The overall run time should be O(log(min(m, n))) – do not merge the arrays.",
+  "examples": [
+    { "args": [[1, 3], [2]], "expected": 2, "explanation": "Merged: [1, 2, 3] – the middle value is 2." },
+    { "args": [[1, 2], [3, 4]], "expected": 2.5, "explanation": "Merged: [1, 2, 3, 4] – (2 + 3) / 2 = 2.5." }
+  ],
+  "tests": [
+    { "args": [[], [1]], "expected": 1 },
+    { "args": [[2], []], "expected": 2 },
+    { "args": [[], [2, 3]], "expected": 2.5 },
+    { "args": [[1, 1, 1], [1, 1]], "expected": 1 },
+    { "args": [[1, 2, 3], [4, 5, 6, 7]], "expected": 4 },
+    { "args": [[5, 6, 7], [1, 2]], "expected": 5 },
+    { "args": [[-5, 3, 6, 12, 15], [-12, -10, -6, -3, 4, 10]], "expected": 3 },
+    { "args": [[0, 0], [0, 0]], "expected": 0 },
+    { "args": [[-498, -492, -485, -482, -481, -478, -475, -471, -465, -459, -436, -436, -435, -434, -404, -401, -395, -392, -391, -387, -376, -343, -342, -331, -287, -282, -277, -272, -270, -244, -235, -215, -194, -151, -151, -128, -120, -101, -92, -88, -43, -39, -18, -12, -4, 31, 43, 49, 52, 72, 79, 81, 88, 101, 110, 123, 135, 180, 181, 185, 192, 228, 236, 238, 256, 256, 257, 274, 275, 277, 292, 295, 349, 352, 379, 394, 445, 450, 475, 495], [-283, -240, -221, -212, -202, -175, -167, -141, -103, -102, -99, -76, -73, -37, -16, -12, 56, 61, 61, 80, 86, 93, 106, 114, 132, 144, 144, 156, 160, 234, 240, 274, 287, 307, 317, 341, 369, 385, 405, 423, 457, 462, 472, 485, 504, 528, 584, 593, 606, 607, 608, 625, 632, 638, 644, 645, 651, 652, 658, 661, 667, 679, 687, 703, 719, 721, 752, 763, 772, 779]], "expected": 97 }
+  ],
+  "compare": "approx",
+  "constraints": [
+    "0 <= m, n <= 1000",
+    "1 <= m + n <= 2000",
+    "-10^6 <= nums1[i], nums2[i] <= 10^6",
+    "Both arrays are sorted in non-decreasing order"
+  ],
+  "hints": [
+    "The median splits all elements into a left half and a right half of equal size (left gets the extra one when odd).",
+    "If you take i elements from the smaller array for the left half, you must take half - i from the other – binary search on i.",
+    "A partition is correct when maxLeft1 <= minRight2 and maxLeft2 <= minRight1. Treat missing neighbours as -∞ / +∞."
+  ],
+  "approach": "Binary search a cut in the smaller array (`nums1`, swapping if needed). Cutting `i` elements from `nums1` forces `j = half - i` from `nums2`, where `half = floor((m + n + 1) / 2)`. Let `L1, R1` be the values around the cut in `nums1` and `L2, R2` around the cut in `nums2` (using ±Infinity past the ends). If `L1 <= R2` and `L2 <= R1`, the left halves hold exactly the smaller half of all values: the median is `max(L1, L2)` for an odd total, else the average of `max(L1, L2)` and `min(R1, R2)`. If `L1 > R2` move the cut left, otherwise move it right.",
+  "complexity": { "time": "O(log(min(m, n)))", "space": "O(1)" },
+  "related": [100]
+}

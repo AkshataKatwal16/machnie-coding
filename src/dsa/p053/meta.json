@@ -1,0 +1,35 @@
+{
+  "id": 53,
+  "title": "Continuous Subarray Sum",
+  "category": "prefix-kadane",
+  "level": "medium",
+  "concepts": ["Prefix sum", "Modulo", "Hash map"],
+  "functionName": "checkSubarraySum",
+  "params": ["nums", "k"],
+  "description": "Given a non-negative integer array `nums` and a positive integer `k`, return `true` if there is a contiguous subarray of **length at least 2** whose sum is a multiple of `k` (0 counts as a multiple of every k), otherwise `false`.",
+  "examples": [
+    { "args": [[23, 2, 4, 6, 7], 6], "expected": true, "explanation": "[2, 4] sums to 6." },
+    { "args": [[23, 2, 6, 4, 7], 6], "expected": true, "explanation": "The whole array sums to 42 = 7 · 6." },
+    { "args": [[23, 2, 6, 4, 7], 13], "expected": false }
+  ],
+  "tests": [
+    { "args": [[6], 6], "expected": false },
+    { "args": [[0, 0], 1], "expected": true },
+    { "args": [[0], 1], "expected": false },
+    { "args": [[5, 0, 0, 0], 3], "expected": true },
+    { "args": [[1, 2, 12], 6], "expected": false },
+    { "args": [[1, 1], 2], "expected": true },
+    { "args": [[1, 0], 2], "expected": false },
+    { "args": [[2, 4, 3], 6], "expected": true },
+    { "args": [[1547, 1863, 1895, 393, 603, 1489, 415, 759, 1881, 1183, 1441, 1959, 1537, 1263, 521, 1843, 1723, 35, 177, 1081, 1707, 1153, 909, 1055, 555, 1135, 1881, 1829, 1637, 409, 1335, 1313, 1711, 547, 937, 1055, 1163, 1019, 1469, 1653, 101, 231, 1505, 1607, 1081, 1061, 1125, 351, 477, 285, 657, 1675, 1403, 1275, 1621, 1669, 947, 911, 1171, 459, 971, 1807, 1589, 873, 205, 559, 817, 1783, 1719, 537, 1759, 1849, 1631, 35, 1007, 665, 1741, 161, 1563, 669, 1007, 1949, 1515, 1545, 1645, 1029, 83, 47, 1747, 605, 955, 1087, 35, 1441, 757, 943, 457, 1383, 1063, 751, 1015, 205, 243, 1471, 957, 1025, 827, 1005, 657, 1685, 1467, 161, 1289, 865, 487, 215, 683, 309, 1627, 1977, 537, 1959, 449, 1175, 345, 895, 1995, 1775, 1293, 585, 527, 423, 819, 1145, 1887, 53, 1267, 1819, 1251, 85, 369, 137, 917, 1695, 1385, 255, 1521, 681, 1087, 433], 1999], "expected": true }
+  ],
+  "compare": "exact",
+  "constraints": ["1 <= nums.length <= 10^5", "0 <= nums[i] <= 10^9", "1 <= k <= 2^31 - 1"],
+  "hints": [
+    "sum(i..j) is a multiple of k exactly when prefix[j + 1] and prefix[i] leave the same remainder mod k.",
+    "Store the FIRST index where each remainder appears. Seed remainder 0 at index -1.",
+    "A match only counts if the two indices are at least 2 apart."
+  ],
+  "approach": "If two prefix sums have the same remainder modulo k, the elements between them sum to a multiple of k. Sweep with a running remainder and a Map from remainder to the first index it appeared at, seeded with 0 → -1 for the empty prefix. When the current remainder was seen at index i and j - i >= 2, the subarray (i, j] has length at least 2, so return true. Keep only the earliest index so the length is as large as possible.",
+  "complexity": { "time": "O(n)", "space": "O(min(n, k))" }
+}

@@ -1,0 +1,32 @@
+{
+  "id": 20,
+  "title": "Container With Most Water",
+  "category": "two-pointers",
+  "level": "medium",
+  "concepts": ["Array", "Two pointers", "Greedy"],
+  "functionName": "maxArea",
+  "params": ["height"],
+  "description": "You are given an array `height` where `height[i]` is the height of a vertical line at x = i. Choose two lines that, together with the x-axis, form a container holding the most water. Return the maximum amount of water, i.e. the largest value of `(j - i) * min(height[i], height[j])`.",
+  "examples": [
+    { "args": [[1, 8, 6, 2, 5, 4, 8, 3, 7]], "expected": 49, "explanation": "Lines at index 1 (height 8) and index 8 (height 7): width 7 * height 7 = 49." },
+    { "args": [[1, 1]], "expected": 1, "explanation": "The only container has width 1 and height 1." }
+  ],
+  "tests": [
+    { "args": [[4, 3, 2, 1, 4]], "expected": 16 },
+    { "args": [[1, 2, 1]], "expected": 2 },
+    { "args": [[0, 0]], "expected": 0 },
+    { "args": [[0, 5]], "expected": 0 },
+    { "args": [[2, 3, 4, 5, 18, 17, 6]], "expected": 17 },
+    { "args": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], "expected": 25 },
+    { "args": [[10, 9, 8, 7, 6, 5, 4, 3, 2, 1]], "expected": 25 },
+    { "args": [[2, 66, 29, 83, 73, 96, 53, 89, 20, 12, 22, 91, 80, 27, 32, 86, 78, 70, 71, 20, 83, 83, 77, 22, 15, 8, 24, 34, 48, 49, 6, 32, 63, 91, 18, 4, 25, 78, 50, 64, 57, 11, 81, 44, 64, 62, 32, 11, 59, 55, 78, 42, 4, 100, 80, 80, 23, 19, 67, 93, 41, 47, 98, 68, 48, 69, 53, 50, 70, 72, 29, 26, 4, 16, 86, 49, 32, 0, 10, 99, 81, 59, 98, 80, 72, 84, 99, 65, 67, 13, 80, 35, 67, 50, 91, 46, 3, 67, 12, 15, 100, 40, 44, 5, 93, 44, 63, 99, 79, 78, 38, 22, 73, 5, 2, 85, 41, 87, 65, 26, 15, 8, 59, 57, 66, 8, 28, 26, 9, 18, 10, 28, 85, 10, 48, 92, 5, 71, 68, 41, 1, 13, 20, 70, 82, 66, 21, 48, 23, 78]], "expected": 11960 }
+  ],
+  "compare": "exact",
+  "constraints": ["2 <= height.length <= 10^5", "0 <= height[i] <= 10^4"],
+  "hints": [
+    "Start with the widest container (first and last line).",
+    "Moving the taller line inward can never help – why? So which pointer should move?"
+  ],
+  "approach": "Start with pointers at both ends, which gives the maximum width. The area is limited by the shorter line, so moving the taller line inward can only shrink the area; instead move the pointer at the shorter line, hoping to find a taller one. Track the best area seen until the pointers meet.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

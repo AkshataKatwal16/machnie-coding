@@ -1,0 +1,26 @@
+{
+  "id": 16,
+  "title": "Implement Debounced Search",
+  "level": "intermediate",
+  "concepts": ["useEffect", "setTimeout", "custom hooks", "AbortController"],
+  "description": "Build a product search box that queries https://dummyjson.com/products/search?q=<term> only after the user stops typing for 400 ms. Write a reusable useDebounce hook, show a loading indicator while searching, and make sure a slow, older response can never replace the results of a newer search.",
+  "requirements": [
+    "Write a useDebounce(value, delay) hook built on useEffect + setTimeout",
+    "Only search when the trimmed, debounced query is at least 2 characters; otherwise show a 'Type at least 2 characters' hint",
+    "Show a small ActivityIndicator while a search is running",
+    "Render the results in a FlatList (title, brand/category, price)",
+    "Show 'No results for \"…\"' when the API returns nothing, and an error message if the request fails",
+    "A clear (✕) button empties the input"
+  ],
+  "edgeCases": [
+    "Typing fast must cause only one request after the user pauses",
+    "Out-of-order responses – abort the previous request (or ignore it) so stale results never show",
+    "Unmounting while the timer or request is pending – clear the timeout and abort",
+    "Encode the query with encodeURIComponent (spaces, &, #)"
+  ],
+  "hints": [
+    "useDebounce: set a timeout to copy value into state; clearTimeout in the cleanup",
+    "Run the fetch in a second effect that depends on the debounced value; abort in its cleanup",
+    "Show the spinner as soon as the raw text differs from the debounced text, too, for snappier feedback"
+  ]
+}

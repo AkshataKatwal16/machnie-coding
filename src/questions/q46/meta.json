@@ -1,0 +1,26 @@
+{
+  "id": 46,
+  "title": "Create a Protected Route",
+  "level": "advanced",
+  "concepts": ["React Router"],
+  "description": "Using React Router v6, build an app with public pages (Home, Login) and protected pages (Dashboard, Settings). Unauthenticated users visiting a protected page are redirected to Login, and after logging in are sent back to the page they originally requested.",
+  "requirements": [
+    "AuthContext exposing user, login(username), logout()",
+    "<ProtectedRoute> (or a layout route with <Outlet />) that redirects to /login when there is no user",
+    "Remember the attempted location in navigation state and redirect back after login",
+    "Login form with a simulated async login (setTimeout) and a loading state",
+    "Navbar shows Login or the username + Logout depending on auth state",
+    "Use MemoryRouter (the preview runs in an iframe)"
+  ],
+  "edgeCases": [
+    "Use <Navigate replace /> so the Back button doesn't loop back to the protected page",
+    "Visiting /login while already logged in should redirect away",
+    "Unknown routes show a 404 page",
+    "Bonus: role-based guard (admin-only Settings page)"
+  ],
+  "hints": [
+    "useLocation() inside the guard gives you the location to save: state={{ from: location }}",
+    "After login: navigate(location.state?.from?.pathname || '/dashboard', { replace: true })",
+    "A layout route: <Route element={<ProtectedRoute />}> … nested routes … </Route>"
+  ]
+}

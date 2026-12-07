@@ -1,0 +1,38 @@
+{
+  "id": 66,
+  "title": "Find All Anagrams in a String",
+  "category": "strings",
+  "level": "medium",
+  "concepts": ["String", "Sliding window", "Frequency count"],
+  "functionName": "findAnagrams",
+  "params": ["s", "p"],
+  "description": "Given two strings `s` and `p` of lowercase English letters, return the start indices of every substring of `s` that is an anagram of `p` (same characters, same counts, any order). Return the indices in increasing order, or `[]` if there are none.",
+  "examples": [
+    { "args": ["xyzzyxzy", "xyz"], "expected": [0, 3, 4, 5], "explanation": "'xyz' at 0, 'zyx' at 3, 'yxz' at 4, 'xzy' at 5." },
+    { "args": ["aaaaa", "aa"], "expected": [0, 1, 2, 3], "explanation": "Overlapping windows count separately." }
+  ],
+  "tests": [
+    { "args": ["", "a"], "expected": [] },
+    { "args": ["ab", "abc"], "expected": [] },
+    { "args": ["a", "a"], "expected": [0] },
+    { "args": ["listen", "silent"], "expected": [0] },
+    { "args": ["bcabca", "abc"], "expected": [0, 1, 2, 3] },
+    { "args": ["aabbab", "ab"], "expected": [1, 3, 4] },
+    { "args": ["qwerty", "zz"], "expected": [] },
+    { "args": ["bbaccacbabcabcbcacbbcbbcbccbbbabaacbabbaccbcaabaacaaaccccacaaacaaacbaccababbaccbbbcbbacbbccacaaabcccacbbbaaacbccabcacabbbbbbbbbcaaaccaabccaaabacccbaca", "aab"], "expected": [30, 31, 44, 45, 46, 71, 94, 104, 133, 139, 140] }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= s.length <= 3 * 10^4",
+    "1 <= p.length <= 3 * 10^4",
+    "s and p consist of lowercase English letters"
+  ],
+  "hints": [
+    "Every candidate substring has length p.length – use a fixed-size sliding window.",
+    "Keep letter counts for p and for the current window; when the window slides, one letter enters and one leaves.",
+    "Track how many of the 26 letters currently have equal counts, so each check is O(1)."
+  ],
+  "approach": "Build count arrays for `p` and for the first window of length `p.length` in `s`, and track `matches` = how many of the 26 letters have equal counts. Slide the window one step at a time: add the incoming letter and remove the outgoing one, adjusting `matches` whenever a letter’s count becomes equal to or stops being equal to its count in `p`. Whenever `matches === 26`, the window is an anagram, so record its start index. Indices are produced left to right, so the result is already sorted.",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "related": [34]
+}

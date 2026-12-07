@@ -1,0 +1,25 @@
+{
+  "id": 26,
+  "title": "File Upload with Preview",
+  "level": "intermediate",
+  "concepts": ["File API"],
+  "description": "Build an image uploader that lets the user pick or drag-and-drop images, shows previews before uploading, validates the files and simulates an upload with progress.",
+  "requirements": [
+    "Pick multiple images with an <input type=\"file\" multiple accept=\"image/*\">",
+    "Support dropping files onto a drop zone (highlight it while dragging over)",
+    "Show a preview thumbnail, the file name and a human-readable size for every file",
+    "Reject non-image files and files over 2 MB with a clear error message",
+    "Each preview has a Remove button",
+    "An Upload button simulates an upload with a progress bar per file"
+  ],
+  "edgeCases": [
+    "Revoke object URLs (URL.revokeObjectURL) when files are removed or on unmount to avoid memory leaks",
+    "Selecting the same file again after removing it (reset the input value)",
+    "Disable Upload when there are no files or while uploading"
+  ],
+  "hints": [
+    "URL.createObjectURL(file) gives you an instant preview URL (or use FileReader.readAsDataURL)",
+    "file.type.startsWith('image/') and file.size are available on File objects",
+    "Drag & drop: preventDefault in onDragOver, then read e.dataTransfer.files in onDrop"
+  ]
+}

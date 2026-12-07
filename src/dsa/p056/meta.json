@@ -1,0 +1,36 @@
+{
+  "id": 56,
+  "title": "Check Anagram",
+  "category": "strings",
+  "level": "easy",
+  "concepts": ["String", "Hash map", "Frequency count"],
+  "functionName": "isAnagram",
+  "params": ["s", "t"],
+  "description": "Given two strings `s` and `t` of lowercase English letters, return `true` if `t` is an anagram of `s` – that is, it uses exactly the same characters the same number of times, possibly in a different order. Otherwise return `false`.",
+  "examples": [
+    { "args": ["listen", "silent"], "expected": true, "explanation": "Both contain e, i, l, n, s, t exactly once." },
+    { "args": ["rat", "car"], "expected": false, "explanation": "'t' appears in s but not in t." }
+  ],
+  "tests": [
+    { "args": ["", ""], "expected": true },
+    { "args": ["a", "a"], "expected": true },
+    { "args": ["a", "b"], "expected": false },
+    { "args": ["ab", "a"], "expected": false },
+    { "args": ["aabb", "abab"], "expected": true },
+    { "args": ["aab", "abb"], "expected": false },
+    { "args": ["triangle", "integral"], "expected": true },
+    { "args": ["jddsdbloarjpsntahdbbqbsyawzlobygjdlbtacmuurfkfurcwloqqmwwruigfncftbysdcyqtmtdycyxyhdvvexarxjnoghygsc", "bsbtmowqfxslygzwbufbafacdmrcypsboybuuycddkjmqcgjhlawguxidhogqdbrotrnqdtajrdesyfynxajnvtlysvtwldhccry"], "expected": true },
+    { "args": ["jddsdbloarjpsntahdbbqbsyawzlobygjdlbtacmuurfkfurcwloqqmwwruigfncftbysdcyqtmtdycyxyhdvvexarxjnoghygsc", "bsbtmowqfxslygzwbufbafacdmrcypsboybuuycddkjmqcgjhlawguxidhogqdbrotrnqdtajrdesyfynxajnvtlysvtwldhccrz"], "expected": false }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= s.length, t.length <= 5 * 10^4",
+    "s and t consist of lowercase English letters"
+  ],
+  "hints": [
+    "If the lengths differ, the answer is immediately false.",
+    "Count characters of s up, count characters of t down – every count must end at 0."
+  ],
+  "approach": "If the lengths differ they cannot be anagrams. Otherwise keep a count array of size 26: increment for each character of `s` and decrement for each character of `t`. The strings are anagrams exactly when every count ends at zero. This avoids the O(n log n) cost of sorting both strings.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

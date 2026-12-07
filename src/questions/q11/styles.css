@@ -1,0 +1,9 @@
+.wrap { max-width: 520px; margin: 0 auto; }
+.mode { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; color: #374151; }
+.accordion { border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #fff; }
+.item + .item { border-top: 1px solid #e5e7eb; }
+.header { width: 100%; display: flex; justify-content: space-between; align-items: center; background: #fff; color: #111827; border-radius: 0; padding: 14px 16px; font-weight: 600; text-align: left; }
+.header:hover { background: #f9fafb; }
+.item.open .header { color: #4f46e5; }
+.icon { font-size: 20px; line-height: 1; }
+.content { padding: 0 16px 16px; color: #4b5563; line-height: 1.6; }

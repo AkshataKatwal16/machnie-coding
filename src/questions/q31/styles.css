@@ -1,0 +1,12 @@
+.pw { max-width: 360px; display: flex; flex-direction: column; gap: 8px; }
+.input-row { display: flex; gap: 6px; }
+.input-row input { flex: 1; }
+.meter { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+.meter div { height: 100%; transition: width .25s, background .25s; }
+.strength { margin: 0; font-size: 13px; font-weight: 600; }
+.rules { list-style: none; padding: 0; margin: 0 0 8px; font-size: 14px; color: #6b7280; }
+.rules li { padding: 2px 0; }
+.ok { color: #059669; }
+.bad { color: #dc2626; }
+p.ok, p.bad { margin: 0; font-size: 13px; }
+.ghost { background: transparent; color: #374151; border: 1px solid #d1d5db; }

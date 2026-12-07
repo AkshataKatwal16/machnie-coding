@@ -1,0 +1,27 @@
+{
+  "id": 50,
+  "title": "Create a Product Listing Page",
+  "level": "advanced",
+  "concepts": ["API", "filtering", "sorting"],
+  "description": "Build an e-commerce product listing page backed by https://dummyjson.com/products. Users can search, filter by category and price range, filter by minimum rating, sort, and paginate through results shown in a responsive card grid.",
+  "requirements": [
+    "Fetch products (https://dummyjson.com/products?limit=100) and categories once, with loading and error states",
+    "Search by title (debounced)",
+    "Filter by category, max price (range slider) and minimum rating",
+    "Sort by relevance, price low→high, price high→low, rating",
+    "Responsive card grid with image, title, price, rating and discount badge",
+    "Client-side pagination (12 per page) and a result count",
+    "'Clear filters' button; empty state when nothing matches"
+  ],
+  "edgeCases": [
+    "Any filter change resets to page 1",
+    "Filter + sort computation is memoised",
+    "Images lazy-load and have alt text",
+    "Network failure shows a retry button"
+  ],
+  "hints": [
+    "Keep all filters in one state object and derive the visible list with useMemo",
+    "Compute the max price from the data to configure the slider",
+    "Promise.all for products + categories"
+  ]
+}

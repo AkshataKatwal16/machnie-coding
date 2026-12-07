@@ -1,0 +1,36 @@
+{
+  "id": 67,
+  "title": "Multiply Two Strings",
+  "category": "strings",
+  "level": "medium",
+  "concepts": ["String", "Math", "Simulation"],
+  "functionName": "multiply",
+  "params": ["num1", "num2"],
+  "description": "Given two non-negative integers `num1` and `num2` written as strings, return their product, also as a string. The numbers can be far larger than `Number.MAX_SAFE_INTEGER`, so you must not convert the whole strings to numbers and must not use `BigInt` – multiply digit by digit like on paper. The result has no leading zeros (zero is `\"0\"`).",
+  "examples": [
+    { "args": ["123", "45"], "expected": "5535", "explanation": "123 × 45 = 5535." },
+    { "args": ["0", "98765"], "expected": "0", "explanation": "Anything times zero is \"0\" – not \"00000\"." }
+  ],
+  "tests": [
+    { "args": ["2", "3"], "expected": "6" },
+    { "args": ["1", "1"], "expected": "1" },
+    { "args": ["0", "0"], "expected": "0" },
+    { "args": ["999", "999"], "expected": "998001" },
+    { "args": ["100", "1000"], "expected": "100000" },
+    { "args": ["123456789", "987654321"], "expected": "121932631112635269" },
+    { "args": ["9133", "0"], "expected": "0" },
+    { "args": ["9315158177852007147982152432827656863284", "10545428039492529148860345231990684"], "expected": "98232330241028691899596346010952398535504110253875494130026242810549646256" }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "1 <= num1.length, num2.length <= 200",
+    "num1 and num2 consist of digits only",
+    "Neither number has leading zeros, except the number 0 itself"
+  ],
+  "hints": [
+    "The product of an m-digit and an n-digit number has at most m + n digits.",
+    "Digit num1[i] × digit num2[j] contributes to positions i + j and i + j + 1 of the result array."
+  ],
+  "approach": "Allocate an array `pos` of `m + n` zeros. Multiply every digit `num1[i]` by every digit `num2[j]` (from the right) and add the product to `pos[i + j + 1]`; then push the carry into `pos[i + j]` and keep only the last digit at `pos[i + j + 1]`. After all pairs are processed, join the digits and strip leading zeros, returning \"0\" if nothing is left. This is exactly grade-school multiplication without ever forming a large number.",
+  "complexity": { "time": "O(m · n)", "space": "O(m + n)" }
+}

@@ -1,0 +1,26 @@
+{
+  "id": 11,
+  "title": "Fetch API Data and Display Users",
+  "level": "intermediate",
+  "concepts": ["Fetch", "FlatList", "useEffect", "AbortController"],
+  "description": "Fetch a list of users from https://dummyjson.com/users?limit=30&select=firstName,lastName,email,image,company and show them in a FlatList with an avatar, name, email and company. Handle the loading, error and empty states properly, and never update state after the screen unmounts.",
+  "requirements": [
+    "Fetch the users when the screen mounts",
+    "Show a centred ActivityIndicator while the first request is in flight",
+    "Each row shows the avatar (Image), full name, email and company name",
+    "If the request fails (network error or non-2xx status) show an error message with a Retry button that fetches again",
+    "If the API returns an empty list, show a friendly empty state instead of a blank screen",
+    "Use a stable keyExtractor (the user id) and a separator between rows"
+  ],
+  "edgeCases": [
+    "fetch only rejects on network failures – check res.ok yourself for 404/500",
+    "Unmounting while the request is pending – abort it with AbortController and ignore the AbortError",
+    "Pressing Retry repeatedly – each retry must cancel the previous request",
+    "A user without a company – don't crash on user.company.name"
+  ],
+  "hints": [
+    "Keep one status value: 'loading' | 'error' | 'success' instead of several booleans",
+    "Return a cleanup from useEffect that calls controller.abort(); bump a 'reload' counter to retry",
+    "FlatList's ListEmptyComponent renders when data is an empty array"
+  ]
+}

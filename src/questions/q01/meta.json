@@ -1,0 +1,24 @@
+{
+  "id": 1,
+  "title": "Create a Counter App",
+  "level": "basic",
+  "concepts": ["useState"],
+  "description": "Build a counter that shows a number and lets the user increment, decrement and reset it. Add a configurable step and keep the count within a min/max range.",
+  "requirements": [
+    "Display the current count, starting at 0",
+    "An Increment (+) button increases the count by the step value",
+    "A Decrement (−) button decreases the count by the step value",
+    "A Reset button sets the count back to 0",
+    "A number input lets the user change the step (default 1)",
+    "The count never goes below 0 or above 100; disable buttons at the limits"
+  ],
+  "edgeCases": [
+    "Step input is empty or not a number – fall back to 1",
+    "Clicking quickly many times – use the functional updater form of setState",
+    "Step larger than the remaining range – clamp instead of skipping past the limit"
+  ],
+  "hints": [
+    "setCount(prev => prev + step) avoids stale state",
+    "Math.min / Math.max make clamping a one-liner"
+  ]
+}

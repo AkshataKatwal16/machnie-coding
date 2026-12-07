@@ -1,0 +1,34 @@
+{
+  "id": 21,
+  "title": "3Sum",
+  "category": "two-pointers",
+  "level": "medium",
+  "concepts": ["Array", "Sorting", "Two pointers", "Deduplication"],
+  "functionName": "threeSum",
+  "params": ["nums"],
+  "description": "Given an integer array `nums`, return all unique triplets `[a, b, c]` of elements at three different indices such that `a + b + c = 0`. The result must not contain duplicate triplets. The order of the triplets, and the order of numbers inside each triplet, does not matter. Return `[]` if there are none.",
+  "examples": [
+    { "args": [[-1, 0, 1, 2, -1, -4]], "expected": [[-1, -1, 2], [-1, 0, 1]], "explanation": "These are the only two distinct triplets that sum to 0." },
+    { "args": [[0, 1, 1]], "expected": [], "explanation": "No triplet sums to 0." },
+    { "args": [[0, 0, 0]], "expected": [[0, 0, 0]], "explanation": "The only triplet is three zeros." }
+  ],
+  "tests": [
+    { "args": [[]], "expected": [] },
+    { "args": [[0]], "expected": [] },
+    { "args": [[0, 0, 0, 0]], "expected": [[0, 0, 0]] },
+    { "args": [[-2, 0, 1, 1, 2]], "expected": [[-2, 0, 2], [-2, 1, 1]] },
+    { "args": [[1, 2, -2, -1]], "expected": [] },
+    { "args": [[-4, -2, -2, -2, 0, 1, 2, 2, 2, 3, 3, 4, 4, 6, 6]], "expected": [[-4, -2, 6], [-4, 0, 4], [-4, 1, 3], [-4, 2, 2], [-2, -2, 4], [-2, 0, 2]] },
+    { "args": [[3, -1, -7, -4, -5, 9, 10]], "expected": [[-5, -4, 9]] },
+    { "args": [[-12, -6, -5, -3, -2, -2, -11, -11, 10, -10, 1, 11, 8, -8, -11, -7, 11, 7, -4, 12, -5, -10, -4, 4, 0, -1, -1, 4, 1, -12, 2, 9, 6, 9, -3, -1, -9, 1, -5, -1]], "expected": [[-12, 2, 10], [-12, 1, 11], [-12, 4, 8], [-12, 0, 12], [-6, -5, 11], [-6, -3, 9], [-6, -2, 8], [-6, -4, 10], [-6, -1, 7], [-6, 2, 4], [-6, 0, 6], [-5, -3, 8], [-5, -2, 7], [-5, -5, 10], [-5, 1, 4], [-7, -5, 12], [-5, -4, 9], [-5, -1, 6], [-7, -3, 10], [-3, 1, 2], [-8, -3, 11], [-4, -3, 7], [-9, -3, 12], [-3, -1, 4], [-3, -3, 6], [-2, -2, 4], [-8, -2, 10], [-10, -2, 12], [-2, 1, 1], [-9, -2, 11], [-7, -2, 9], [-4, -2, 6], [-2, 0, 2], [-11, 1, 10], [-11, 0, 11], [-11, 4, 7], [-11, -1, 12], [-11, 2, 9], [-10, 0, 10], [-9, -1, 10], [-10, 1, 9], [-10, -1, 11], [-10, 2, 8], [-10, 4, 6], [-9, 1, 8], [-8, 1, 7], [-7, 1, 6], [-1, 0, 1], [-7, -4, 11], [-8, 0, 8], [-7, -1, 8], [-4, -4, 8], [-8, -4, 12], [-8, 4, 4], [-8, -1, 9], [-8, 2, 6], [-7, 0, 7], [-9, 2, 7], [-4, 0, 4], [-9, 0, 9], [-1, -1, 2]] }
+  ],
+  "compare": "unorderedDeep",
+  "constraints": ["0 <= nums.length <= 3000", "-10^5 <= nums[i] <= 10^5"],
+  "hints": [
+    "Sort the array first.",
+    "Fix the first number, then find the other two with a two-pointer scan.",
+    "Skip equal neighbours to avoid duplicate triplets."
+  ],
+  "approach": "Sort the array. For each index `i` (skipping values equal to the previous one), look for pairs in `nums[i+1..]` summing to `-nums[i]` with two pointers: move `left` up when the sum is too small and `right` down when it is too large. On a match, record the triplet and move both pointers past equal values so no triplet is repeated. You can stop early once `nums[i] > 0`.",
+  "complexity": { "time": "O(n^2)", "space": "O(1) extra (ignoring sort and output)" }
+}

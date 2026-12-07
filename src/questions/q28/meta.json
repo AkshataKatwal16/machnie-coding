@@ -1,0 +1,24 @@
+{
+  "id": 28,
+  "title": "Sort Table Columns",
+  "level": "intermediate",
+  "concepts": ["Sorting"],
+  "description": "Render a data table whose columns can be sorted by clicking their headers. Clicking the same header toggles between ascending and descending order.",
+  "requirements": [
+    "Render a table of employees (name, age, department, salary, joined date)",
+    "Clicking a column header sorts by that column ascending; clicking again toggles to descending",
+    "Show an arrow indicator (▲ / ▼) on the sorted column",
+    "Strings sort alphabetically (case-insensitive), numbers numerically, dates chronologically",
+    "Sorting must not mutate the original data array"
+  ],
+  "edgeCases": [
+    "Array.prototype.sort mutates: copy first ([...rows] or toSorted)",
+    "Numbers stored as numbers must not be compared as strings ('100' < '20')",
+    "Optional: a third click resets to the original order"
+  ],
+  "hints": [
+    "Keep sort state as { key, direction }",
+    "Write one compare function that branches on the value type; multiply by -1 for descending",
+    "Use localeCompare for strings"
+  ]
+}

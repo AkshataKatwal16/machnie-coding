@@ -1,0 +1,25 @@
+{
+  "id": 24,
+  "title": "Multi-step Form",
+  "level": "intermediate",
+  "concepts": ["State management"],
+  "description": "Build a 3-step signup wizard (Account → Profile → Review). Data entered in earlier steps must be preserved when moving back and forth, and each step is validated before continuing.",
+  "requirements": [
+    "Step 1 (Account): email + password. Step 2 (Profile): name + age + country. Step 3 (Review): show all the entered data",
+    "A progress indicator shows the current step and the completed steps",
+    "Next validates the current step and shows inline errors; Back goes to the previous step without losing data",
+    "Back is hidden/disabled on step 1; the last step shows Submit instead of Next",
+    "On Submit, show a success message (log the payload to the console)",
+    "From the Review step, an Edit link jumps back to that step"
+  ],
+  "edgeCases": [
+    "Going Back then Next again must keep the previously entered values",
+    "Invalid email / short password / age not a positive number",
+    "Prevent double submit"
+  ],
+  "hints": [
+    "Keep ONE formData object for all steps in the parent, plus a step index",
+    "Write a validate(step, data) function that returns an errors object",
+    "Render the step component based on the step index (array of step configs)"
+  ]
+}

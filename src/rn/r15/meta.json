@@ -1,0 +1,26 @@
+{
+  "id": 15,
+  "title": "Create a Shopping Cart",
+  "level": "intermediate",
+  "concepts": ["Context API", "state", "useReducer", "useMemo"],
+  "description": "Build a small shop with two screens: a product list and a cart. Cart state lives in a CartContext backed by useReducer so any component can add, remove or change quantities, and a header badge always shows how many items are in the cart.",
+  "requirements": [
+    "Create a CartContext + CartProvider that uses useReducer with actions: add, remove, increment, decrement, clear",
+    "Products screen: each product has an 'Add to cart' button; adding an item already in the cart increases its quantity",
+    "A header cart button shows a badge with the total item count and toggles between the products and cart screens",
+    "Cart screen: each line shows title, unit price, − qty + controls, line total and a Remove button",
+    "Show subtotal, item count and total (derived with useMemo, not stored in state) and a Clear cart button",
+    "Show an empty-cart state with a button back to the products"
+  ],
+  "edgeCases": [
+    "Decrementing a line with quantity 1 removes it instead of going to 0",
+    "Prices with decimals – format totals with toFixed(2) and avoid accumulating float errors in state",
+    "Using the cart hook outside the provider should throw a clear error",
+    "The context value should be memoised so consumers don't re-render needlessly"
+  ],
+  "hints": [
+    "Store cart items as an array of { id, title, price, qty }; the reducer returns new arrays, never mutates",
+    "const value = useMemo(() => ({ items, dispatch, count, total }), [items])",
+    "A tiny state-based navigator: const [screen, setScreen] = useState('products')"
+  ]
+}

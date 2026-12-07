@@ -1,0 +1,26 @@
+{
+  "id": 38,
+  "title": "Create a Custom useLocalStorage Hook",
+  "level": "advanced",
+  "concepts": ["Custom hooks"],
+  "description": "Build a useLocalStorage(key, initialValue) hook with the same API as useState, but persisted to localStorage. Use it to build a small settings panel (name, theme, notes) that survives a reload.",
+  "requirements": [
+    "Signature: const [value, setValue] = useLocalStorage(key, initialValue)",
+    "Reads the stored value lazily on first render (falls back to initialValue)",
+    "Values are JSON serialised so objects, arrays, booleans and numbers round-trip",
+    "setValue supports both a value and an updater function, like useState",
+    "Provide a way to remove the key / reset to the initial value",
+    "Demo persists at least 3 different value types"
+  ],
+  "edgeCases": [
+    "Corrupted JSON in storage should not crash the app",
+    "localStorage may be unavailable (private mode / quota exceeded) – fail gracefully",
+    "Changing the key should load the value for the new key",
+    "Sync across tabs via the 'storage' event (bonus)"
+  ],
+  "hints": [
+    "Pass a function to useState so the read only happens once",
+    "Wrap JSON.parse and setItem in try/catch",
+    "Write to storage in an effect that depends on [key, value]"
+  ]
+}

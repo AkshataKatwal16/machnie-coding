@@ -1,0 +1,25 @@
+{
+  "id": 4,
+  "title": "Show / Hide Password Toggle",
+  "level": "basic",
+  "concepts": ["useState", "secureTextEntry", "Accessibility"],
+  "description": "Build a password field with an eye button inside it that toggles between hidden and visible text. Add a small strength meter under the field that updates as the user types.",
+  "requirements": [
+    "The password is hidden by default (secureTextEntry)",
+    "An eye button inside the input's right edge toggles visibility; its icon changes (👁️ / 🙈)",
+    "The toggle has an accessibilityLabel that describes the action (\"Show password\" / \"Hide password\")",
+    "Toggling visibility must not clear or change the typed value",
+    "A strength meter (Weak / Fair / Good / Strong) with a coloured bar updates as the user types",
+    "Show a short checklist of rules (8+ chars, upper & lower case, number, symbol) with ✓ / ○"
+  ],
+  "edgeCases": [
+    "Empty password: hide the meter label (or show \"Enter a password\") instead of \"Weak\"",
+    "Disable autoCapitalize / autoCorrect so the password isn't altered by the keyboard",
+    "The eye button needs a large enough hit area (hitSlop) to tap easily"
+  ],
+  "hints": [
+    "Wrap the TextInput and the button in a row View that carries the border, so the button looks inside the field",
+    "Score = number of rules passed; map the score to a label, colour and bar width",
+    "secureTextEntry={!visible}"
+  ]
+}

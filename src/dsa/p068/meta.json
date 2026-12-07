@@ -1,0 +1,39 @@
+{
+  "id": 68,
+  "title": "Minimum Window Substring",
+  "category": "strings",
+  "level": "hard",
+  "concepts": ["String", "Sliding window", "Hash map"],
+  "functionName": "minWindow",
+  "params": ["s", "t"],
+  "description": "Given strings `s` and `t`, return the shortest substring of `s` that contains every character of `t`, including duplicates (if `t` has two `a`s, the window needs at least two `a`s). If no such substring exists, return `\"\"`. Every test has a unique shortest window.",
+  "examples": [
+    { "args": ["XAYBZCAB", "ABC"], "expected": "CAB", "explanation": "'CAB' (length 3) is the only window of minimal length containing A, B and C." },
+    { "args": ["abbcab", "bb"], "expected": "bb", "explanation": "Both b's are required; the adjacent pair at index 1 is the shortest." },
+    { "args": ["a", "aa"], "expected": "", "explanation": "s has only one 'a' but t needs two." }
+  ],
+  "tests": [
+    { "args": ["a", "a"], "expected": "a" },
+    { "args": ["", "a"], "expected": "" },
+    { "args": ["ab", "b"], "expected": "b" },
+    { "args": ["xyz", "w"], "expected": "" },
+    { "args": ["aaflslflsldkalskaaa", "aaa"], "expected": "aaa" },
+    { "args": ["cabwefgewcwaefgcf", "cae"], "expected": "cwae" },
+    { "args": ["QWERTYUIOP", "POIUYTREWQ"], "expected": "QWERTYUIOP" },
+    { "args": ["aAbxbBya", "Bb"], "expected": "bB" },
+    { "args": ["GJDJDDIIHEFGJJHEEHDIEFIHHJHIDIHGGHJJEJIEFDGEEIIIDGDFDGGGDIIJAGIHCDDBIHIIDGFEJEFDHHJEJFEJGIHJDIGIGDHGFHHIDDHEDFDDHHJJEFFGJHIGEIGEJEDHDJJIIFFIIEIADDDDB", "ABC"], "expected": "AGIHCDDB" }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= s.length <= 10^5",
+    "1 <= t.length <= 10^4",
+    "s and t consist of uppercase and lowercase English letters (case-sensitive)"
+  ],
+  "hints": [
+    "Expand the window to the right until it contains everything in t, then shrink it from the left as long as it stays valid.",
+    "Count what t needs in a Map and track how many distinct characters are fully satisfied, so validity is an O(1) check."
+  ],
+  "approach": "Count the characters `t` needs and let `required` be the number of distinct ones. Slide `right` across `s`, adding each character to a window count; when a character’s count reaches its needed amount, increment `formed`. While `formed === required` the window is valid: record it if it is the shortest so far, then remove `s[left]` and advance `left` (decrementing `formed` if that character drops below its need). Each index is added and removed at most once, so the scan is linear.",
+  "complexity": { "time": "O(|s| + |t|)", "space": "O(|s| + |t|)" },
+  "related": [35]
+}

@@ -1,0 +1,27 @@
+{
+  "id": 25,
+  "title": "Implement Infinite Scrolling with an API",
+  "level": "advanced",
+  "concepts": ["Pagination", "Optimization", "FlatList", "Custom hooks"],
+  "description": "Build a feed of posts from https://dummyjson.com/posts?limit=15&skip=N that loads the next page as the user scrolls. Put the paging logic in a reusable usePaginatedFetch hook and tune the FlatList so it stays fast with hundreds of rows.",
+  "requirements": [
+    "A custom usePaginatedFetch hook returns { items, total, hasMore, loading, loadingMore, refreshing, error, loadMore, refresh }",
+    "Load 15 posts at a time with limit / skip; stop when everything (total) has been loaded and show an end-of-list message",
+    "Footer shows a spinner while the next page loads, or an error with a Retry button",
+    "Pull to refresh resets to the first page and replaces the list",
+    "Rows are React.memo components; renderItem and keyExtractor are stable (useCallback / module scope)",
+    "Rows have a fixed height and the list uses getItemLayout, initialNumToRender, maxToRenderPerBatch, windowSize and removeClippedSubviews",
+    "Full-screen loading and error states for the very first page"
+  ],
+  "edgeCases": [
+    "onEndReached fires several times quickly – guard with a ref so only one request runs at a time",
+    "A page returns posts already in the list (data shifted) – de-duplicate by id",
+    "Refreshing while a next-page request is in flight – the stale page must be ignored",
+    "After an error, don't keep re-requesting automatically on every scroll – wait for Retry"
+  ],
+  "hints": [
+    "Keep skip, the in-flight flag and a 'generation' counter in refs – they change without needing a re-render",
+    "getItemLayout: (_, index) => ({ length: ROW_HEIGHT, offset: ROW_HEIGHT * index, index })",
+    "A Set of existing ids makes de-duplication O(n)"
+  ]
+}

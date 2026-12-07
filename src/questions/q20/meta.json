@@ -1,0 +1,25 @@
+{
+  "id": 20,
+  "title": "Autocomplete Search",
+  "level": "intermediate",
+  "concepts": ["Debouncing"],
+  "description": "Build a search box that shows suggestions from an API as the user types. Requests must be debounced so the API is not called on every keystroke.",
+  "requirements": [
+    "Call https://dummyjson.com/products/search?q=<term>&limit=8 for suggestions",
+    "Debounce the request by ~300ms after the user stops typing",
+    "Show the suggestions in a dropdown under the input, with a loading state",
+    "Highlight the matching part of each suggestion",
+    "Arrow Up / Down move the active suggestion, Enter selects it, Escape closes the list",
+    "Clicking a suggestion fills the input and closes the dropdown"
+  ],
+  "edgeCases": [
+    "Empty / whitespace query: clear the suggestions, don't call the API",
+    "Out-of-order responses: an older, slower response must not overwrite a newer one",
+    "Show 'No results' when the API returns an empty list"
+  ],
+  "hints": [
+    "Debounce with a setTimeout inside useEffect and clearTimeout in the cleanup",
+    "Abort the previous request with an AbortController in the same cleanup",
+    "Keep an activeIndex state for keyboard navigation"
+  ]
+}

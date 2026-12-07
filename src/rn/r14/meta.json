@@ -1,0 +1,26 @@
+{
+  "id": 14,
+  "title": "Create a Product Listing Screen",
+  "level": "intermediate",
+  "concepts": ["FlatList", "API", "numColumns", "useMemo"],
+  "description": "Build a 2-column product grid. Load the categories from https://dummyjson.com/products/category-list and show them as horizontally scrolling filter chips ('All' first). Selecting a chip loads https://dummyjson.com/products/category/<slug> (or https://dummyjson.com/products for 'All'), and the user can sort the results by price.",
+  "requirements": [
+    "Render products in a FlatList grid with numColumns={2}; each card shows the thumbnail, title, price and rating",
+    "Show category chips in a horizontal list; the selected chip is highlighted",
+    "Changing the category fetches that category's products, with a loading indicator",
+    "A sort control cycles between 'Featured', 'Price ↑' and 'Price ↓' without refetching",
+    "Show an error with Retry if a request fails, and an empty state if a category has no products",
+    "Cards in the last row keep their width when the row has a single item"
+  ],
+  "edgeCases": [
+    "Switching category quickly – a slow response for an old category must not overwrite the new one",
+    "Sorting must not mutate the fetched array – copy before sort",
+    "Changing numColumns on the fly requires a new key on the FlatList",
+    "Category list fails to load – the grid with 'All' still works"
+  ],
+  "hints": [
+    "Derive the sorted list with useMemo([...products].sort(...)) from products + sort",
+    "columnWrapperStyle={{ gap: 12 }} plus flex: 1 and maxWidth: '50%' on each card",
+    "Put the category in the effect's dependency array and abort the previous request in the cleanup"
+  ]
+}

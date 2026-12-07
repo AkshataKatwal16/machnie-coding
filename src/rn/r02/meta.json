@@ -1,0 +1,25 @@
+{
+  "id": 2,
+  "title": "Create a Todo List App",
+  "level": "basic",
+  "concepts": ["FlatList", "CRUD", "useState", "TextInput"],
+  "description": "Build a todo list where the user can add, edit, complete and delete tasks. The list is rendered with FlatList and shows a friendly empty state when there is nothing to do.",
+  "requirements": [
+    "A TextInput and an Add button add a new todo; pressing Enter (onSubmitEditing) also adds it",
+    "Todos are rendered with FlatList using a stable keyExtractor",
+    "Tapping a todo's checkbox toggles it complete; completed todos are struck through and dimmed",
+    "Each todo has an Edit action that turns its text into an input; Save commits, Cancel discards",
+    "Each todo has a Delete action that removes it",
+    "Show a counter like \"2 of 5 done\" and an empty state when the list is empty"
+  ],
+  "edgeCases": [
+    "Input is trimmed; empty or whitespace-only text is ignored (Add button disabled)",
+    "Saving an edit with empty text keeps the original text instead of creating a blank todo",
+    "Ids must be unique even when two todos have identical text – never use the index as the key"
+  ],
+  "hints": [
+    "Keep todos as an array of { id, text, done } and always update immutably with map / filter",
+    "Track which todo is being edited with a single editingId in state rather than a flag per item",
+    "FlatList's ListEmptyComponent is a clean place for the empty state"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": 59,
+  "title": "Remove Duplicate Characters",
+  "category": "strings",
+  "level": "easy",
+  "concepts": ["String", "Hash set"],
+  "functionName": "removeDuplicateChars",
+  "params": ["s"],
+  "description": "Given a string `s`, return a new string in which every character appears only once: keep the first occurrence of each character and drop the later ones, preserving the original order. The comparison is case-sensitive and spaces count as characters.",
+  "examples": [
+    { "args": ["programming"], "expected": "progamin", "explanation": "The second 'r', second 'g' and second 'm' are dropped." },
+    { "args": ["Hello World"], "expected": "Helo Wrd", "explanation": "Repeated 'l' and 'o' are removed; the single space is kept." }
+  ],
+  "tests": [
+    { "args": [""], "expected": "" },
+    { "args": ["a"], "expected": "a" },
+    { "args": ["aaaa"], "expected": "a" },
+    { "args": ["abc"], "expected": "abc" },
+    { "args": ["banana"], "expected": "ban" },
+    { "args": ["aAaA"], "expected": "aA" },
+    { "args": ["a b c a b c"], "expected": "a bc" },
+    { "args": ["nfkpjdbpwkpizxklqrbomoztcwhqangdivzylblsrpzlqnjfaoqtqlsmqteeraknnazdspuawtgqzjxrgwtqgoyieyeeojunftgezqtalukqvnqcwntnixrurcejxhdsdwbeoryhypbaskikxuzewi"], "expected": "nfkpjdbwizxlqromtchagvyseu" }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= s.length <= 10^5",
+    "s consists of printable ASCII characters"
+  ],
+  "hints": [
+    "You need to remember which characters you have already output.",
+    "A Set gives O(1) \"have I seen this?\" checks."
+  ],
+  "approach": "Scan the string from left to right while keeping a Set of characters already seen. If the current character is not in the Set, append it to the result and add it to the Set; otherwise skip it. Because we scan in order, the first occurrence of every character is the one that survives.",
+  "complexity": { "time": "O(n)", "space": "O(k) where k = number of distinct characters" }
+}

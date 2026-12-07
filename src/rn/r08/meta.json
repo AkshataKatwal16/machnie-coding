@@ -1,0 +1,25 @@
+{
+  "id": 8,
+  "title": "Create an Accordion (FAQ)",
+  "level": "basic",
+  "concepts": ["Expand/Collapse", "useState", "Animated", "Accessibility"],
+  "description": "Build an FAQ screen where each question expands to reveal its answer. Support two modes, \"only one open at a time\" and \"many open\", with a toggle to switch between them, and animate the chevron.",
+  "requirements": [
+    "Render a list of 5+ FAQ items; tapping a header expands or collapses its answer",
+    "A Switch toggles between single-open mode and multiple-open mode",
+    "In single mode, opening one item closes the others; tapping the open item closes it",
+    "Each header shows a chevron that rotates 180° when open (animated)",
+    "Headers expose accessibilityRole=\"button\" and accessibilityState={{ expanded }}",
+    "Provide Expand all / Collapse all buttons (Expand all only makes sense in multiple mode)"
+  ],
+  "edgeCases": [
+    "Switching from multiple to single mode while several items are open – keep at most one open",
+    "Expand all must be disabled in single mode",
+    "LayoutAnimation does nothing on web – animate with Animated (useNativeDriver: false) instead"
+  ],
+  "hints": [
+    "Store open ids in a Set (or an object map) – one data structure works for both modes",
+    "In single mode toggling id is: open.has(id) ? new Set() : new Set([id])",
+    "Interpolate an Animated.Value 0→1 to rotate: '0deg' → '180deg'"
+  ]
+}

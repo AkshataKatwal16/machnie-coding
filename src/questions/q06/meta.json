@@ -1,0 +1,23 @@
+{
+  "id": 6,
+  "title": "Create a Search Filter",
+  "level": "basic",
+  "concepts": ["filter()", "onChange"],
+  "description": "Given a static list of items (e.g. fruits or countries), render a search box that filters the list live as the user types.",
+  "requirements": [
+    "Render a text input and a list of items below it",
+    "Typing filters the list using a case-insensitive 'contains' match",
+    "Show how many results match (e.g. 3 of 20)",
+    "Show a 'No results' message when nothing matches",
+    "Highlight the matched part of each item (bonus)"
+  ],
+  "edgeCases": [
+    "Leading / trailing spaces in the query should be ignored",
+    "Empty query shows the full list",
+    "Don't store the filtered list in state – derive it during render"
+  ],
+  "hints": [
+    "items.filter(i => i.toLowerCase().includes(query.toLowerCase()))",
+    "To highlight, split the string at the match index into before / match / after"
+  ]
+}

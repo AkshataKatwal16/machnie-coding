@@ -1,0 +1,32 @@
+{
+  "id": 37,
+  "title": "Frequency of Elements",
+  "category": "hashing",
+  "level": "easy",
+  "concepts": ["Hash map", "Counting"],
+  "functionName": "countFrequency",
+  "params": ["nums"],
+  "description": "Given an array of integers `nums`, return an object that maps each distinct value to the number of times it appears. Object keys are strings (e.g. `{\"1\": 2, \"3\": 1}`); key order does not matter. An empty array returns `{}`.",
+  "examples": [
+    { "args": [[1, 3, 1]], "expected": { "1": 2, "3": 1 }, "explanation": "1 appears twice, 3 appears once." },
+    { "args": [[5, 5, 5, 5]], "expected": { "5": 4 } },
+    { "args": [[]], "expected": {}, "explanation": "No elements, no keys." }
+  ],
+  "tests": [
+    { "args": [[7]], "expected": { "7": 1 } },
+    { "args": [[-1, 2, -1, 0, 2, -1]], "expected": { "0": 1, "2": 2, "-1": 3 } },
+    { "args": [[0, 0, 0]], "expected": { "0": 3 } },
+    { "args": [[1, 2, 3, 4, 5]], "expected": { "1": 1, "2": 1, "3": 1, "4": 1, "5": 1 } },
+    { "args": [[10, -10, 10, -10, 10]], "expected": { "10": 3, "-10": 2 } },
+    { "args": [[1000000000, -1000000000, 1000000000]], "expected": { "1000000000": 2, "-1000000000": 1 } },
+    { "args": [[2, -2, 1, 5, 2, 2, -4, 4, 2, 4, 3, -2, 3, -3, 1, -3, -3, 3, 4, 4, -4, 0, 3, -1, -2, -1, 5, 4, -1, -1, 4, -4, -4, -2, -1, 0, 5, 0, 3, -3, -1, 4, 4, -2, 0, 4, 2, -4, 1, -4, 2, -1, 2, -3, -1, -1, -1, 5, -1, -5, -3, -4, 2, -5, -2, -2, -1, -3, 3, 0, 0, 4, 1, 2, -5, 1, -1, 0, 2, -2, 0, 5, -3, 0, 4, 1, -5, 2, 2, -1, 3, 2, -2, 3, 5, 0, -3, 1, 2, 4, 1, 2, -5, 5, -5, -3, -1, 3, -2, 4, -3, 3, -1, -1, -5, -2, 2, 4, 3, 5, 1, 4, -2, -5, -3, 0, 2, 2, 2, 0, 2, 5, 2, -4, 1, -3, 2, -1, -2, 2, -2, -1, -3, -2, -4, 0, 5, 2, 0, 4]], "expected": { "0": 14, "1": 10, "2": 24, "3": 11, "4": 16, "5": 10, "-2": 15, "-4": 9, "-3": 14, "-1": 19, "-5": 8 } }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9"],
+  "hints": [
+    "You only need one pass over the array.",
+    "Use the value as the key and increment its count, starting from 0 when the key is missing."
+  ],
+  "approach": "Walk the array once and keep a counter object. For each value, read its current count (treating a missing key as 0) and store count + 1. JavaScript converts numeric keys to strings automatically, so the result already has the required shape.",
+  "complexity": { "time": "O(n)", "space": "O(k) for k distinct values" }
+}

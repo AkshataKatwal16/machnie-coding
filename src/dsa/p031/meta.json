@@ -1,0 +1,34 @@
+{
+  "id": 31,
+  "title": "Minimum Size Subarray Sum",
+  "category": "sliding-window",
+  "level": "medium",
+  "concepts": ["Array", "Sliding window (variable size)"],
+  "functionName": "minSubArrayLen",
+  "params": ["target", "nums"],
+  "description": "Given a positive integer `target` and an array of positive integers `nums`, return the minimal length of a contiguous subarray whose sum is greater than or equal to `target`. If there is no such subarray, return `0`.",
+  "examples": [
+    { "args": [7, [2, 3, 1, 2, 4, 3]], "expected": 2, "explanation": "The subarray [4, 3] sums to 7 and has the minimal length." },
+    { "args": [4, [1, 4, 4]], "expected": 1, "explanation": "A single 4 is enough." },
+    { "args": [11, [1, 1, 1, 1, 1, 1, 1, 1]], "expected": 0, "explanation": "The whole array only sums to 8." }
+  ],
+  "tests": [
+    { "args": [5, []], "expected": 0 },
+    { "args": [3, [3]], "expected": 1 },
+    { "args": [4, [3]], "expected": 0 },
+    { "args": [15, [1, 2, 3, 4, 5]], "expected": 5 },
+    { "args": [11, [1, 2, 3, 4, 5]], "expected": 3 },
+    { "args": [6, [2, 2, 2, 2]], "expected": 3 },
+    { "args": [100, [50, 1, 1, 50, 50]], "expected": 2 },
+    { "args": [213, [12, 28, 83, 4, 25, 26, 25, 2, 25, 25, 25, 12]], "expected": 8 },
+    { "args": [200, [4, 17, 28, 18, 22, 13, 6, 26, 14, 19, 21, 8, 4, 3, 8, 26, 12, 26, 2, 28, 14, 12, 1, 16, 3, 12, 3, 5, 18, 29, 22, 9, 21, 3, 17, 26, 9, 24, 21, 3, 15, 7, 8, 7, 11, 19, 29, 9, 30, 29, 27, 13, 9, 23, 14, 17, 27, 16, 24, 11, 6, 4, 14, 22, 9, 22, 27, 2, 19, 14, 25, 27, 17, 3, 13, 6, 14, 20, 29, 18, 12, 10, 15, 12, 29, 24, 13, 14, 6, 14, 5, 26, 28, 3, 17, 27, 28, 9, 28, 25, 21, 10, 3, 9, 29, 7, 3, 16, 5, 10, 28, 16, 25, 11, 1, 16, 8, 29, 29, 23, 17, 3, 2, 2, 3, 4, 13, 24, 4, 21, 1, 19, 28, 25, 19, 1, 8, 13, 29, 21, 23, 9, 10, 2, 17, 18, 9, 28, 6, 8]], "expected": 10 }
+  ],
+  "compare": "exact",
+  "constraints": ["1 <= target <= 10^9", "0 <= nums.length <= 10^5", "1 <= nums[i] <= 10^4"],
+  "hints": [
+    "Because all numbers are positive, growing the window only increases the sum.",
+    "Expand right until the sum reaches the target, then shrink from the left as much as possible."
+  ],
+  "approach": "Extend the window by adding `nums[right]`. While the window sum is at least `target`, record its length and remove `nums[left]` to try a shorter window. Since every number is positive, shrinking always lowers the sum, so each element enters and leaves the window at most once. Return 0 if no window ever reached the target.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

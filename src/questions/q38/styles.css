@@ -1,0 +1,7 @@
+.app { max-width: 520px; padding: 16px; border-radius: 12px; transition: background .2s, color .2s; }
+.app.dark { background: #111827; color: #f9fafb; }
+.app.dark input { background: #1f2937; color: #f9fafb; border-color: #374151; }
+.row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.row input:not([type='checkbox']) { flex: 1; }
+.link { border: none; background: none; color: #dc2626; cursor: pointer; padding: 0 4px; }
+.muted { color: #9ca3af; font-size: 14px; }

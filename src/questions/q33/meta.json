@@ -1,0 +1,26 @@
+{
+  "id": 33,
+  "title": "OTP Input Component",
+  "level": "intermediate",
+  "concepts": ["Input handling"],
+  "description": "Build a reusable OTP input made of N single-digit boxes with smooth keyboard handling: auto-advance, backspace to the previous box, arrow navigation and paste support.",
+  "requirements": [
+    "Render N (e.g. 6) inputs that each accept only one digit",
+    "Typing a digit moves focus to the next box",
+    "Backspace on an empty box clears and focuses the previous box",
+    "Arrow Left / Right move between boxes",
+    "Pasting a full code (e.g. '123456') fills all boxes",
+    "Call onComplete(code) when all boxes are filled; show a Verify state / success message"
+  ],
+  "edgeCases": [
+    "Non-digit characters are ignored",
+    "Typing into an already-filled box replaces its digit",
+    "Pasting more or fewer digits than N",
+    "Make the component reusable via a `length` prop"
+  ],
+  "hints": [
+    "Keep the value as an array of strings and an array of refs (useRef([]))",
+    "Use onKeyDown for Backspace/arrows and onChange for the typed digit",
+    "onPaste: e.clipboardData.getData('text'), then strip non-digits"
+  ]
+}

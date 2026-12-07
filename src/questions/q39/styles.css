@@ -1,0 +1,9 @@
+.app { max-width: 360px; }
+.palette { display: flex; gap: 6px; margin-bottom: 12px; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #e5e7eb; padding: 0; cursor: pointer; font-size: 12px; }
+.swatch.selected { outline: 3px solid #4f46e5; outline-offset: 2px; }
+.grid { display: grid; gap: 2px; background: #e5e7eb; padding: 2px; border-radius: 6px; width: 320px; }
+.cell { aspect-ratio: 1; cursor: pointer; border-radius: 2px; }
+.cell:hover { filter: brightness(.9); }
+.actions { display: flex; gap: 8px; margin-top: 12px; }
+.muted { color: #6b7280; font-size: 13px; }

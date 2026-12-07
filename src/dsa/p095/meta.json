@@ -1,0 +1,33 @@
+{
+  "id": 95,
+  "title": "Sliding Window Maximum",
+  "category": "stack",
+  "level": "hard",
+  "concepts": ["Monotonic deque", "Sliding window", "Queue"],
+  "functionName": "maxSlidingWindow",
+  "params": ["nums", "k"],
+  "description": "Given an array `nums` and a window size `k`, a window of size `k` slides from the left end of the array to the right end one position at a time. Return an array containing the maximum of each window, in order (there are `nums.length - k + 1` windows).",
+  "examples": [
+    { "args": [[1, 3, -1, -3, 5, 3, 6, 7], 3], "expected": [3, 3, 5, 5, 6, 7], "explanation": "Windows: [1,3,-1]→3, [3,-1,-3]→3, [-1,-3,5]→5, [-3,5,3]→5, [5,3,6]→6, [3,6,7]→7." },
+    { "args": [[4, 2], 1], "expected": [4, 2], "explanation": "With k = 1 every element is its own window." }
+  ],
+  "tests": [
+    { "args": [[9], 1], "expected": [9] },
+    { "args": [[1, 2, 3, 4], 4], "expected": [4] },
+    { "args": [[5, 4, 3, 2, 1], 2], "expected": [5, 4, 3, 2] },
+    { "args": [[2, 2, 2, 2], 3], "expected": [2, 2] },
+    { "args": [[-7, -8, -1, -9, -3], 2], "expected": [-7, -1, -1, -3] },
+    { "args": [[1, -1], 2], "expected": [1] },
+    { "args": [[9, 10, 9, -7, -4, -8, 2, -6], 5], "expected": [10, 10, 9, 2] },
+    { "args": [[-454, 791, 734, -631, 397, 309, -416, 349, 672, -922, 802, 590, -169, -385, 396, 588, -485, 512, 499, 778, -644, -980, -856, -881, -670, -525, 840, -31, -222, 557, -669, 518, 771, 969, 484, -427, 969, -475, -342, -32, 626, 200, 512, 380, -88, -841, 619, 834, 183, -688, -183, 686, 385, 410, -302, 347, -780, -774, -874, 551, 256, 851, -788, -574, -386, 618, -359, 174, 409, 719, 757, 616, 582, 11, 312, 401, -703, 72, 296, 155, -455, -993, -270, -652, -882, -925, -136, 167, 613, 626, 647, -838, -388, -591, -96, 976, 703, 780, -882, 896], 7], "expected": [791, 791, 734, 672, 802, 802, 802, 802, 802, 802, 802, 590, 588, 778, 778, 778, 778, 778, 778, 778, 840, 840, 840, 840, 840, 840, 840, 969, 969, 969, 969, 969, 969, 969, 969, 969, 969, 626, 626, 626, 626, 834, 834, 834, 834, 834, 834, 834, 686, 686, 686, 686, 410, 551, 551, 851, 851, 851, 851, 851, 851, 851, 618, 719, 757, 757, 757, 757, 757, 757, 757, 616, 582, 401, 401, 401, 296, 296, 296, 155, -136, 167, 613, 626, 647, 647, 647, 647, 647, 976, 976, 976, 976, 976] }
+  ],
+  "compare": "exact",
+  "constraints": ["1 <= nums.length <= 10^5", "-10^4 <= nums[i] <= 10^4", "1 <= k <= nums.length"],
+  "hints": [
+    "Recomputing the max of each window is O(n · k). Which elements can never be a window maximum again?",
+    "If a newer element is >= an older one, the older one is useless from now on – it leaves the window first and is never larger.",
+    "Keep a deque of indices with decreasing values: drop smaller values from the back, drop indices that left the window from the front; the front is the max."
+  ],
+  "approach": "Maintain a deque of indices whose values are strictly decreasing from front to back. For each new index i, pop from the back every index whose value is <= nums[i] (they can never be a maximum again), push i, and pop from the front if that index has slid out of the window (index <= i - k). Once the first full window is formed (i >= k - 1), the front of the deque holds the window maximum. Every index enters and leaves the deque once, giving O(n). In JavaScript, use an array plus a head pointer instead of shift() to keep front removal O(1).",
+  "complexity": { "time": "O(n)", "space": "O(k)" }
+}

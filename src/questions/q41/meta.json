@@ -1,0 +1,26 @@
+{
+  "id": 41,
+  "title": "Build a Nested Folder Structure",
+  "level": "advanced",
+  "concepts": ["Recursion"],
+  "description": "Build a file explorer that renders an arbitrarily nested tree of folders and files using a recursive component. Folders can be expanded/collapsed, and you can add a new file or folder inside any folder, and delete any node.",
+  "requirements": [
+    "Render a nested tree from a JSON structure with a recursive <Node /> component",
+    "Clicking a folder toggles its children",
+    "Each folder has 'add file' and 'add folder' actions that show an inline input",
+    "Pressing Enter creates the node, Escape/blur cancels",
+    "Any node (except root) can be deleted",
+    "Indentation reflects depth; folders are listed before files, alphabetically"
+  ],
+  "edgeCases": [
+    "Empty names are rejected",
+    "Adding into a collapsed folder should expand it",
+    "Duplicate names in the same folder should be rejected",
+    "Deeply nested trees must still work (recursion, not hard-coded levels)"
+  ],
+  "hints": [
+    "Write pure recursive helpers: insertNode(tree, parentId, node) and deleteNode(tree, id)",
+    "The component calls itself for each child: <Node node={child} />",
+    "Keep 'expanded' state locally in each Node"
+  ]
+}

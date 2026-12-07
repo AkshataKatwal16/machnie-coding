@@ -1,0 +1,35 @@
+{
+  "id": 42,
+  "title": "Subarray Sum Equals K",
+  "category": "hashing",
+  "level": "medium",
+  "concepts": ["Hash map", "Prefix sum", "Counting"],
+  "functionName": "subarraySum",
+  "params": ["nums", "k"],
+  "description": "Given an integer array `nums` (values may be negative) and an integer `k`, return the **number** of contiguous, non-empty subarrays whose elements sum to exactly `k`.",
+  "examples": [
+    { "args": [[1, 1, 1], 2], "expected": 2, "explanation": "[1, 1] starting at index 0 and [1, 1] starting at index 1." },
+    { "args": [[1, 2, 3], 3], "expected": 2, "explanation": "[1, 2] and [3]." },
+    { "args": [[1, -1, 0], 0], "expected": 3, "explanation": "[1, -1], [0] and [1, -1, 0]." }
+  ],
+  "tests": [
+    { "args": [[], 0], "expected": 0 },
+    { "args": [[5], 5], "expected": 1 },
+    { "args": [[5], 3], "expected": 0 },
+    { "args": [[0, 0, 0], 0], "expected": 6 },
+    { "args": [[-1, -1, 1], 0], "expected": 1 },
+    { "args": [[3, 4, 7, 2, -3, 1, 4, 2], 7], "expected": 4 },
+    { "args": [[1, 2, 1, 2, 1], 3], "expected": 4 },
+    { "args": [[-3, -1, -3, -1, 2, 0, 3, 2, 2, 5, 3, -2, 3, -4, 1, -3, -1, -5, 5, 0, 3, 3, 0, 3, 1, -5, 5, -4, -5, -1, -1, -4, -1, 0, 1, 3, 0, -5, 4, -5, 1, -5, -2, -2, -5, -4, -2, 5, 1, 4, -1, 4, -5, 3, -1, -1, -2, 3, 5, -2, 1, -3, 1, 0, 1, -5, -2, -2, 4, -3, -4, 1, 3, 4, 1, 4, -4, 3, -4, 2, 3, -4, 1, -1, 4, 1, -3, 4, -2, 4, 2, 4, 3, -5, 4, 5, 3, -2, -4, -4, -3, -2, 4, -2, 2, -3, -2, 1, 1, -1, -1, -1, -3, -3, 5, 2, -2, -4, 2, 4], 4], "expected": 228 }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= nums.length <= 2 * 10^4", "-1000 <= nums[i] <= 1000", "-10^7 <= k <= 10^7"],
+  "hints": [
+    "Negative numbers break the sliding-window idea – the window sum is not monotonic.",
+    "If the running sum up to j is S, then a subarray ending at j sums to k when some earlier running sum equals S - k.",
+    "Keep a Map counting how many times each running sum has occurred. Seed it with {0: 1}."
+  ],
+  "approach": "Keep a running sum and a hash map counting how often each running sum has been seen, seeded with 0 → 1 (the empty prefix). At each index, every earlier position whose running sum was sum - k marks the start of a subarray ending here with total k, so add map[sum - k] to the answer, then record the current sum. One pass, and it handles negatives and zeros.",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "related": [51]
+}

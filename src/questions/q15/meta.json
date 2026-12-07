@@ -1,0 +1,24 @@
+{
+  "id": 15,
+  "title": "Create a Star Rating Component",
+  "level": "basic",
+  "concepts": ["State", "events"],
+  "description": "Build a reusable star rating component where users can hover to preview and click to set a rating.",
+  "requirements": [
+    "Render 5 stars (configurable via a `max` prop)",
+    "Hovering a star highlights it and all stars before it (preview)",
+    "Moving the mouse out restores the selected rating",
+    "Clicking a star sets the rating; show a label like '3 / 5 – Good'",
+    "Clicking the currently selected star again clears the rating",
+    "Expose the value via `value` and `onChange` props (controlled)"
+  ],
+  "edgeCases": [
+    "Keyboard support: stars are buttons; arrow keys change rating (bonus)",
+    "Read-only mode via a `readOnly` prop (no hover / click)",
+    "Two ratings on the page must not affect each other"
+  ],
+  "hints": [
+    "Keep two values: `hover` (local state) and `value` (prop). Display hover || value",
+    "Array.from({ length: max }, (_, i) => i + 1) gives you star numbers"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": 54,
+  "title": "Reverse a String",
+  "category": "strings",
+  "level": "easy",
+  "concepts": ["String", "Two pointers", "In-place swap"],
+  "functionName": "reverseString",
+  "params": ["s"],
+  "description": "Given a string `s`, return a new string with its characters in reverse order. Do not use `Array.prototype.reverse()` – convert the string to a character array and swap characters with two pointers.",
+  "examples": [
+    { "args": ["hello"], "expected": "olleh", "explanation": "Swap h↔o, then e↔l; the middle l stays put." },
+    { "args": ["ab cd"], "expected": "dc ba", "explanation": "Spaces are characters too and move like any other." }
+  ],
+  "tests": [
+    { "args": [""], "expected": "" },
+    { "args": ["a"], "expected": "a" },
+    { "args": ["ab"], "expected": "ba" },
+    { "args": ["racecar"], "expected": "racecar" },
+    { "args": ["12345"], "expected": "54321" },
+    { "args": ["  lead and trail "], "expected": " liart dna dael  " },
+    { "args": ["Hello, World!"], "expected": "!dlroW ,olleH" },
+    { "args": [" lr4smc2 4r869xjrl26x23yqcmh1dkcx8mhaz3bwz8bu7v5rjjt0ld5q7fag2p1pcn  2lavfsg47i2k29g68uav0yw94 6roij qgbnkpj4m94vxgb ay9"], "expected": "9ya bgxv49m4jpknbgq jior6 49wy0vau86g92k2i74gsfval2  ncp1p2gaf7q5dl0tjjr5v7ub8zwb3zahm8xckd1hmcqy32x62lrjx968r4 2cms4rl " }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= s.length <= 10^5",
+    "s consists of printable ASCII characters"
+  ],
+  "hints": [
+    "Strings in JavaScript are immutable – split it into an array of characters first.",
+    "Put one pointer at the start and one at the end, swap, and move them towards each other until they meet."
+  ],
+  "approach": "Split the string into a character array, then walk two pointers `left` (from 0) and `right` (from the end) towards each other, swapping the characters they point at. When the pointers meet every character has been moved to its mirrored position, so joining the array gives the reversed string.",
+  "complexity": { "time": "O(n)", "space": "O(n)" }
+}

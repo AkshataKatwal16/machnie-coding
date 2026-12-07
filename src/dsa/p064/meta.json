@@ -1,0 +1,38 @@
+{
+  "id": 64,
+  "title": "Valid Palindrome II",
+  "category": "strings",
+  "level": "medium",
+  "concepts": ["String", "Two pointers", "Greedy"],
+  "functionName": "validPalindrome",
+  "params": ["s"],
+  "description": "Given a string `s` of lowercase English letters, return `true` if it can become a palindrome after deleting **at most one** character, otherwise `false`. A string that is already a palindrome counts (zero deletions).",
+  "examples": [
+    { "args": ["aba"], "expected": true, "explanation": "Already a palindrome." },
+    { "args": ["abca"], "expected": true, "explanation": "Delete 'c' (or 'b') to get 'aba' / 'aca'." },
+    { "args": ["abc"], "expected": false, "explanation": "At least two deletions are needed." }
+  ],
+  "tests": [
+    { "args": [""], "expected": true },
+    { "args": ["a"], "expected": true },
+    { "args": ["ab"], "expected": true },
+    { "args": ["deeee"], "expected": true },
+    { "args": ["abcdba"], "expected": true },
+    { "args": ["abccbxa"], "expected": true },
+    { "args": ["eeccccbebaeeabebccceea"], "expected": false },
+    { "args": ["ffefbfefaaaabbffdbdaebeadecaeefafdcceacbqddbeecfadbbeafdfbbcfbaccdddabcebaaaaaabecbadddccabfcbbfdfaebbdafceebddbcaeccdfafeeacedaebeadbdffbbaaaafefbfeff"], "expected": true },
+    { "args": ["ffefbfefaaaabbffdbdaebeadecaeefafdcceacbqddbeecfadbbeafdfbbcfbaccdddabcebaaaaaabecbadddccabfcbbfdfaebrbdafceebddbcaeccdfafeeacedaebeadbdffbbaaaafefbfeff"], "expected": false }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= s.length <= 10^5",
+    "s consists of lowercase English letters"
+  ],
+  "hints": [
+    "Use two pointers from both ends; nothing interesting happens while the characters match.",
+    "At the first mismatch you must delete either the left or the right character – try both.",
+    "After that one deletion the remaining part must be a palindrome with no more deletions allowed."
+  ],
+  "approach": "Move two pointers inwards while `s[left] === s[right]`. At the first mismatch, one of these two characters must be the deleted one, so the answer is true exactly when `s[left+1..right]` or `s[left..right-1]` is a plain palindrome (checked with another two-pointer scan). If no mismatch occurs, the string is already a palindrome. Each character is examined at most a constant number of times.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

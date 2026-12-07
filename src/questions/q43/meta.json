@@ -1,0 +1,26 @@
+{
+  "id": 43,
+  "title": "Build a Shopping Cart with Context API",
+  "level": "advanced",
+  "concepts": ["Context API"],
+  "description": "Build a mini store where the product list, the header cart badge and the cart drawer are separate components that share cart state through a CartContext (no prop drilling). Use useReducer for cart logic.",
+  "requirements": [
+    "CartProvider exposes items, addItem, removeItem, updateQty, clearCart, totalItems, totalPrice",
+    "A useCart() hook reads the context and throws if used outside the provider",
+    "Header shows a live cart count badge",
+    "Product list has 'Add to cart' buttons (adding twice increases quantity)",
+    "Cart panel shows line items with +/- quantity controls, line totals and a grand total",
+    "Cart logic lives in a reducer"
+  ],
+  "edgeCases": [
+    "Decreasing quantity to 0 removes the item",
+    "Empty cart shows an empty state",
+    "Prices are formatted consistently; totals avoid floating point surprises (work in cents or round)",
+    "Context value is memoised to avoid needless re-renders"
+  ],
+  "hints": [
+    "createContext(null) + a custom hook that checks for null",
+    "Derive totals from items with useMemo instead of storing them",
+    "Wrap the value object in useMemo([state])"
+  ]
+}

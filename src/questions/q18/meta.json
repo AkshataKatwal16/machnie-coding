@@ -1,0 +1,24 @@
+{
+  "id": 18,
+  "title": "Pagination",
+  "level": "intermediate",
+  "concepts": ["Array methods", "state"],
+  "description": "Render a long list of items split into pages, with Prev/Next buttons, numbered page buttons and a page-size selector.",
+  "requirements": [
+    "Generate (or fetch) at least 95 items and show only the current page",
+    "Prev / Next buttons that are disabled on the first / last page",
+    "Numbered page buttons with the active page highlighted",
+    "A page-size select (5 / 10 / 20) that resets to page 1 when changed",
+    "Show 'Showing X–Y of Z' text"
+  ],
+  "edgeCases": [
+    "Last page with fewer items than the page size",
+    "Changing page size while on a high page number",
+    "Many pages: collapse the page buttons with an ellipsis (…)"
+  ],
+  "hints": [
+    "totalPages = Math.ceil(items.length / pageSize)",
+    "Use items.slice((page - 1) * pageSize, page * pageSize)",
+    "Build the visible page numbers as an array: first, last, and a window around the current page"
+  ]
+}

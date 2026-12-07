@@ -1,0 +1,35 @@
+{
+  "id": 9,
+  "title": "Rotate Array by K Positions",
+  "category": "arrays",
+  "level": "medium",
+  "concepts": ["Array", "Reversal", "In-place", "Modulo"],
+  "functionName": "rotate",
+  "params": ["nums", "k"],
+  "description": "Given an integer array `nums`, rotate it to the **right** by `k` positions **in place**, where `k` is non-negative and may be larger than the array length. You do not need to return anything – the modified `nums` is checked. Use O(1) extra space.",
+  "examples": [
+    { "args": [[1, 2, 3, 4, 5, 6, 7], 3], "expected": [5, 6, 7, 1, 2, 3, 4], "explanation": "The last 3 elements wrap around to the front." },
+    { "args": [[-1, -100, 3, 99], 2], "expected": [3, 99, -1, -100] },
+    { "args": [[1, 2, 3], 4], "expected": [3, 1, 2], "explanation": "Rotating by 4 is the same as rotating by 4 % 3 = 1." }
+  ],
+  "tests": [
+    { "args": [[], 5], "expected": [] },
+    { "args": [[1], 10], "expected": [1] },
+    { "args": [[1, 2, 3, 4], 0], "expected": [1, 2, 3, 4] },
+    { "args": [[1, 2, 3, 4], 4], "expected": [1, 2, 3, 4] },
+    { "args": [[1, 2], 1], "expected": [2, 1] },
+    { "args": [[5, 5, 1, 5], 3], "expected": [5, 1, 5, 5] },
+    { "args": [[1, 2, 3, 4, 5], 12], "expected": [4, 5, 1, 2, 3] },
+    { "args": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40], 57], "expected": [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] }
+  ],
+  "compare": "exact",
+  "inPlace": true,
+  "constraints": ["0 <= nums.length <= 10^5", "-2^31 <= nums[i] <= 2^31 - 1", "0 <= k <= 10^9"],
+  "hints": [
+    "First reduce k with k % n – rotating by n changes nothing.",
+    "What happens if you reverse the whole array? Which elements end up at the front?",
+    "Reverse the whole array, then reverse the first k elements and the remaining n - k elements separately."
+  ],
+  "approach": "Let `k = k % n`. Reversing the whole array puts the last k elements at the front, but in backwards order (and the rest also backwards). Reversing the first k elements and then the last n - k elements fixes the order of each part. Three reversals, each done with two pointers, give the rotation in O(n) time and O(1) extra space.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

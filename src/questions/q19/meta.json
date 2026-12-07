@@ -1,0 +1,24 @@
+{
+  "id": 19,
+  "title": "Infinite Scrolling",
+  "level": "intermediate",
+  "concepts": ["API", "useEffect"],
+  "description": "Load products from an API in batches and automatically fetch the next batch when the user scrolls to the bottom of the list.",
+  "requirements": [
+    "Fetch 10 products at a time from https://dummyjson.com/products?limit=10&skip=N",
+    "When the user scrolls near the bottom, load the next batch and append it",
+    "Show a loading indicator while a batch is loading",
+    "Stop fetching and show 'You reached the end' once all products are loaded",
+    "Show an error message with a Retry button if a request fails"
+  ],
+  "edgeCases": [
+    "Prevent duplicate requests while one is already in flight",
+    "A last batch smaller than the page size",
+    "Clean up the observer / listener on unmount"
+  ],
+  "hints": [
+    "An IntersectionObserver on a 'sentinel' div at the bottom is cleaner than scroll math",
+    "Use the API's total field to know when you're done",
+    "Keep a ref for the in-flight flag to avoid stale closures in the observer callback"
+  ]
+}

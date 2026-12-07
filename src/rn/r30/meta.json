@@ -1,0 +1,27 @@
+{
+  "id": 30,
+  "title": "Implement an OTP Verification Screen",
+  "level": "advanced",
+  "concepts": ["TextInput", "Focus management", "Refs", "Animated"],
+  "description": "Build a 6-digit OTP screen with one box per digit. Focus must move naturally between boxes while typing, deleting and pasting; the code is verified automatically when complete (simulated – the correct code is shown on screen) and a resend link is available after a 30-second countdown.",
+  "requirements": [
+    "Six separate TextInputs managed with an array of refs; the first box is focused on mount",
+    "Typing a digit fills the box and moves focus to the next one; only digits are accepted (number-pad keyboard)",
+    "Backspace on an empty box clears the previous box and moves focus back",
+    "Pasting a full code into any box fills all boxes",
+    "When all 6 digits are entered, verify automatically (simulated with setTimeout; the correct code is 123456) with a loading state",
+    "A wrong code shakes the boxes (Animated), shows an error, clears them and refocuses the first box; a correct one shows a success state",
+    "\"Resend code\" is disabled with a 30 s countdown, then restarts the timer when pressed"
+  ],
+  "edgeCases": [
+    "Typing into a box that already has a digit replaces it instead of adding a second one",
+    "Letters or symbols (also in a pasted string) are ignored",
+    "Leaving the screen while verifying or counting down – clear every timer",
+    "Don't submit twice for the same code while a verification is in flight"
+  ],
+  "hints": [
+    "const refs = useRef([]); then ref={el => (refs.current[i] = el)}",
+    "onChangeText receives the whole new value – if it has more than one digit, treat it as a paste",
+    "onKeyPress gives nativeEvent.key === 'Backspace' even when the value doesn't change"
+  ]
+}

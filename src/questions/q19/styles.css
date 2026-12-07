@@ -1,0 +1,8 @@
+.feed { max-width: 480px; }
+.feed small { color: #6b7280; font-weight: normal; font-size: 14px; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; margin-bottom: 8px; }
+li img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; background: #f3f4f6; }
+li span { flex: 1; }
+.status { text-align: center; color: #6b7280; }
+.error { color: #dc2626; }

@@ -1,0 +1,23 @@
+{
+  "id": 3,
+  "title": "Show/Hide Password",
+  "level": "basic",
+  "concepts": ["Conditional rendering"],
+  "description": "Build a password field with a toggle button that switches between showing and hiding the password.",
+  "requirements": [
+    "A password input that starts hidden (type=\"password\")",
+    "A toggle button labelled Show / Hide (or an eye icon) next to the input",
+    "Clicking the toggle switches the input type between password and text",
+    "The button label/icon reflects the current state",
+    "The typed value is preserved when toggling"
+  ],
+  "edgeCases": [
+    "Toggle button must be type=\"button\" so it does not submit a surrounding form",
+    "Keep it keyboard accessible; add an aria-label describing the action",
+    "Disable the toggle when the field is empty (optional)"
+  ],
+  "hints": [
+    "One boolean state is enough: const [visible, setVisible] = useState(false)",
+    "type={visible ? 'text' : 'password'}"
+  ]
+}

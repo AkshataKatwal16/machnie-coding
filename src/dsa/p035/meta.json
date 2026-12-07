@@ -1,0 +1,37 @@
+{
+  "id": 35,
+  "title": "Minimum Window Substring",
+  "category": "sliding-window",
+  "level": "hard",
+  "concepts": ["String", "Sliding window (variable size)", "Hash map"],
+  "functionName": "minWindow",
+  "params": ["s", "t"],
+  "description": "Given strings `s` and `t`, return the smallest contiguous substring of `s` that contains every character of `t`, including duplicates (if `t` has two `a`s, the window needs at least two `a`s). If no such window exists, return `\"\"`. Characters are case-sensitive. In all tests the minimum window is unique; if you find several of equal length, return the leftmost.",
+  "examples": [
+    { "args": ["ADOBECODEBANC", "ABC"], "expected": "BANC", "explanation": "\"BANC\" is the shortest window containing A, B and C." },
+    { "args": ["a", "a"], "expected": "a", "explanation": "The whole string is the window." },
+    { "args": ["a", "aa"], "expected": "", "explanation": "t needs two a's but s has only one." }
+  ],
+  "tests": [
+    { "args": ["", "a"], "expected": "" },
+    { "args": ["abc", "d"], "expected": "" },
+    { "args": ["ab", "b"], "expected": "b" },
+    { "args": ["bba", "ab"], "expected": "ba" },
+    { "args": ["aaflslflsldkalskaaa", "aaa"], "expected": "aaa" },
+    { "args": ["cabwefgewcwaefgcf", "cae"], "expected": "cwae" },
+    { "args": ["ADOBECODEBANCCA", "AABC"], "expected": "BANCCA" },
+    { "args": ["xyzAbCxyz", "bc"], "expected": "" },
+    { "args": ["abcdefgh", "hgfedcba"], "expected": "abcdefgh" },
+    { "args": ["KFLLEIIJGJEIDJKHKGFDIEIFFDMEEEFJEILIEEFFLDKHKDEJGHGKMLHGKDELHLDLGGMDLIKDMKKLEKKLIMJKHIFFEJGKEDGKDIFGIMIDDGJEFMGJDHHJKMIJDJGLEIKMKKKKGJDIMFHJJMJKMKDDFIIMIJEFFFKMIDDGHMHGDMXYAZXZYLHLEDDKMDJIFGFLELMGE", "XYZZ"], "expected": "ZXZY" }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= s.length <= 10^5", "1 <= t.length <= 10^5", "s and t consist of upper and lower case English letters"],
+  "hints": [
+    "Count what t needs, then grow a window until it covers everything.",
+    "Track how many characters are still \"missing\" so the check is O(1).",
+    "Once the window is valid, shrink it from the left as far as possible before growing again."
+  ],
+  "approach": "Store how many of each character `t` needs and a counter `missing = t.length`. Move `right` forward, decrementing the need for `s[right]`; if that need was positive, one fewer character is missing. When `missing` hits 0 the window covers `t`: record it if strictly shorter than the best, then advance `left`, giving characters back; when a returned character makes its need positive again, the window becomes invalid and we resume expanding.",
+  "complexity": { "time": "O(n + m)", "space": "O(alphabet)" },
+  "related": [68]
+}

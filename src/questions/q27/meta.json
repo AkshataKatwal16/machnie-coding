@@ -1,0 +1,25 @@
+{
+  "id": 27,
+  "title": "Nested Comments",
+  "level": "intermediate",
+  "concepts": ["Recursive components"],
+  "description": "Render a comment thread where every comment can have replies, which can have replies, to any depth. Users can reply to any comment, delete comments and collapse threads.",
+  "requirements": [
+    "Render a tree of comments from nested data using a recursive Comment component",
+    "Each comment shows its author, text and a Reply button",
+    "Reply opens an inline input; submitting adds a child comment under that comment",
+    "A top-level input adds new root comments",
+    "Delete removes a comment together with all its replies",
+    "Collapse / expand a thread, showing the reply count when collapsed"
+  ],
+  "edgeCases": [
+    "Empty replies are not allowed",
+    "Deeply nested threads: indent, but keep it readable",
+    "Updating the tree immutably (no mutating nested arrays)"
+  ],
+  "hints": [
+    "A comment is { id, author, text, replies: [] } and the component renders <Comment> for each reply",
+    "Write recursive helpers: addReply(tree, parentId, reply) and deleteComment(tree, id)",
+    "Count descendants recursively for the collapsed label"
+  ]
+}

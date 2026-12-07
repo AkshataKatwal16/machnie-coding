@@ -1,0 +1,25 @@
+{
+  "id": 34,
+  "title": "Countdown Timer",
+  "level": "intermediate",
+  "concepts": ["useEffect", "useRef"],
+  "description": "Build a countdown timer where the user enters minutes and seconds, then can start, pause, resume and reset it. Alert the user when the time is up.",
+  "requirements": [
+    "Inputs for minutes and seconds; the display shows MM:SS",
+    "Start begins counting down; Pause stops; Resume continues from where it paused",
+    "Reset stops the timer and restores the initial time",
+    "When the timer hits 00:00, stop and show a 'Time's up!' message",
+    "Disable the inputs while the timer is running"
+  ],
+  "edgeCases": [
+    "Starting with 0 time should do nothing",
+    "Clear the interval on pause, on completion and on unmount (no leaks / double intervals)",
+    "Seconds over 59 should be normalized (e.g. 90s => 01:30)",
+    "Optional: use timestamps (Date.now) so the timer doesn't drift when the tab is inactive"
+  ],
+  "hints": [
+    "Store the interval id in useRef: it must survive re-renders without causing them",
+    "Keep remaining time in seconds and format it with padStart(2, '0')",
+    "A functional state update (setRemaining(r => r - 1)) avoids stale closures"
+  ]
+}

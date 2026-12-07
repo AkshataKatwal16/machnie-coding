@@ -1,0 +1,34 @@
+{
+  "id": 3,
+  "title": "Find the Second Smallest Element",
+  "category": "arrays",
+  "level": "easy",
+  "concepts": ["Array", "Linear scan", "Tracking two values"],
+  "functionName": "secondSmallest",
+  "params": ["nums"],
+  "description": "Given an array of integers `nums`, return the second smallest element – the smallest value that is strictly greater than the minimum. If no such value exists (the array is empty, has one element, or all elements are equal), return -1. Do it in a single pass without sorting.",
+  "examples": [
+    { "args": [[12, 13, 1, 10, 34, 1]], "expected": 10, "explanation": "The minimum is 1 (twice) and the smallest value above it is 10." },
+    { "args": [[4, 2, 9, 2, 3]], "expected": 3, "explanation": "Duplicates of the minimum are skipped – the answer must be strictly greater than 2." },
+    { "args": [[5, 5]], "expected": -1, "explanation": "All elements are equal, so there is no second smallest." }
+  ],
+  "tests": [
+    { "args": [[]], "expected": -1 },
+    { "args": [[8]], "expected": -1 },
+    { "args": [[2, 1]], "expected": 2 },
+    { "args": [[-3, -8, -1, -2]], "expected": -3 },
+    { "args": [[1, 1, 2, 2, 3]], "expected": 2 },
+    { "args": [[5, 4, 3, 2, 1]], "expected": 2 },
+    { "args": [[0, -1000000000, 1000000000]], "expected": 0 },
+    { "args": [[-248, -367, 167, -495, -214, -999, -82, -282, 304, -21, 38, 348, 113, 200, -480, 54, -51, 11, 164, -208, -12, 455, -299, 19, 407, 110, -486, 140, 149, -101, 305, 186, -218, -998, 496, -7, -310, 69, 173, 363, 72, 193, -414, 435, -413, -257, -47, 305, -190, 361, -999, 305, -91, -70, -492, -178, 209, 327, 295, 498]], "expected": -998 }
+  ],
+  "compare": "exact",
+  "constraints": ["0 <= nums.length <= 10^5", "-10^9 <= nums[i] <= 10^9"],
+  "hints": [
+    "Mirror the second-largest idea: keep the smallest and the second smallest seen so far.",
+    "When a new minimum appears, the old minimum becomes the second smallest.",
+    "Values equal to the current minimum must not update the second smallest."
+  ],
+  "approach": "Track `first` (smallest) and `second` (smallest value strictly above `first`), both starting at Infinity. For each number: if it is smaller than `first`, shift `first` into `second` and take the new value; otherwise, if it is strictly between `first` and `second`, it becomes the new `second`. If `second` is still Infinity at the end, return -1.",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

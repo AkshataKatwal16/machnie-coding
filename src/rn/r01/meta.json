@@ -1,0 +1,24 @@
+{
+  "id": 1,
+  "title": "Create a Counter App with +, −, Reset",
+  "level": "basic",
+  "concepts": ["useState", "Pressable", "StyleSheet"],
+  "description": "Build a counter screen that shows a number and lets the user increment, decrement and reset it. Keep the count between 0 and 20 and disable the buttons at the limits.",
+  "requirements": [
+    "Show the current count in large text, starting at 0",
+    "A + button increases the count by 1",
+    "A − button decreases the count by 1",
+    "A Reset button sets the count back to 0",
+    "The count never goes below 0 or above 20; the matching button looks and behaves disabled at the limit",
+    "Buttons give visual feedback while pressed"
+  ],
+  "edgeCases": [
+    "Tapping very fast – use the functional updater so no tap is lost",
+    "Reset when the count is already 0 – the Reset button is disabled",
+    "Disabled buttons must ignore presses, not just look grey"
+  ],
+  "hints": [
+    "setCount(c => c + 1) always uses the latest value",
+    "Pressable's style prop can be a function: ({ pressed }) => [styles.btn, pressed && styles.pressed]"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": 25,
+  "title": "Minimum Window Subsequence",
+  "category": "two-pointers",
+  "level": "hard",
+  "concepts": ["String", "Two pointers", "Subsequence"],
+  "functionName": "minWindowSubsequence",
+  "params": ["s1", "s2"],
+  "description": "Given strings `s1` and `s2`, return the shortest contiguous substring of `s1` that contains `s2` as a subsequence (the characters of `s2` appear in it in order, not necessarily adjacent). If several shortest windows exist, return the one with the leftmost starting index. If no such window exists, return `\"\"`.",
+  "examples": [
+    { "args": ["abcdebdde", "bde"], "expected": "bcde", "explanation": "\"bcde\" and \"bdde\" both have length 4 and contain \"bde\" in order; \"bcde\" starts further left." },
+    { "args": ["jmeqksfrsdcmsiwvaovztaqenprpvnbstl", "u"], "expected": "", "explanation": "\"u\" never appears in s1." }
+  ],
+  "tests": [
+    { "args": ["a", "a"], "expected": "a" },
+    { "args": ["ab", "ba"], "expected": "" },
+    { "args": ["abc", "abcd"], "expected": "" },
+    { "args": ["aaaa", "aa"], "expected": "aa" },
+    { "args": ["fgrqsqsnodwmxzkzxwqegkndaa", "kzed"], "expected": "kzxwqegknd" },
+    { "args": ["cnhczmccqouqadqtmjjzl", "mm"], "expected": "mccqouqadqtm" },
+    { "args": ["abcbcacb", "ab"], "expected": "ab" },
+    { "args": ["zzzxyzzy", "xy"], "expected": "xy" },
+    { "args": ["dabcxbcayxbc", "abc"], "expected": "abc" },
+    { "args": ["bbbceaceccacaeabaeabdacdadeaccaccedaabeacddddecacaaacbdaaaaccdecdbadabadebaabecacdecebcbaccadebcebbdbcbdadebaacbedebaadeedbdcddaceccebbaadaddedbaaaaac", "edcba"], "expected": "ebbdbcbda" }
+  ],
+  "compare": "exact",
+  "constraints": ["1 <= s1.length <= 2 * 10^4", "1 <= s2.length <= 100", "s1 and s2 consist of lowercase English letters"],
+  "hints": [
+    "Scan forward through s1 matching s2 character by character until all of s2 is matched – that marks a window end.",
+    "From that end, walk backward matching s2 in reverse to find the tightest start.",
+    "Restart the forward scan just after that start."
+  ],
+  "approach": "Move a pointer `i` forward through `s1`, advancing `j` in `s2` on each match. When `j` reaches the end of `s2`, `i` is a window end; walk backward from `i` matching `s2` from its last character to find the latest possible start, which gives the tightest window ending there. Record it if strictly shorter than the best (keeping the leftmost on ties), then resume the forward scan from `start + 1`.",
+  "complexity": { "time": "O(n * m)", "space": "O(1)" }
+}

@@ -1,0 +1,8 @@
+.search { max-width: 400px; margin: 0 auto; }
+.search input { width: 100%; }
+.count { color: #6b7280; font-size: 13px; margin: 8px 0; }
+ul { list-style: none; padding: 0; margin: 0; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+li { padding: 10px 14px; border-bottom: 1px solid #f3f4f6; }
+li:last-child { border-bottom: none; }
+mark { background: #fde68a; border-radius: 2px; padding: 0 1px; }
+.empty { color: #ef4444; }

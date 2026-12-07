@@ -1,0 +1,37 @@
+{
+  "id": 61,
+  "title": "String Compression",
+  "category": "strings",
+  "level": "medium",
+  "concepts": ["String", "Two pointers", "Run-length encoding"],
+  "functionName": "compressString",
+  "params": ["s"],
+  "description": "Given a string `s`, compress it with run-length encoding: replace every group of consecutive equal characters with the character followed by the group length, but write the length only when it is greater than 1 (`\"aabcccccaaa\"` → `\"a2bc5a3\"`). Lengths of 10 or more are written in full (`\"a12\"`). Return the compressed string.",
+  "examples": [
+    { "args": ["aabcccccaaa"], "expected": "a2bc5a3", "explanation": "Groups: aa → a2, b → b, ccccc → c5, aaa → a3." },
+    { "args": ["abc"], "expected": "abc", "explanation": "Every group has length 1, so no counts are written." },
+    { "args": ["abbbbbbbbbbbb"], "expected": "ab12", "explanation": "Twelve b's become 'b12'." }
+  ],
+  "tests": [
+    { "args": [""], "expected": "" },
+    { "args": ["a"], "expected": "a" },
+    { "args": ["aa"], "expected": "a2" },
+    { "args": ["aabb"], "expected": "a2b2" },
+    { "args": ["aaaaaaaaaa"], "expected": "a10" },
+    { "args": ["abab"], "expected": "abab" },
+    { "args": ["AAaa"], "expected": "A2a2" },
+    { "args": ["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzx"], "expected": "z123x" },
+    { "args": ["bddddddddddaaaaacccccccccaaaaaaaaaaaaabbbbaaaaabbbbbbbbbbbbbbaaaaaccccccccccbbbaaaabbbbbbbbbbbbbbcccccccccccaaaaaaaaaaaaaadddddddddddddbbbbbbbbbaaaaaaaaacccccddaadddddddddddddbbbbbbbbbbbbbddddaaaaaaaa"], "expected": "bd10a5c9a13b4a5b14a5c10b3a4b14c11a14d13b9a9c5d2a2d13b13d4a8" }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= s.length <= 2000",
+    "s consists of letters (the check is case-sensitive)"
+  ],
+  "hints": [
+    "Use one pointer to mark the start of a group and another to find where it ends.",
+    "The group length is end - start; append it only when it is more than 1 (String(count) handles multi-digit counts)."
+  ],
+  "approach": "Walk through the string group by group. For each group starting at `i`, advance `j` while `s[j] === s[i]`; the group length is `j - i`. Append the character, and append the length only when it is greater than 1. Then jump `i` to `j` and repeat. Collecting pieces in an array and joining once at the end keeps it linear.",
+  "complexity": { "time": "O(n)", "space": "O(n)" }
+}

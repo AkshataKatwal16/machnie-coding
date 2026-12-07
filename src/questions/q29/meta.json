@@ -1,0 +1,24 @@
+{
+  "id": 29,
+  "title": "Select All / Unselect All Checkbox",
+  "level": "intermediate",
+  "concepts": ["Array methods"],
+  "description": "Render a list of items with checkboxes and a master 'Select all' checkbox that reflects and controls the state of all items, including the indeterminate state.",
+  "requirements": [
+    "Each item has its own checkbox",
+    "The 'Select all' checkbox checks / unchecks every item",
+    "'Select all' is checked automatically when every item is checked, unchecked when none are",
+    "When only some items are checked, 'Select all' shows the indeterminate (–) state",
+    "Show 'X of Y selected' and a button that deletes the selected items"
+  ],
+  "edgeCases": [
+    "An empty list: 'Select all' should be unchecked and disabled",
+    "Deleting all selected items updates the master checkbox",
+    "indeterminate can only be set via the DOM property (use a ref), not via JSX"
+  ],
+  "hints": [
+    "Store the selected ids in a Set (or keep a checked flag on each item)",
+    "allChecked = items.length > 0 && items.every(...); someChecked = items.some(...)",
+    "useEffect(() => { ref.current.indeterminate = someChecked && !allChecked })"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": 22,
+  "title": "Shopping Cart",
+  "level": "intermediate",
+  "concepts": ["State management"],
+  "description": "Build a small shop page: a product list and a cart. Users can add products, change quantities and see the totals update live.",
+  "requirements": [
+    "Show a list of products (name, price, Add to cart button)",
+    "Adding a product already in the cart increases its quantity instead of duplicating it",
+    "The cart shows each item with + / − quantity buttons, the line total and a Remove button",
+    "Show the total item count and the total price (2 decimals)",
+    "Show 'Your cart is empty' when there is nothing in the cart",
+    "A Clear cart button empties the cart"
+  ],
+  "edgeCases": [
+    "Decreasing the quantity from 1 removes the item",
+    "Floating point totals (0.1 + 0.2): format with toFixed(2)",
+    "Derive totals from the cart; don't store them in separate state"
+  ],
+  "hints": [
+    "Store the cart as an array of { id, name, price, qty }",
+    "useReducer keeps add / increment / decrement / remove logic in one place",
+    "Totals can be computed with reduce()"
+  ]
+}

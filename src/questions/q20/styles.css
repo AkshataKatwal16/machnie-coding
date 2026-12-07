@@ -1,0 +1,8 @@
+.autocomplete { max-width: 420px; }
+.box { position: relative; }
+.box input { width: 100%; }
+.list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; list-style: none; margin: 0; padding: 4px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.08); z-index: 10; }
+.list li { padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+.list li.active { background: #eef2ff; }
+.list li.muted { color: #9ca3af; cursor: default; }
+mark { background: #fde68a; padding: 0; }

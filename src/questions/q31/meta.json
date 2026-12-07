@@ -1,0 +1,24 @@
+{
+  "id": 31,
+  "title": "Password Strength Checker",
+  "level": "intermediate",
+  "concepts": ["Validation"],
+  "description": "Build a password input that evaluates the password in real time against a set of rules and shows a strength meter (Weak / Fair / Good / Strong).",
+  "requirements": [
+    "A password input with a show / hide toggle",
+    "A checklist of rules that tick live: min 8 characters, lowercase, uppercase, number, special character",
+    "A colored strength bar + label based on how many rules pass",
+    "A confirm-password field that shows whether the passwords match",
+    "The Submit button is enabled only when the password is Strong and both fields match"
+  ],
+  "edgeCases": [
+    "Empty password: show no strength (not 'Weak')",
+    "Passwords with spaces or unicode characters",
+    "Confirm field empty vs mismatched (show the mismatch only once the user has typed)"
+  ],
+  "hints": [
+    "Define the rules as an array of { label, test: (pw) => boolean }",
+    "score = rules.filter(r => r.test(pw)).length",
+    "Derive everything from the password during render: no extra state needed"
+  ]
+}

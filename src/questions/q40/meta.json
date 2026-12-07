@@ -1,0 +1,26 @@
+{
+  "id": 40,
+  "title": "Build a Kanban Board",
+  "level": "advanced",
+  "concepts": ["Drag and Drop"],
+  "description": "Build a Kanban board with three columns (To Do, In Progress, Done). Cards can be added, deleted, and dragged between columns and reordered within a column using the native HTML5 Drag and Drop API.",
+  "requirements": [
+    "Three columns, each showing its cards and a count",
+    "Add a card to any column via an input",
+    "Drag a card to another column (drop on the column or on a specific card position)",
+    "Reorder cards inside the same column",
+    "Visual feedback: dragged card is faded, drop target is highlighted",
+    "Delete a card"
+  ],
+  "edgeCases": [
+    "Dropping a card onto itself should do nothing",
+    "Dropping onto an empty column must work",
+    "Empty / whitespace-only card titles are ignored",
+    "Highlight must be cleared when the drag is cancelled (dragend)"
+  ],
+  "hints": [
+    "Store cards in one object keyed by column id: { todo: [], doing: [], done: [] }",
+    "Keep the dragged card's { id, from } in a ref or state on dragstart",
+    "Call e.preventDefault() in onDragOver, otherwise onDrop never fires"
+  ]
+}

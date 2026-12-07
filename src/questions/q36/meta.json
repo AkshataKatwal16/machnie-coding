@@ -1,0 +1,26 @@
+{
+  "id": 36,
+  "title": "Build a Custom useFetch Hook",
+  "level": "advanced",
+  "concepts": ["Custom hooks"],
+  "description": "Build a reusable useFetch(url) hook that returns { data, loading, error, refetch }. Use it in a demo that lists items from JSONPlaceholder and lets the user switch between resources.",
+  "requirements": [
+    "useFetch(url, options?) returns { data, loading, error, refetch }",
+    "Starts loading whenever the url changes",
+    "Non-2xx responses are treated as errors (fetch does not throw for them)",
+    "Stale requests are aborted with AbortController when the url changes or the component unmounts",
+    "refetch() re-runs the request on demand",
+    "Demo App shows loading, error and data states and lets the user switch between /posts, /users and an invalid url"
+  ],
+  "edgeCases": [
+    "Switching url quickly must not show data from an older request",
+    "Unmounting mid-request must not update state",
+    "An AbortError should not be shown as an error to the user",
+    "url = null should skip fetching"
+  ],
+  "hints": [
+    "Put the fetch inside useEffect with [url, reloadKey] as dependencies",
+    "The effect cleanup is the perfect place to call controller.abort()",
+    "A counter in state is an easy way to implement refetch"
+  ]
+}

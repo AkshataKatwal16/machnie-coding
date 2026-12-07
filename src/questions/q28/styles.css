@@ -1,0 +1,7 @@
+table { border-collapse: collapse; width: 100%; max-width: 680px; font-size: 14px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+th { background: #f9fafb; cursor: pointer; user-select: none; white-space: nowrap; }
+th:hover { background: #eef2ff; }
+.arrow { margin-left: 6px; font-size: 11px; color: #9ca3af; }
+th[aria-sort="ascending"] .arrow, th[aria-sort="descending"] .arrow { color: #4f46e5; }
+tbody tr:hover { background: #f9fafb; }

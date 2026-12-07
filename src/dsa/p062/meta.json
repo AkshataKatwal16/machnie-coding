@@ -1,0 +1,37 @@
+{
+  "id": 62,
+  "title": "Longest Common Prefix",
+  "category": "strings",
+  "level": "easy",
+  "concepts": ["String", "Vertical scanning"],
+  "functionName": "longestCommonPrefix",
+  "params": ["strs"],
+  "description": "Given a non-empty array of strings `strs`, return the longest string that is a prefix of every string in the array. If there is no common prefix, return `\"\"`.",
+  "examples": [
+    { "args": [["flower", "flow", "flight"]], "expected": "fl", "explanation": "All three start with 'fl'; the third character differs." },
+    { "args": [["dog", "racecar", "car"]], "expected": "", "explanation": "The first characters already differ." }
+  ],
+  "tests": [
+    { "args": [["a"]], "expected": "a" },
+    { "args": [[""]], "expected": "" },
+    { "args": [["", "b"]], "expected": "" },
+    { "args": [["abc", "abc"]], "expected": "abc" },
+    { "args": [["ab", "a"]], "expected": "a" },
+    { "args": [["interview", "internet", "interval", "internal"]], "expected": "inter" },
+    { "args": [["same", "same", "same"]], "expected": "same" },
+    { "args": [["abc", "abd", "xbc"]], "expected": "" },
+    { "args": [["prefixcommonyyyxyzz", "prefixcommonyyxyz", "prefixcommonyyyy", "prefixcommonzy", "prefixcommonzxyyzyzz", "prefixcommonxzzz", "prefixcommonx", "prefixcommon", "prefixcommonyzzxx", "prefixcommonzyyzx", "prefixcommonxzyyyx", "prefixcommonyzzyyyz", "prefixcommonyzxz", "prefixcommonxxxzzy", "prefixcommonyzxxy", "prefixcommonz", "prefixcommonyxzyx", "prefixcommonyyxxzzy", "prefixcommonxyy", "prefixcommonyyxz"]], "expected": "prefixcommon" }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "1 <= strs.length <= 200",
+    "0 <= strs[i].length <= 200",
+    "strs[i] consists of lowercase English letters"
+  ],
+  "hints": [
+    "The answer can be no longer than the first string.",
+    "Check column by column: for index i, does every string have the same character as strs[0][i]?"
+  ],
+  "approach": "Use vertical scanning: for each index `i` of the first string, compare `strs[0][i]` with the character at the same index in every other string. The first time a string is too short or has a different character, the prefix ends at `i`, so return `strs[0].slice(0, i)`. If the loop completes, the whole first string is the common prefix.",
+  "complexity": { "time": "O(S) where S = total number of characters", "space": "O(1)" }
+}

@@ -1,0 +1,33 @@
+{
+  "id": 7,
+  "title": "Find the Missing Number",
+  "category": "arrays",
+  "level": "easy",
+  "concepts": ["Array", "Math", "Sum formula", "XOR"],
+  "functionName": "missingNumber",
+  "params": ["nums"],
+  "description": "Given an array `nums` containing `n` distinct numbers taken from the range `[0, n]`, return the one number in that range that is missing from the array. Aim for O(n) time and O(1) extra space.",
+  "examples": [
+    { "args": [[3, 0, 1]], "expected": 2, "explanation": "n = 3, so the range is 0..3. The number 2 is missing." },
+    { "args": [[0, 1]], "expected": 2, "explanation": "n = 2, so the range is 0..2. The number 2 is missing." },
+    { "args": [[9, 6, 4, 2, 3, 5, 7, 0, 1]], "expected": 8 }
+  ],
+  "tests": [
+    { "args": [[0]], "expected": 1 },
+    { "args": [[1]], "expected": 0 },
+    { "args": [[1, 2, 3, 4]], "expected": 0 },
+    { "args": [[0, 1, 2, 3, 4]], "expected": 5 },
+    { "args": [[5, 4, 2, 1, 0]], "expected": 3 },
+    { "args": [[2, 0]], "expected": 1 },
+    { "args": [[36, 19, 10, 20, 32, 38, 46, 45, 6, 26, 5, 47, 22, 50, 29, 30, 41, 23, 31, 0, 40, 34, 28, 14, 42, 8, 33, 17, 12, 24, 3, 18, 43, 16, 27, 9, 1, 48, 35, 25, 13, 2, 44, 21, 15, 49, 4, 7, 11, 39]], "expected": 37 }
+  ],
+  "compare": "exact",
+  "constraints": ["n == nums.length", "1 <= n <= 10^4", "0 <= nums[i] <= n", "All numbers in nums are unique"],
+  "hints": [
+    "What should the sum of 0..n be if nothing were missing?",
+    "The difference between the expected sum and the actual sum is the answer.",
+    "Alternative: XOR every index and every value – pairs cancel out and the missing number remains."
+  ],
+  "approach": "The numbers 0..n add up to n * (n + 1) / 2. Subtract the actual sum of the array from that expected total; what remains is exactly the missing number. (An XOR of all indices 0..n with all values works too and avoids any overflow concern in other languages.)",
+  "complexity": { "time": "O(n)", "space": "O(1)" }
+}

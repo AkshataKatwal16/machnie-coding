@@ -1,0 +1,8 @@
+.form { max-width: 380px; display: flex; flex-direction: column; gap: 4px; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.field label { font-size: 14px; font-weight: 500; }
+input.invalid { border-color: #ef4444; outline-color: #ef4444; background: #fef2f2; }
+.error { color: #dc2626; font-size: 12px; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 6px 0 2px; }
+button[type="submit"] { margin-top: 12px; }
+.success { color: #059669; font-weight: 600; }

@@ -1,0 +1,36 @@
+{
+  "id": 60,
+  "title": "Reverse Words in a Sentence",
+  "category": "strings",
+  "level": "medium",
+  "concepts": ["String", "Two pointers", "Parsing"],
+  "functionName": "reverseWords",
+  "params": ["s"],
+  "description": "Given a string `s`, return the words in reverse order joined by a single space. A word is a maximal run of non-space characters. The input may contain leading or trailing spaces and multiple spaces between words – the result must have no leading/trailing spaces and exactly one space between words. If there are no words, return `\"\"`.",
+  "examples": [
+    { "args": ["the sky is blue"], "expected": "blue is sky the" },
+    { "args": ["  hello world  "], "expected": "world hello", "explanation": "Leading and trailing spaces are removed." },
+    { "args": ["a good   example"], "expected": "example good a", "explanation": "Multiple spaces between words collapse to one." }
+  ],
+  "tests": [
+    { "args": [""], "expected": "" },
+    { "args": ["     "], "expected": "" },
+    { "args": ["single"], "expected": "single" },
+    { "args": ["   one   "], "expected": "one" },
+    { "args": ["Alice  does not  like Bob"], "expected": "Bob like not does Alice" },
+    { "args": ["x y"], "expected": "y x" },
+    { "args": ["end. the is This"], "expected": "This is the end." },
+    { "args": ["  kbaa hmell   e  ibm acpnmp   moahf cno  eb fle a jpeonb phglmb   domb leigl l bdfh  hndi   onhe  mkb   l ee f oal cj npgkij   icn  gbnemp lelec kgieh   ejhncm  "], "expected": "ejhncm kgieh lelec gbnemp icn npgkij cj oal f ee l mkb onhe hndi bdfh l leigl domb phglmb jpeonb a fle eb cno moahf acpnmp ibm e hmell kbaa" }
+  ],
+  "compare": "exact",
+  "constraints": [
+    "0 <= s.length <= 10^4",
+    "s contains English letters, digits, punctuation and spaces ' '"
+  ],
+  "hints": [
+    "Scan from the end of the string – then the words come out already in reversed order.",
+    "Skip spaces, remember where a word ends, walk back to where it starts, and slice it out."
+  ],
+  "approach": "Walk an index `i` from the end of the string towards the start. Skip any spaces; if characters remain, mark `end = i` and move `i` left until it hits a space or the start, so `s.slice(i + 1, end + 1)` is the next word. Collect the words in the order found (which is already reversed) and join them with single spaces – extra spaces never make it into the list.",
+  "complexity": { "time": "O(n)", "space": "O(n)" }
+}

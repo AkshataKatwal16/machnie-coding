@@ -1,0 +1,27 @@
+{
+  "id": 47,
+  "title": "Build a Multi-select Dropdown",
+  "level": "advanced",
+  "concepts": ["State", "events"],
+  "description": "Build a reusable multi-select dropdown: selected options appear as removable chips inside the control, the menu has a search box, 'Select all' / 'Clear', and full keyboard support.",
+  "requirements": [
+    "Controlled component: <MultiSelect options value onChange placeholder />",
+    "Selected values render as chips with an × to remove each",
+    "Typing filters the options (case-insensitive)",
+    "Checkbox-style options toggle selection; the menu stays open while selecting",
+    "'Select all' (respects current filter) and 'Clear all' actions",
+    "Keyboard: ↑/↓ to move, Enter/Space to toggle, Backspace on empty search removes the last chip, Esc closes",
+    "Click outside closes the menu"
+  ],
+  "edgeCases": [
+    "No options match the search → 'No options' message",
+    "Disabled options cannot be selected",
+    "Chips overflow should wrap, not break the layout",
+    "Clicking a chip's × must not open/close the menu"
+  ],
+  "hints": [
+    "Keep selected values as an array of ids, derive chip labels from options",
+    "e.stopPropagation() on the chip remove button",
+    "A ref on the wrapper + document mousedown listener handles click-outside"
+  ]
+}

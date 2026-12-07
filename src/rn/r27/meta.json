@@ -1,0 +1,26 @@
+{
+  "id": 27,
+  "title": "Implement a Dark / Light Theme",
+  "level": "advanced",
+  "concepts": ["Context API", "useColorScheme", "AsyncStorage", "useMemo"],
+  "description": "Add theming to an app: a ThemeContext that supports Light, Dark and System modes, follows the device setting in System mode, remembers the user's choice across launches and lets every component build its styles from theme tokens.",
+  "requirements": [
+    "Define light and dark theme token objects (colors for background, card, text, muted text, primary, border…; plus spacing / radius)",
+    "A ThemeProvider holds mode ('light' | 'dark' | 'system') and exposes { theme, mode, setMode, isDark } through a useTheme hook",
+    "In System mode the resolved scheme comes from useColorScheme() and updates when the device setting changes",
+    "The chosen mode is saved to AsyncStorage and restored on launch, without flashing the wrong theme first",
+    "Components create their styles from the theme with useMemo(() => createStyles(theme), [theme])",
+    "A settings screen with a 3-way segmented control and a few sample cards (text, a Switch, a button) that all re-theme instantly"
+  ],
+  "edgeCases": [
+    "Stored value missing or garbage – fall back to 'system'",
+    "useColorScheme() can return null – treat it as light",
+    "useTheme used outside the provider – throw a clear error",
+    "Avoid re-rendering every consumer on unrelated renders – memoize the context value"
+  ],
+  "hints": [
+    "resolved = mode === 'system' ? (systemScheme ?? 'light') : mode",
+    "Keep a `ready` flag: render a neutral screen until the stored mode has been read",
+    "A segmented control is just a row of Pressables where the selected one gets a different background"
+  ]
+}

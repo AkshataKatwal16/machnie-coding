@@ -1,0 +1,25 @@
+{
+  "id": 30,
+  "title": "Drag and Drop List",
+  "level": "intermediate",
+  "concepts": ["Events"],
+  "description": "Build a reorderable list: the user can drag an item and drop it at a new position. Use the native HTML5 drag-and-drop events (no libraries).",
+  "requirements": [
+    "Items are draggable (draggable attribute) and show a grab cursor",
+    "While dragging, the dragged item is visually dimmed",
+    "The item being hovered over shows a drop indicator",
+    "Dropping moves the dragged item to the hovered position",
+    "Show the current order (e.g. the item numbers) so the reorder is visible",
+    "Bonus: move the focused item with Alt + ArrowUp / ArrowDown for keyboard users"
+  ],
+  "edgeCases": [
+    "Dropping an item on itself should do nothing",
+    "Dropping outside the list resets the drag state (onDragEnd)",
+    "onDragOver must call preventDefault, otherwise drop never fires"
+  ],
+  "hints": [
+    "Store the dragged index in a ref or state on onDragStart",
+    "Reorder: remove the item with splice, then insert it at the target index",
+    "Use onDragEnter / onDragOver to track the hovered index"
+  ]
+}
