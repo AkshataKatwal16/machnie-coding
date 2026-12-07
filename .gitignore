@@ -1,4 +1,7 @@
 node_modules
 .next
-data/
+out
 public/vendor
+public/seed.json
+# Progress is committed on purpose (it seeds the GitHub Pages site); ignore only temp/backup files
+data/*.tmp

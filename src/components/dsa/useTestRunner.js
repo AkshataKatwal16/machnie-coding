@@ -1,3 +1,4 @@
+import { BASE_PATH } from '../../lib/api.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export const TIME_LIMIT = 4000;
@@ -46,7 +47,7 @@ export function useTestRunner(question, onConsole) {
 
         let worker;
         try {
-          worker = new Worker('/dsa-worker.js');
+          worker = new Worker(`${BASE_PATH}/dsa-worker.js`);
         } catch (e) {
           return finish({ status: 'fatal', fatal: `Could not start the test runner: ${e.message}` });
         }

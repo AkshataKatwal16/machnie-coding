@@ -7,7 +7,7 @@ import DsaSidebar from './dsa/DsaSidebar.jsx';
 import DsaHome from './dsa/DsaHome.jsx';
 import DsaQuestionView from './dsa/DsaQuestionView.jsx';
 import { QuestionsContext } from './QuestionsContext.js';
-import { api, dsaApi, rnApi } from '@/lib/api';
+import { api, dsaApi, rnApi, exportProgress, IS_STATIC } from '@/lib/api';
 import { RN_LEVELS, RN_PRIORITY } from '@/data/rn';
 import { markLegacyMigrated, takeLegacyData } from '@/lib/storage';
 
@@ -91,6 +91,21 @@ function useProgress(client, migrateLegacy = false) {
   return { loaded: solved !== null, solved: solved ?? {}, done, lastOpened, toggle, reset, error };
 }
 
+/** Saves the whole progress file (same format as data/user-data.json) as a download. */
+async function downloadProgress() {
+  try {
+    const data = await exportProgress();
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `user-data-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (e) {
+    window.alert(`Could not export progress: ${e.message}`);
+  }
+}
+
 /** React / React Native / DSA switch shown at the top of every sidebar. */
 function TrackSwitch({ track }) {
   const go = (t) => {
@@ -147,7 +162,22 @@ export default function Platform({ questions, dsaQuestions, rnQuestions }) {
   const isRn = route.track === 'rn';
   const currentId = route.id;
   const closeMenu = () => setMenuOpen(false);
-  const switcher = <TrackSwitch track={route.track} />;
+  const switcher = (
+    <>
+      <TrackSwitch track={route.track} />
+      <button
+        className="ghost small download-progress"
+        onClick={downloadProgress}
+        title={
+          IS_STATIC
+            ? 'Progress on this site is saved in this browser. Download it as user-data.json to keep a copy (put it in data/ to use it locally).'
+            : 'Download data/user-data.json as a backup'
+        }
+      >
+        ⬇ Download progress
+      </button>
+    </>
+  );
   const error = isDsa ? dsaProgress.error : isRn ? rnProgress.error : progress.error;
 
   let content;

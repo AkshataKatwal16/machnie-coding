@@ -413,3 +413,4 @@ input[type='search'], textarea {
   background: rgba(99, 102, 241, .12); border: 1px solid rgba(99, 102, 241, .35);
 }
 .rn-note code { font-size: 12px; }
+.download-progress { width: 100%; margin: -4px 0 12px; }

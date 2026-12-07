@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { compile } from './compile.js';
+import { BASE_PATH } from '../lib/api.js';
 
 const BASE_CSS = `
 *,*::before,*::after{box-sizing:border-box}
@@ -94,7 +95,7 @@ export default function Preview({ js, css = '', runKey, onConsole, native = fals
   const latest = useRef({ js, css });
   latest.current = { js, css };
 
-  useEffect(() => setOrigin(window.location.origin), []);
+  useEffect(() => setOrigin(window.location.origin + BASE_PATH), []);
   useEffect(() => setError(null), [runKey]);
 
   // Live CSS updates without re-running JS.
