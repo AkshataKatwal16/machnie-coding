@@ -11,7 +11,9 @@
     "9": "2026-12-02T04:44:17.072Z",
     "10": "2026-12-02T06:19:20.283Z",
     "11": "2026-12-02T11:56:02.732Z",
-    "13": "2026-12-07T16:29:50.297Z"
+    "13": "2026-12-07T16:29:50.297Z",
+    "14": "2026-12-07T18:35:40.823Z",
+    "15": "2026-12-07T19:34:57.472Z"
   },
   "code": {
     "1": {
@@ -80,9 +82,14 @@
       "savedAt": "2026-12-07T16:29:39.638Z"
     },
     "14": {
-      "js": "import { useState } from 'react';\n\nconst INITIAL = { name: '', email: '', gender: '', country: '', bio: '', terms: false };\n\nexport default function App() {\n  // TODO: form state, one generic handleChange, handleSubmit, submitted data state\n\n  return (\n   \n    <form\n      >\n    </form>\n  );\n}\n",
+      "js": "import { useState } from 'react';\n\nconst INITIAL = { name: '', email: '', gender: '', country: '', bio: '', terms: false };\n\n\n\nexport default function App() {\n  // TODO: form state, one generic handleChange, handleSubmit, submitted data state\n  const [name, setName]=useState(\"\")\n  const [email, setEmail]=useState(\"\")\n      const [gender, setGender]=useState(\"\")\n      const [bio, setBio]=useState(\"\")\nconst[terms, setTerms]=useState(false)\n  const handlesubmit=(e)=>\n  {\n    e.preventDefault();\nconst p=new FormData(e.target)\n     console.log([...p]);\n\n  }\nconst handleChange=(e)=>\n  {\n    console.log(e.target.name)\n    if(e.target.placeholder==\"Email\")\n    {\n      setEmail(e.target.value)\n    }\n     if(e.target.name==\"Gender\")\n    {\n      setGender(e.target.value)\n    }\n    if(e.target.placeholder==\"Name\")\n    {\n      setName(e.target.value)\n    }\n    if(e.target.name==\"Bio\")\n    {\n      setBio(e.target.value)\n    }\n      if(e.target.name==\"Terms\")\n    {\n      setTerms(e.target.value)\n    }\n    // setEmail(e.target.value)\n    // setName(e.target.value)\n  }\n  return (\n   \n    <form\n      onSubmit={handlesubmit}\n      >\n      <input\n         name=\"name\"\n        type=\"text\"\n        placeholder=\"Name\"\n       value={name}\n        onChange={handleChange}\n        />\n    <br/>\n       <input\n          name=\"email\"\n        type=\"email\"\n        placeholder=\"Email\"\n      value={email}\n        onChange={handleChange}\n        />\n    <br/>\n      <label>\n        <input\n          type=\"checkbox\"\n          name=\"terms\"\n         // checked={formData.terms}\n          onChange={handleChange}\n        />\n        Accept Terms & Conditions\n      </label>\n    <br/>\n      <label>\n          <label>\n            Gender :\n <input\n        type=\"radio\"\n        name=\"Gender\"\n   value=\"Female\"\n   onChange={handleChange}\n   />\n        Female\n      </label>\n       <label>\n <input\n        type=\"radio\"\n        name=\"Gender\"\n   value=\"male\"\n           onChange={handleChange}\n\n   />\n        Male\n      </label>\n       <label>\n <input\n        type=\"radio\"\n        name=\"Gender\"\n   value=\"Other\"\n           onChange={handleChange}\n\n   />\n        other\n      </label>\n        \n      </label>\n    <br/>\n      <input\n        name=\"Bio\"\n        type=\"bio\"\n        value={bio}\n        onChange={handleChange}\n        placeholder=\"Bio...\"\n        />\n      <br/>\n    <label>\n     <input\n        name=\"Terms\"\n        type=\"checkbox\"\n        value={terms}\n        onChange={handleChange}\n        />\n      Terms\n    </label>\n<br/>\n      <button\n        type=\"submit\"\n        \n        >submit</button>\n    </form>\n  );\n}\n",
       "css": ".wrap { max-width: 440px; margin: 0 auto; }\n.form { display: flex; flex-direction: column; gap: 12px; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.07); }\n.form h1 { margin: 0 0 4px; }\n.form label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500; color: #374151; }\n.form label.inline { flex-direction: row; align-items: center; gap: 6px; font-weight: 400; text-transform: capitalize; }\nfieldset { border: 1px solid #e5e7eb; border-radius: 8px; display: flex; gap: 16px; padding: 8px 12px; }\nlegend { font-size: 14px; font-weight: 500; color: #374151; }\nselect, textarea { font: inherit; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }\n.actions { display: flex; justify-content: flex-end; gap: 8px; }\n.secondary { background: #e5e7eb; color: #111827; }\n.output { background: #111827; color: #a7f3d0; padding: 12px; border-radius: 8px; font-size: 13px; overflow: auto; }\n",
-      "savedAt": "2026-12-07T17:39:04.404Z"
+      "savedAt": "2026-12-07T18:34:59.992Z"
+    },
+    "15": {
+      "js": "import { useState } from 'react';\n\nfunction StarRating({ max = 5, value, onChange }) {\n  // TODO: hover state; render `max` star buttons; highlight up to hover || value\n  const [rating, setRating]=useState([])\n    const [hover,setHover]=useState({value:false,index: 0})\n  console.log(hover)\nconst handleRating=()=>\n  {\n    \n  }\n  return <>\n    {[1,2,3,4,5].map((item, index)=>\n    {\n      return (<div\n               style={{\n\n                 cursor:\"pointer\",\n                 color:rating.includes(item) || (hover.value && item==hover.index )? \"orange\" :\"\"\n               }} \n                onClick={()=>{console.log(\"hii\")\n                            if( rating.includes(item))\n                              {\n                                const r=rating.filter((i)=>item!==i)\n                                setRating(r)\n                                const obj={\n                    \"value\": false,\n                    \"index\" : item\n                  }\n                  setHover(obj)\n                              }\n                              else\n                              {\n                                                             setRating([...rating,item])\n                                 const obj={\n                    \"value\": true,\n                    \"index\" : item\n                  }\n                  setHover(obj)\n\n                              }\n                             }}\n                \n               //  onHover={()=>{console.log(\"hipi\")}}\n                onMouseEnter={()=>{\n\n                  const obj={\n                    \"value\": true,\n                    \"index\" : item\n                  }\n                  setHover(obj)\n                }}\n                onMouseLeave={()=>{\n\n                  console.log(\"leave\")\n                   const obj={\n                    \"value\": false,\n                    \"index\" : item\n                  }\n                  setHover(obj)\n    \n                }}\n                > ☆</div>)\n    })}\n </>;\n}\n\nexport default function App() {\n  // TODO: rating state\n  return (\n    <div>\n      <h1>Star Rating</h1>\n      <StarRating />\n    </div>\n  );\n}\n",
+      "css": ".wrap { max-width: 520px; margin: 0 auto; }\n.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f3f4f6; }\n.row > span:first-child { width: 140px; font-weight: 500; }\n.stars { display: inline-flex; gap: 2px; }\n.star { background: none; padding: 0 2px; font-size: 28px; line-height: 1; color: #d1d5db; cursor: pointer; transition: transform .1s, color .1s; }\n.star.filled { color: #f59e0b; }\n.star:hover:not(:disabled) { transform: scale(1.15); }\n.stars.readonly .star { cursor: default; font-size: 20px; }\n.star:disabled { opacity: 1; }\n.label { color: #6b7280; font-size: 14px; }\n",
+      "savedAt": "2026-12-07T19:34:09.596Z"
     },
     "16": {
       "js": "import { useState } from 'react';\n\nexport default function App() {\n  const [todos, setTodos] = useState([]);\n  const [text, setText] = useState('');\n  // TODO: track which todo is being edited (editingId) and its draft text\n\n  // TODO: addTodo, toggleTodo, deleteTodo, startEdit, saveEdit, cancelEdit\n\n  return (\n    <div className=\"todo\">\n      <textarea\n        \n        value={text}\n        onChange={(e)=>{\n         // console.log(e.target.value)\n          setText(e.target.value)\n        }}\n        ></textarea>\n      <button onClick={()=>{\n      setTodos((prev)=>[...prev,text])\n      setText(\"\")\n      }}>Add task</button>\n      {\n        todos.map((item, index)=>\n          {\n            return(\n              <>{item}\n               <button onClick={()=>\n                {\n                  console.log(\"hello\")\n                 setTodos(todos.filter((i, ind) => {\n  return ind !== index;\n}));\n                }}>Delete</button>\n\n\n                <button onClick={()=>\n                {\n                 // console.log(\"hello\")\n                let t=todos.map((ei, eind) => {\n                if(eind=index)\n                {\n                  return text;\n                }\n                  return ei;\n                    \n});\n                  console.log(\"hello:\" , t)\n                  setTodos(t)\n                   setText(\"\")\n                }}>edit</button>\n              </>\n             \n            )\n          })\n      }\n      \n      {/* TODO: input + Add button */}\n      {/* TODO: list of todos with checkbox, text / edit input, Edit & Delete buttons */}\n    </div>\n  );\n}\n",
@@ -98,9 +105,11 @@
     "8": "   maxlength={200}\nuse here prop for textarea",
     "10": "style={{ backgroundColor: \"yellow\" }}",
     "13": "const now = new Date();\n\nconst hours = now.getHours();\nconst minutes = now.getMinutes();\nconst seconds = now.getSeconds();\n\n\nuse setInterval inside useEffect to update",
+    "14": " const handlesubmit=(e)=>\n  {\n    e.preventDefault();\nconst p=new FormData(e.target)\n     console.log([...p]);\n\n  }\n\nrember this\nand there are types go throgh whole code",
+    "15": "onMouseEnter\nonMouseLeave",
     "16": "'onChange' and 'value' have to use for textarea\nonChange=(e)=>{setValue((e.target.value)}\n(e.target.value}"
   },
-  "lastOpened": 14,
+  "lastOpened": 16,
   "dsa": {
     "solved": {
       "1": "2026-11-27T06:52:57.869Z",
@@ -187,7 +196,7 @@
       "9": " let r=(i+k)%nums.length\n\nrememer this when rotate at early index",
       "11": "calculate left and right sum\nand iterate by first index"
     },
-    "lastOpened": 15
+    "lastOpened": 14
   },
   "rn": {
     "solved": {},
@@ -195,5 +204,5 @@
     "notes": {},
     "lastOpened": null
   },
-  "updatedAt": "2026-12-07T17:39:04.404Z"
+  "updatedAt": "2026-12-07T19:47:33.429Z"
 }
