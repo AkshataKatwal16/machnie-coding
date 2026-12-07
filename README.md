@@ -79,7 +79,7 @@ The first request fills the empty database from the committed `data/user-data.js
 Locally (`npm run dev`) nothing changes: progress is saved in `data/user-data.json`.
 Use **⬇ Download progress** in the sidebar to download a backup copy at any time.
 
-## API (Next.js route handlers, no DB)
+## API (Next.js route handlers)
 
 | Method | Route | Body | Purpose |
 |---|---|---|---|
