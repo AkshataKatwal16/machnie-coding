@@ -7,8 +7,7 @@ import DsaSidebar from './dsa/DsaSidebar.jsx';
 import DsaHome from './dsa/DsaHome.jsx';
 import DsaQuestionView from './dsa/DsaQuestionView.jsx';
 import { QuestionsContext } from './QuestionsContext.js';
-import SyncStatus from './SyncStatus.jsx';
-import { api, dsaApi, rnApi, exportProgress, IS_STATIC } from '@/lib/api';
+import { api, dsaApi, rnApi, exportProgress } from '@/lib/api';
 import { RN_LEVELS, RN_PRIORITY } from '@/data/rn';
 import { markLegacyMigrated, takeLegacyData } from '@/lib/storage';
 
@@ -166,15 +165,10 @@ export default function Platform({ questions, dsaQuestions, rnQuestions }) {
   const switcher = (
     <>
       <TrackSwitch track={route.track} />
-      {IS_STATIC && <SyncStatus />}
       <button
         className="ghost small download-progress"
         onClick={downloadProgress}
-        title={
-          IS_STATIC
-            ? 'Download your progress as user-data.json (an extra backup copy).'
-            : 'Download data/user-data.json as a backup'
-        }
+        title="Download all your progress as user-data.json (a backup copy)"
       >
         ⬇ Download progress
       </button>

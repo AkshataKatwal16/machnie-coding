@@ -69,6 +69,16 @@ API questions use public APIs (dummyjson.com / jsonplaceholder), so they need an
   can't freeze the page. `console.log` output appears in the console panel.
 - Progress, code and notes are saved in the same `data/user-data.json`, under the `dsa` key.
 
+## Deploy (Vercel)
+
+1. vercel.com → Add New Project → import this GitHub repo → Deploy (no settings needed).
+2. In the project: Storage → Upstash Redis → Create, and connect it to the project. Then redeploy.
+
+On Vercel the same API routes save progress to Upstash Redis instead of the JSON file (see `src/lib/store.js`).
+The first request fills the empty database from the committed `data/user-data.json`, so existing progress is kept.
+Locally (`npm run dev`) nothing changes: progress is saved in `data/user-data.json`.
+Use **⬇ Download progress** in the sidebar to download a backup copy at any time.
+
 ## API (Next.js route handlers, no DB)
 
 | Method | Route | Body | Purpose |
@@ -78,6 +88,7 @@ API questions use public APIs (dummyjson.com / jsonplaceholder), so they need an
 | DELETE | `/api/progress` | `{ ids? }` | reset solved status (all or some) |
 | GET | `/api/questions/:id` |  | `{ code: {js, css} or null, notes, solvedAt }` |
 | PUT/POST | `/api/questions/:id` | `{ code?, notes?, opened? }` | save code and notes (`code: null` resets to the starter) |
+| GET | `/api/export` |  | the whole progress object (backup / download) |
 | POST | `/api/import` | `{ solved, code, notes }` | one-time import of old browser (localStorage) progress |
 
 The DSA and React Native tracks have the same routes under `/api/dsa/…` and `/api/rn/…`, with `code: { js }`.
